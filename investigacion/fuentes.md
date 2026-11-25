@@ -33,8 +33,8 @@ Estado de acceso desde la sesión en la nube (probado el 2026-11-16):
 ### Links directos (verificados por búsqueda el 2026-11-16)
 - **Zonaprop Index CABA (PDF mensual, la fuente principal de m² y rentabilidad):**
   `https://www.zonaprop.com.ar/blog/wp-content/uploads/AAAA/MM/INDEX_CABA_REPORTE_AAAA-MM.pdf`
-  (el PDF del mes M se sube en la carpeta del mes M+1). Último encontrado: agosto 2026
-  (`.../2026/09/INDEX_CABA_REPORTE_2026-08.pdf`). Buscar el más nuevo antes de usar uno viejo.
+  (el PDF del mes M se sube en la carpeta del mes M+1). Último encontrado: octubre 2026
+  (`.../2026/11/INDEX_CABA_REPORTE_2026-10.pdf`). Rentabilidad por barrio: https://www.zonaprop.com.ar/blog/zpindex/caba-rentabilidad/ Buscar el más nuevo antes de usar uno viejo.
 - Estadística Ciudad, informes de resultados: `https://www.estadisticaciudad.gob.ar/eyc/wp-content/uploads/...`
   (ej. ir_2026_2052.pdf, ago. 2026).
 - La Nación Propiedades: notas por barrio (ej. «Saavedra, Parque Avellaneda y Agronomía: los barrios donde las
@@ -53,7 +53,7 @@ Instagram (se leen con capturas o links que pasa el usuario → `/material`; la 
 | Cuenta | Link | Tema |
 |---|---|---|
 | @informe_construccion | https://www.instagram.com/informe_construccion/ | construcción, costos, obras |
-| @ladrillo.info | https://www.instagram.com/ladrillo.info/ | mercado inmobiliario y construcción |
+| @ladrillo.info | https://www.instagram.com/ladrillo.info/ | datos de mercado en carruseles (Zonaprop). **Ficha: `cuentas/ladrillo-info.md`** |
 | @minutoconstructivo | https://www.instagram.com/minutoconstructivo/ | construcción en formato corto |
 | @lnpropiedades | https://www.instagram.com/lnpropiedades/ | La Nación Propiedades: mercado, barrios, precios |
 | @deinmobiliarios | https://www.instagram.com/deinmobiliarios/ | contenido para el rubro inmobiliario |

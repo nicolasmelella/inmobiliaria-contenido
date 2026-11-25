@@ -12,3 +12,7 @@ Cada idea: público · pilar · formato · gancho · dato que la sostiene (con l
 | 4 | nueva | Inversor | 3 | Carrusel | «Comprar un lote en Saavedra o Coghlan: qué podés construir y cuánto cuesta» | (buscar: Código Urbanístico + costo construcción CAC) | HABLEMOS DE TU INVERSIÓN |
 | 5 | nueva | Vendedor | 2 | Video | «Cómo se tasa una propiedad: lo que mira un tasador» | (propio: criterios de tasación de Proyecto Dos) | PEDÍ TU TASACIÓN |
 | 6 | nueva | Comprador / inversor | 1 | Placa | «Precio publicado vs. precio de cierre: cuánto se negocia hoy» | (buscar: margen de negociación CABA 2026) | QUIERO OPORTUNIDADES |
+| 7 | nueva | Inversor | 3 | Carrusel | «¿En cuántos años se paga un depto alquilándolo en Palermo, Belgrano o Núñez?» (tramos con nombre, un barrio por renglón) | hallazgos/2026-11-25-rentabilidad-alquiler-por-barrio.md | HABLEMOS DE TU INVERSIÓN |
+| 8 | nueva | Inversor | 3 | Placa | «En nuestros barrios el alquiler rinde menos que el promedio: por qué igual conviene comprar ahí» | ídem (4,6–5,2 % vs. 5,74 % CABA) | QUIERO OPORTUNIDADES |
+| 9 | nueva | Comprador | 2 | Placa / video | «¿Alquilo o compro? En Palermo, 22 años de alquiler pagan el depto» | ídem (derivado de Zonaprop sept.) | QUIERO RECIBIR PROPIEDADES |
+| 10 | nueva | Vendedor | 2 | Placa | «Si tu depto es para inversor, mostrale cuánto rinde, no solo cuánto vale» | ídem | PEDÍ TU TASACIÓN |

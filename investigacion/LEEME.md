@@ -24,6 +24,7 @@ ideas.md               banco de ideas por público y pilar (estado: nueva → ap
   agrega otro renglón con fecha nueva.
 - `hallazgos/`: una nota por investigación.
 - `ideas.md`: banco de ideas.
+- `cuentas/`: una ficha por cuenta o competidor que seguimos (qué publican, cómo, qué tomamos y qué no).
 
 ## Reglas
 - Ningún número sin fuente y fecha. Si dos fuentes no coinciden, se cargan las dos y se dice.
