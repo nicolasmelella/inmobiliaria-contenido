@@ -18,10 +18,13 @@ Este repo genera contenido (publicaciones y anuncios, sobre todo **estáticas y 
 ## Imágenes: qué se puede usar
 - **Fotos de propiedades: solo las autorizadas** (columna "Autorizada" en `propiedades/inventario.md`). Hoy son **Caseros 499, Roosevelt 2229 y Luis María Campos 1244**. Si una no figura como autorizada, NO se usa, ni siquiera de fondo o desenfocada.
 - **Las fotos de propiedades no son el eje del contenido.** Por defecto:
-  - Educativo, captación y marca usan **fondos de marca** (`"fondo"`) o **fotos de stock con personas** (estilo de las aprobadas).
+  - Educativo, captación y marca usan **fondos de marca** (`"fondo"`) o **fotos de stock con personas** (estilo de las aprobadas). El stock tiene que tener **licencia comercial** y nunca se presenta como propiedad, cliente o testimonio real.
   - De una propiedad se toma, como mucho, **una escena o foto puntual**.
   - Se usa mucho material de propiedad **solo si el pedido lo dice** explícitamente.
 - Revisar cada foto antes de usarla: que no tenga carteles de otras inmobiliarias, patentes legibles ni personas identificables sin permiso.
+
+## Separación de marcas
+Nada de **Psico Studios** (otra marca del mismo dueño): ni colores, ni logo, ni copys, ni fotos, ni CTA, ni ejemplos. La dirección vigente es **Luis María Campos 559**; "Perú 89" es vieja.
 
 ## Reglas duras
 - Solo colores de la paleta (`plantillas/estilos.css` → `:root`). No usar otros.
