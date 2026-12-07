@@ -1,0 +1,21 @@
+{
+  "formato": "feed",
+  "nota": "Ejemplo con Olleros al 2100. Los datos entre [corchetes] hay que completarlos con la ficha real.",
+  "slides": [
+    { "layout": "propiedad", "foto": "../material/olleros-2100/ol1.jpg", "encuadre": "center 40%",
+      "operacion": "Venta", "barrio": "Belgrano · Olleros al 2100",
+      "titulo": "Petit hôtel de estilo\ncon jardín y pileta",
+      "datos": [ {"icono":"m2","texto":"[000] m²"}, {"icono":"dormitorio","texto":"[0] dorm."}, {"icono":"bano","texto":"[0] baños"}, {"icono":"cochera","texto":"Cochera"} ],
+      "precio": "USD [000.000]" },
+    { "layout": "foto", "foto": "../material/olleros-2100/ol2.jpg", "pie": "Living con boiserie y pisos de madera" },
+    { "layout": "foto", "foto": "../material/olleros-2100/ol4.jpg", "pie": "Ventanal al jardín" },
+    { "layout": "ficha", "foto": "../material/olleros-2100/ol2.jpg",
+      "encabezado": {"icono":"casa", "texto":"Una casa con **historia**\ny todo el confort de hoy"},
+      "datos": [ {"icono":"m2","texto":"**[000]** m² totales"}, {"icono":"ambientes","texto":"**[0]** ambientes"},
+                 {"icono":"dormitorio","texto":"**[0]** dormitorios"}, {"icono":"bano","texto":"**[0]** baños"},
+                 {"icono":"cochera","texto":"Cochera"}, {"icono":"jardin","texto":"Jardín + pileta"} ],
+      "cajas": [ { "tag": "Destacados", "items": ["Fachada de época restaurada", "Ventanal de doble altura al jardín", "A metros de [referencia del barrio]"] } ] },
+    { "layout": "cierre", "foto": "../material/olleros-2100/ol4.jpg",
+      "firma": "Casas que no se repiten.", "pregunta": "¿Querés conocerla?", "cta": "Agendá tu visita" }
+  ]
+}

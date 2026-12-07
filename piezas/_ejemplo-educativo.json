@@ -1,0 +1,20 @@
+{
+  "formato": "feed",
+  "nota": "Carrusel educativo con la estructura aprobada: portada, interior, interior y cierre.",
+  "slides": [
+    { "layout": "portada", "foto": "../material/olleros-2100/ol2.jpg", "icono": "tasacion",
+      "titulo": "¿Cuánto vale realmente\ntu propiedad?", "bajada": "Hay 3 métodos de tasación\ny cada uno sirve en un caso distinto." },
+    { "layout": "numerado", "foto": "../material/olleros-2100/ol4.jpg",
+      "items": [ {"titulo":"Comparación","texto":"Contra propiedades similares:\nrápido, pero no siempre exacto."},
+                 {"titulo":"Costo de reposición","texto":"Cuánto costaría construirla hoy:\nútil cuando no hay comparables."},
+                 {"titulo":"Renta","texto":"Si genera ingresos, se valúa\npor flujo o capitalización."} ] },
+    { "layout": "cajas", "foto": "../material/olleros-2100/ol2.jpg",
+      "encabezado": {"icono":"llave", "texto":"Lo que **suma valor**\nen el corredor norte"},
+      "cajas": [ { "tag": "Suma", "items": ["Luz natural y orientación", "Cochera y espacios verdes", "Cercanía a subte y colegios"] },
+                 { "tag": "Resta", "items": ["Expensas altas sin amenities", "Reformas pendientes"] } ] },
+    { "layout": "cierre", "foto": "../material/olleros-2100/ol1.jpg",
+      "firma": "Tasamos con datos,\nno con suposiciones.",
+      "bajada": "Con las herramientas correctas,\n**tu propiedad encuentra su valor real.**",
+      "cta": "Pedí tu tasación" }
+  ]
+}
