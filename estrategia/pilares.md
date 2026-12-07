@@ -11,6 +11,8 @@ Zona: corredor norte de CABA, con operación en toda la ciudad.
 | 4 | **Barrio / mercado** | Posicionarnos como expertos del corredor norte | "Vivir en Belgrano/Núñez/Colegiales", precios por m², novedades | 10% |
 | 5 | **Marca / equipo** | Humanizar: quiénes somos, operaciones cerradas | Reel del equipo, "Vendida ✓", testimonio | 10% |
 
+> **Imágenes:** incluso en el pilar Propiedades, las fotos del stock son un recurso puntual. El eje visual son los fondos de marca y las fotos de stock con personas. Solo se usan fotos de propiedades **autorizadas** (ver `propiedades/inventario.md`).
+
 ## Banco de temas
 **Educativo**
 - Bien de Familia ✓ (hecho)

@@ -126,3 +126,6 @@ b, strong { font-weight: 700; }
 .ficha .grilla .dato b { font-weight: 700; }
 
 .foto .pie { position: absolute; left: 64px; bottom: 76px; }
+
+/* Sin foto (gradiente de marca): el CTA celeste se invierte para contrastar */
+.sin-foto .cta { background: var(--blanco); color: var(--azul); }

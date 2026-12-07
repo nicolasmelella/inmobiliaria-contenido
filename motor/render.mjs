@@ -44,10 +44,18 @@ const t = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br
 const url = p => pathToFileURL(path.isAbsolute(p) ? p : path.join(baseDir, p)).href;
 const LOGO = f => pathToFileURL(path.join(RAIZ, 'marca/logos', f)).href;
 
+// Gradientes del manual (para piezas sin foto)
+const GRADIENTES = {
+  azul: 'linear-gradient(160deg,var(--celeste),var(--azul) 60%,#0d2350)',
+  'celeste-azul': 'linear-gradient(135deg,#5fd3e6,var(--celeste) 25%,var(--azul) 80%)',
+  'azul-violeta': 'linear-gradient(135deg,var(--azul),#3a63c9 45%,var(--violeta) 85%,#c07ae0)',
+  'violeta-celeste': 'linear-gradient(135deg,var(--violeta),#6a86e0 50%,#5fd3e6)',
+  negro: 'linear-gradient(90deg,var(--negro) 0%,#2a2a2a 55%,#7a7a7a 100%)',
+};
 const flecha = cls => `<div class="flecha ${cls || ''}">${icono('flecha')}</div>`;
 const fondo = (s, blur, tinte) => s.foto
   ? `<div class="bg ${blur ? 'blur' : ''}" style="background-image:url('${url(s.foto)}');background-position:${s.encuadre || 'center'}"></div><div class="tinte ${tinte || ''}"></div>`
-  : `<div class="bg" style="background:linear-gradient(160deg,var(--celeste),var(--azul) 60%,#0d2350)"></div>`;
+  : `<div class="bg" style="background:${GRADIENTES[s.fondo] || GRADIENTES.azul}"></div>`;
 const logo = (s, f = 'horizontal-blanco.png') => s.logo === false ? '' : `<img class="logo" src="${LOGO(f)}">`;
 const marco = s => s.marco === false ? '' : '<div class="marco"></div>';
 
@@ -117,7 +125,7 @@ for (const [i, s] of slides.entries()) {
   const fn = LAYOUTS[s.layout];
   if (!fn) { console.error(`Layout desconocido: ${s.layout}. Opciones: ${Object.keys(LAYOUTS).join(', ')}`); process.exit(1); }
   const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="${css}"></head>
-    <body><div class="slide ${formato === 'story' ? 'story' : ''} ${s.layout} ${s.layout === 'propiedad' ? 'prop' : ''}">${fn(s)}</div></body></html>`;
+    <body><div class="slide ${formato === 'story' ? 'story' : ''} ${s.layout} ${s.layout === 'propiedad' ? 'prop' : ''} ${s.foto ? '' : 'sin-foto'}">${fn(s)}</div></body></html>`;
   const tmp = path.join(salida, `.tmp-${i}.html`);
   fs.writeFileSync(tmp, html);
   await page.goto(pathToFileURL(tmp).href);
