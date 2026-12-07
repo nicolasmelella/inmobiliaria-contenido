@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "render": "node motor/render.mjs"
+    "aprobado": "node motor/aprobado/render.mjs"
   },
   "devDependencies": {
     "@fontsource/montserrat": "^5.3.1",

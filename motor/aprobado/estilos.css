@@ -1,0 +1,130 @@
+/* Proyecto Dos Realty: estilo de los carruseles APROBADOS del diseñador (oct 2025).
+   Complementa motor/placa.py y motor/carrusel.py, que siguen el formato de los posteos del feed.
+   No inventar colores: usar solo las variables de :root. */
+
+@font-face { font-family: Poppins; font-weight: 400; src: url(../../fuentes/Poppins-Regular.ttf); }
+@font-face { font-family: Poppins; font-weight: 500; src: url(../../fuentes/Poppins-Medium.ttf); }
+@font-face { font-family: Poppins; font-weight: 600; src: url(../../fuentes/Poppins-SemiBold.ttf); }
+@font-face { font-family: Poppins; font-weight: 700; src: url(../../fuentes/Poppins-Bold.ttf); }
+@font-face { font-family: Poppins; font-weight: 800; src: url(../../fuentes/Poppins-Bold.ttf); }
+@font-face { font-family: Montserrat; font-weight: 400; src: url(../../fuentes/Montserrat-SemiBold.ttf); }
+@font-face { font-family: Montserrat; font-weight: 700; src: url(../../fuentes/Montserrat-Bold.ttf); }
+@font-face { font-family: Firma; font-weight: 400; src: url(../../fuentes/MrDafoe-Regular.woff2); }
+
+:root {
+  /* Paleta neutra */
+  --negro: #080808;
+  --blanco: #FFFFFF;
+  --gris: #606060;
+  --arena: #DDC5A2;
+  /* Paleta complementaria */
+  --azul: #27529E;
+  --celeste: #3DAAD2;
+  --naranja: #E89064;
+  --violeta: #7664CA;
+
+  --fuente: Poppins, Montserrat, sans-serif;
+  --borde: 3px solid rgba(255,255,255,.92);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #000; }
+body { font-family: var(--fuente); color: var(--blanco); -webkit-font-smoothing: antialiased; }
+
+.slide { position: relative; width: 1080px; height: 1350px; overflow: hidden; }
+.slide.story { height: 1920px; }
+
+/* Foto de fondo + tratamiento de color de marca */
+.bg { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.bg.blur { filter: blur(16px) saturate(1.05); transform: scale(1.08); }
+.tinte { position: absolute; inset: 0;
+  background:
+    linear-gradient(to top, rgba(8,30,70,.92) 0%, rgba(39,82,158,.55) 30%, rgba(61,170,210,.12) 62%, rgba(0,0,0,0) 80%),
+    linear-gradient(rgba(8,8,8,.12), rgba(8,8,8,.12)); }
+.tinte.fuerte { background:
+    linear-gradient(to top, rgba(8,30,70,.85) 0%, rgba(39,82,158,.55) 45%, rgba(61,170,210,.35) 100%),
+    linear-gradient(rgba(8,8,8,.25), rgba(8,8,8,.25)); }
+.tinte.prop { background: linear-gradient(to top, rgba(8,30,70,.95) 0%, rgba(20,55,120,.8) 30%, rgba(39,82,158,.35) 52%, rgba(0,0,0,0) 70%); }
+.tinte.suave { background: linear-gradient(to top, rgba(8,30,70,.88) 0%, rgba(39,82,158,.35) 25%, rgba(0,0,0,0) 50%); }
+
+.marco { position: absolute; inset: 40px 24px; border: 2px solid rgba(255,255,255,.85); border-radius: 46px; pointer-events: none; }
+
+.contenido { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; }
+
+.logo { position: absolute; left: 50%; transform: translateX(-50%); bottom: 112px; width: 350px; }
+.story .logo { bottom: 230px; }
+.isotipo-esquina { position: absolute; right: 64px; top: 70px; width: 70px; opacity: .95; }
+
+.icono-circulo { width: 136px; height: 136px; border-radius: 50%; background: rgba(255,255,255,.96);
+  display: flex; align-items: center; justify-content: center; flex: none; }
+.icono-circulo svg { width: 76px; height: 76px; stroke: #8a8a8a; stroke-width: 1.4; }
+
+.flecha { width: 140px; height: 64px; border: var(--borde); border-radius: 40px; display: flex; align-items: center; justify-content: center; flex: none; }
+.flecha svg { width: 64px; height: 40px; stroke: #fff; stroke-width: 1.6; }
+.flecha.abajo-der { position: absolute; right: 64px; bottom: 68px; }
+
+h1 { font-weight: 700; font-size: 60px; line-height: 1.12; text-align: center; letter-spacing: -.5px; }
+.bajada { font-weight: 400; font-size: 42px; line-height: 1.2; text-align: center; }
+b, strong { font-weight: 700; }
+.sombra { text-shadow: 0 2px 18px rgba(0,0,0,.25); }
+
+/* ---- portada ---- */
+.portada .bloque { position: absolute; left: 90px; right: 90px; bottom: 270px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.story.portada .bloque { bottom: 420px; }
+.portada .icono-circulo { margin-bottom: 24px; }
+.portada .flecha { margin-top: 26px; }
+
+/* ---- cajas (lista con checks) ---- */
+.cajas .pila { position: absolute; left: 92px; right: 64px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 70px; }
+.encabezado { display: flex; align-items: center; margin-left: 80px; margin-bottom: -10px; }
+.encabezado .pildora { border: var(--borde); border-left: none; border-radius: 0 70px 70px 0; margin-left: -40px; padding: 18px 40px 18px 64px;
+  font-size: 40px; line-height: 1.12; font-weight: 400; }
+.caja { position: relative; border: var(--borde); border-radius: 70px; padding: 64px 40px 44px 56px; }
+.caja .tag { position: absolute; top: -32px; left: -4px; background: rgba(255,255,255,.96); color: #8a8a8a;
+  font-size: 38px; padding: 12px 60px; border-radius: 46px; }
+.caja ul { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.caja li { display: flex; gap: 14px; font-size: 38px; line-height: 1.16; }
+.caja li svg { width: 40px; height: 40px; flex: none; margin-top: 4px; stroke: #fff; stroke-width: 2.2; }
+
+/* ---- numerado ---- */
+.numerado .lista { position: absolute; left: 110px; right: 90px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 70px; }
+.numerado .fila .cab { display: flex; align-items: center; gap: 30px; }
+.numerado .num { font-weight: 800; font-size: 120px; line-height: .9; width: 150px; }
+.numerado .barra { width: 6px; height: 96px; background: #fff; }
+.numerado .titulo { font-weight: 700; font-size: 46px; }
+.numerado .texto { margin: 18px 0 0 186px; font-size: 38px; line-height: 1.16; }
+
+/* ---- cierre ---- */
+.cierre .bloque { position: absolute; left: 80px; right: 80px; bottom: 270px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.story.cierre .bloque { bottom: 420px; }
+.firma { font-family: Firma, cursive; font-size: 104px; line-height: 1.0; text-align: center; font-weight: 400; }
+.cta { background: var(--celeste); color: #fff; font-weight: 700; font-size: 44px; padding: 6px 36px 10px; border-radius: 30px; }
+.cierre .pregunta { font-weight: 700; font-size: 44px; text-align: center; }
+
+/* ---- propiedad ---- */
+.chip { display: inline-flex; align-items: center; gap: 12px; background: rgba(255,255,255,.96); color: var(--azul);
+  font-weight: 700; font-size: 30px; letter-spacing: 3px; text-transform: uppercase; padding: 12px 30px; border-radius: 40px; }
+.chip.borde { background: transparent; color: #fff; border: var(--borde); letter-spacing: 1px; text-transform: none; font-weight: 500; }
+.chip svg { width: 32px; height: 32px; stroke: currentColor; stroke-width: 2; }
+.prop .bloque { position: absolute; left: 80px; right: 80px; bottom: 260px; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.story.prop .bloque { bottom: 400px; }
+.prop .chips { display: flex; gap: 14px; flex-wrap: wrap; }
+.prop h1 { text-align: left; font-size: 64px; }
+.prop .bajada { text-align: left; font-size: 38px; }
+.datos { display: flex; gap: 26px; flex-wrap: wrap; margin-top: 6px; }
+.dato { display: flex; align-items: center; gap: 10px; font-size: 32px; font-weight: 500; }
+.dato svg { width: 40px; height: 40px; stroke: #fff; stroke-width: 1.8; }
+.precio { font-weight: 800; font-size: 64px; letter-spacing: -.5px; }
+.precio small { font-weight: 400; font-size: 32px; letter-spacing: 0; margin-left: 10px; opacity: .9; }
+.prop .logo { left: auto; right: 80px; transform: none; width: 300px; bottom: 100px; }
+.story.prop .logo { bottom: 220px; }
+
+.ficha .pila { position: absolute; left: 92px; right: 64px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 60px; }
+.ficha .grilla { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 30px; }
+.ficha .grilla .dato { font-size: 36px; font-weight: 400; }
+.ficha .grilla .dato b { font-weight: 700; }
+
+.foto .pie { position: absolute; left: 64px; bottom: 76px; }
+
+/* Sin foto (gradiente de marca): el CTA celeste se invierte para contrastar */
+.sin-foto .cta { background: var(--blanco); color: var(--azul); }

@@ -1,0 +1,117 @@
+#!/usr/bin/env bash
+# Prueba de humo: arma un video completo SIN servicios externos (sin ElevenLabs ni Whisper).
+# Genera imágenes y audio de mentira con ffmpeg, subtítulos con tiempos inventados, borrador, final y hoja.
+#   bash tests/prueba_humo.sh
+set -euo pipefail
+cd "$(dirname "$0")/.."
+T=tests/_humo; rm -rf "$T"; mkdir -p "$T/img"
+# La prueba usa una marca propia (no toca marca/marca.json del proyecto)
+export MOTOR_MARCA="$PWD/$T/marca.json"
+
+ffmpeg -loglevel error -y -f lavfi -i "testsrc2=s=1600x1200:d=1" -frames:v 1 "$T/img/a.jpg"
+ffmpeg -loglevel error -y -f lavfi -i "mandelbrot=s=1200x1800" -frames:v 1 "$T/img/b.jpg"
+ffmpeg -loglevel error -y -f lavfi -i "testsrc=s=1920x1080:r=30:d=4" -c:v libx264 -pix_fmt yuv420p "$T/img/clip.mp4"
+ffmpeg -loglevel error -y -f lavfi -i "color=c=white:s=600x200,format=rgba" -frames:v 1 "$T/logo.png"
+ffmpeg -loglevel error -y -f lavfi -i "sine=f=220:d=9" -ac 1 "$T/voz.mp3"
+
+cat > "$T/marca.json" <<'EOF'
+{"nombre": "Prueba", "colores": {"fondo": "#1A1A2E", "texto": "#FFFFFF", "acento": "#FFC400", "borde": "#000000"},
+ "fuentes": {}, "logo": "logo.png", "cta": {"texto": "Pedí tu tasación", "color": "#FFC400", "estilo": "rellena"}}
+EOF
+cat > "$T/guion.txt" <<'EOF'
+¿Publicaste tu depto? | y no te llaman
+Puede ser el precio | no la propiedad
+Pedí tu tasación
+EOF
+cat > "$T/palabras.json" <<'EOF'
+[{"palabra":"¿Publicaste","inicio":0.2,"fin":0.7},{"palabra":"tu","inicio":0.7,"fin":0.8},{"palabra":"depto?","inicio":0.8,"fin":1.3},{"palabra":"y","inicio":1.4,"fin":1.5},{"palabra":"no","inicio":1.5,"fin":1.7},{"palabra":"te","inicio":1.7,"fin":1.8},{"palabra":"llaman","inicio":1.8,"fin":2.5},{"palabra":"Puede","inicio":3.0,"fin":3.3},{"palabra":"ser","inicio":3.3,"fin":3.5},{"palabra":"el","inicio":3.5,"fin":3.6},{"palabra":"precio","inicio":3.6,"fin":4.1},{"palabra":"no","inicio":4.2,"fin":4.4},{"palabra":"la","inicio":4.4,"fin":4.5},{"palabra":"propiedad","inicio":4.5,"fin":5.1},{"palabra":"Pedí","inicio":5.6,"fin":5.9},{"palabra":"tu","inicio":5.9,"fin":6.0},{"palabra":"tasación","inicio":6.0,"fin":6.8}]
+EOF
+cat > "$T/plan.json" <<'EOF'
+{
+  "salida": "salida/video.mp4",
+  "voz": "voz.mp3",
+  "subtitulos": "subs.ass",
+  "transicion": "fundido",
+  "escenas": [
+    {"src": "img/a.jpg", "dur": 2.5, "mov": "acercar", "foco": [0.5, 0.3]},
+    {"src": "img/clip.mp4", "dur": 2.5, "desde": 0.5, "transicion": "corte"},
+    {"src": "img/b.jpg", "dur": 2.0, "mov": "izquierda"}
+  ],
+  "cierre": true
+}
+EOF
+
+python3 motor/subtitulos.py --guion "$T/guion.txt" --palabras "$T/palabras.json" --salida "$T/subs.ass" --hasta 7.0
+python3 motor/armar.py "$T/plan.json" --borrador
+python3 motor/armar.py "$T/plan.json"
+python3 motor/hoja.py "$T/salida/video_9x16.mp4" "$T/salida/hoja_9x16.jpg" --ass "$T/subs.ass"
+python3 motor/hoja.py "$T/salida/video_4x5.mp4" "$T/salida/hoja_4x5.jpg" --ass "$T/subs.ass"
+dim() { ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 "$1"; }
+[ "$(dim "$T/salida/video_9x16.mp4")" = "1080,1920" ] || { echo "FALLA 9:16"; exit 1; }
+[ "$(dim "$T/salida/video_4x5.mp4")" = "1080,1350" ] || { echo "FALLA 4:5"; exit 1; }
+
+# Placas: sobre foto, sobre un cuadro del video y sobre color
+# p1: logo, CTA y acento salen solos de la marca
+python3 motor/placa.py --texto "¿Cuánto vale *tu propiedad*? | Tasamos con datos" --imagen "$T/img/b.jpg" --salida "$T/salida/placas/p1"
+python3 motor/placa.py --texto "*Belgrano* para invertir | lo que tenés que saber" --video "$T/img/clip.mp4" --t 2.0 \
+  --logo "$T/logo.png" --cta "Hablemos de tu inversión" --estilo-cta rellena --color-cta "#FFC400" --formatos 1x1,4x5,9x16 \
+  --salida "$T/salida/placas/p2"
+python3 motor/placa.py --texto "Lotes *para construir*" --fondo "#F2EFE6" --color-acento "#C2410C" \
+  --sin-logo --cta "Quiero vender" --estilo-cta contorno --salida "$T/salida/placas/p3"
+# p4: etiqueta con degradado arriba del título
+python3 motor/placa.py --texto "Descubrí el estilo de vida | que buscás" --etiqueta "Propiedades seleccionadas" \
+  --imagen "$T/img/a.jpg" --salida "$T/salida/placas/p4"
+python3 - "$T/salida/placas" <<'PY'
+import sys
+from pathlib import Path
+from PIL import Image
+esperado = {"1x1": (1080, 1080), "4x5": (1080, 1350), "9x16": (1080, 1920)}
+n = 0
+for f in Path(sys.argv[1]).glob("*.png"):
+    fmt = f.stem.split("_")[-1]
+    assert Image.open(f).size == esperado[fmt], f
+    n += 1
+assert n == 9, n
+print(f"placas OK ({n})")
+PY
+# Explainer (marca separada, sin voz: ritmo estimado) en 9:16 y 4:5
+E="$T/explainer"; mkdir -p "$E"
+cp explainer/ejemplo/plan.json "$E/plan.json"
+python3 - "$E/plan.json" <<'PY'
+import json, sys
+p = sys.argv[1]; d = json.load(open(p)); d.pop("voz"); d.pop("palabras"); json.dump(d, open(p, "w"), ensure_ascii=False)
+PY
+cp "$T/img/a.jpg" "$E/foto.jpg"
+printf '{"colores": {"acento": "#22C55E"}, "fuentes": {}, "logo": "%s", "cta": {"texto": "Seguinos"}}' "$PWD/$T/logo.png" > "$E/marca.json"
+python3 explainer/explainer.py "$E/plan.json" --marca "$E/marca.json" --borrador | tail -1
+python3 explainer/explainer.py "$E/plan.json" --marca "$E/marca.json" --formato 4x5 | tail -1
+[ "$(dim "$E/salida/explainer_9x16_borrador.mp4")" = "540,960" ] || { echo "FALLA explainer 9:16"; exit 1; }
+[ "$(dim "$E/salida/explainer_4x5.mp4")" = "1080,1350" ] || { echo "FALLA explainer 4:5"; exit 1; }
+python3 motor/hoja.py "$E/salida/explainer_4x5.mp4" "$E/hoja.jpg" --cada 4 | tail -1
+# Carrusel (con la marca de prueba) en 4:5 y 1:1
+K="$T/carrusel"; mkdir -p "$K/mis-imagenes"
+cp ejemplo/carrusel.json "$K/" && sed -i.bak 's#\.\./mis-imagenes/#mis-imagenes/#g' "$K/carrusel.json"
+cp "$T/img/b.jpg" "$K/mis-imagenes/fachada-belgrano.jpg"; cp "$T/img/a.jpg" "$K/mis-imagenes/living-luminoso.jpg"
+python3 motor/carrusel.py "$K/carrusel.json" --salida "$K/out45" | tail -1
+python3 motor/carrusel.py "$K/carrusel.json" --formato 1x1 --salida "$K/out11" | tail -1
+python3 - "$K" <<'PY'
+import sys
+from pathlib import Path
+from PIL import Image
+k = Path(sys.argv[1])
+for carpeta, tam in (("out45", (1080, 1350)), ("out11", (1080, 1080))):
+    pngs = sorted((k / carpeta).glob("[0-9][0-9].png"))
+    assert len(pngs) == 8, (carpeta, len(pngs))
+    assert all(Image.open(p).size == tam for p in pngs), carpeta
+    assert (k / carpeta / "carrusel.pdf").stat().st_size > 10000
+print("carrusel OK (8 placas en 4:5 y 1:1 + PDF)")
+PY
+# Carrusel con el estilo aprobado (Node + Playwright). Se salta si no hay Node.
+if command -v node >/dev/null && [ -d node_modules/lucide-static ]; then
+  node motor/aprobado/render.mjs ejemplo/aprobado-educativo.json "$T/aprobado" >/dev/null
+  [ "$(ls "$T/aprobado"/*.png | wc -l)" -eq 4 ] || { echo "FALLA aprobado"; exit 1; }
+  echo "aprobado OK (4 placas)"
+else
+  echo "aprobado SALTEADO (falta Node o npm install)"
+fi
+echo "PRUEBA DE HUMO OK -> $T/salida/"

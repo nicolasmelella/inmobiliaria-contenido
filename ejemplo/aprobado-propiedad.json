@@ -1,0 +1,20 @@
+{
+  "formato": "feed",
+  "nota": "Ejemplo con Luis María Campos 1244 (fotos autorizadas). Los datos entre [corchetes] hay que completarlos con la ficha real. Las fotos traen marca de agua P2 abajo a la derecha: el tinte y el logo la cubren.",
+  "slides": [
+    { "layout": "propiedad", "foto": "../mis-imagenes/propiedades/lmc-1244/DSC08583.jpg", "encuadre": "30% center",
+      "operacion": "[Venta]", "barrio": "Belgrano · Luis María Campos 1244",
+      "titulo": "Living comedor amplio\ny luminoso",
+      "datos": [ {"icono":"m2","texto":"[000] m²"}, {"icono":"ambientes","texto":"[0] amb."}, {"icono":"dormitorio","texto":"[0] dorm."}, {"icono":"bano","texto":"[0] baños"} ],
+      "precio": "USD [000.000]" },
+    { "layout": "foto", "foto": "../mis-imagenes/propiedades/lmc-1244/DSC08631.jpg", "encuadre": "40% center", "pie": "Hall de entrada con vidrio y madera" },
+    { "layout": "ficha", "foto": "../mis-imagenes/propiedades/lmc-1244/DSC08583.jpg",
+      "encabezado": {"icono":"casa", "texto":"Todo lo que necesitás\nen **Luis María Campos**"},
+      "datos": [ {"icono":"m2","texto":"**[000]** m² totales"}, {"icono":"ambientes","texto":"**[0]** ambientes"},
+                 {"icono":"dormitorio","texto":"**[0]** dormitorios"}, {"icono":"bano","texto":"**[0]** baños"},
+                 {"icono":"cochera","texto":"[Cochera]"}, {"icono":"expensas","texto":"Exp. **$[000.000]**"} ],
+      "cajas": [ { "tag": "Destacados", "items": ["Cocina integrada con cerramiento de vidrio", "Pisos de porcellanato de gran formato", "[Dato de ubicación concreto]"] } ] },
+    { "layout": "cierre", "fondo": "celeste-azul",
+      "firma": "Tu próximo hogar\nestá en Belgrano.", "pregunta": "¿Querés conocerla?", "cta": "Agendá tu visita" }
+  ]
+}

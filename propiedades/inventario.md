@@ -26,4 +26,6 @@ Carpetas autorizadas:
 - Roosevelt 2229: https://drive.google.com/drive/folders/17PzNL-iWFQqvjVGnYceBAo0DeTEIKJVE
 - Luis María Campos 1244: https://drive.google.com/drive/folders/1pbEC73k0nBjjtIMbBw9aNIficXUG1swZ
 
+Las fotos autorizadas que se bajen van en `mis-imagenes/propiedades/<propiedad>/` (no se suben al repo).
+
 Para cada propiedad, completar `propiedades/<calle>.md` copiando `_plantilla.md`.

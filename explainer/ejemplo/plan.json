@@ -1,0 +1,168 @@
+{
+  "salida": "salida/explainer.mp4",
+  "voz": "voz.mp3",
+  "palabras": "palabras.json",
+  "escenas": [
+    {
+      "texto": "¿Qué vende más rápido una propiedad: el precio o las fotos?",
+      "clave": [
+        "fotos?"
+      ],
+      "visual": {
+        "tipo": "iconos",
+        "separador": "o",
+        "items": [
+          {
+            "icono": "moneda",
+            "etiqueta": "Precio",
+            "en": "precio"
+          },
+          {
+            "icono": "check",
+            "etiqueta": "Fotos",
+            "acento": true,
+            "en": "fotos"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Todos los compradores miran el mismo barrio.",
+      "clave": [
+        "barrio."
+      ],
+      "visual": {
+        "tipo": "grupo",
+        "centro": {
+          "icono": "persona",
+          "etiqueta": "Comprador"
+        },
+        "alrededor": "casa",
+        "cantidad": 6,
+        "en": "miran"
+      }
+    },
+    {
+      "texto": "Y si el aviso no convence, pasan al siguiente.",
+      "clave": [
+        "siguiente."
+      ],
+      "visual": {
+        "tipo": "iconos",
+        "items": [
+          {
+            "icono": "mensaje"
+          },
+          {
+            "icono": "reloj",
+            "etiqueta": "Sin consultas",
+            "en": "convence"
+          }
+        ]
+      },
+      "sello": {
+        "texto": "Pasan",
+        "en": "pasan"
+      }
+    },
+    {
+      "texto": "Las consultas llegan por portales, redes y recomendaciones.",
+      "clave": [
+        "llegan"
+      ],
+      "visual": {
+        "tipo": "etiquetas",
+        "items": [
+          "Portales",
+          "Redes",
+          "Recomendaciones"
+        ],
+        "icono": "persona",
+        "en": [
+          "portales",
+          "redes",
+          "recomendaciones"
+        ]
+      }
+    },
+    {
+      "texto": "Antes de publicar, revisá tres cosas.",
+      "clave": [
+        "tres"
+      ],
+      "visual": {
+        "tipo": "lista",
+        "items": [
+          "¿Precio tasado?",
+          "¿Buenas fotos?",
+          "¿Papeles listos?"
+        ],
+        "en": [
+          "antes",
+          "revisá",
+          "cosas"
+        ]
+      }
+    },
+    {
+      "texto": "Si salís caro, las consultas caen.",
+      "clave": [
+        "caen."
+      ],
+      "visual": {
+        "tipo": "grafico",
+        "puntos": [
+          90,
+          62,
+          48,
+          41,
+          38
+        ],
+        "etiquetas": [
+          "Sem. 1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "en": "salís"
+      },
+      "sello": {
+        "texto": "Ejemplo",
+        "en": "caen"
+      }
+    },
+    {
+      "texto": "Con una tasación con datos, el precio se defiende solo.",
+      "clave": [
+        "datos,"
+      ],
+      "visual": {
+        "tipo": "numero",
+        "valor": "[X]",
+        "etiqueta": "dato con fuente (reemplazar)",
+        "en": "tasación"
+      }
+    },
+    {
+      "texto": "Así trabajamos en el día a día.",
+      "visual": {
+        "tipo": "imagen",
+        "src": "foto.jpg",
+        "alto": 0.75
+      }
+    },
+    {
+      "texto": "¿Quién vende primero? El que sale bien tasado.",
+      "clave": [
+        "tasado."
+      ],
+      "visual": {
+        "tipo": "titulo",
+        "texto": "¿Quién vende primero?",
+        "icono": "estrella"
+      }
+    }
+  ],
+  "cierre": true
+}
