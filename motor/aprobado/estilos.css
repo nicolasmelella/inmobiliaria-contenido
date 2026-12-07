@@ -92,7 +92,7 @@ b, strong { font-weight: 700; }
 .numerado .num { font-weight: 800; font-size: 120px; line-height: .9; width: 150px; }
 .numerado .barra { width: 6px; height: 96px; background: #fff; }
 .numerado .titulo { font-weight: 700; font-size: 46px; }
-.numerado .texto { margin: 18px 0 0 186px; font-size: 38px; line-height: 1.16; }
+.numerado .texto { margin: 18px 0 0 216px; font-size: 38px; line-height: 1.16; }
 
 /* ---- cierre ---- */
 .cierre .bloque { position: absolute; left: 80px; right: 80px; bottom: 270px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
@@ -128,3 +128,32 @@ b, strong { font-weight: 700; }
 
 /* Sin foto (gradiente de marca): el CTA celeste se invierte para contrastar */
 .sin-foto .cta { background: var(--blanco); color: var(--azul); }
+
+/* Fuente del dato (regla: todo número con fuente y fecha visible) */
+.fuente { position: absolute; left: 64px; bottom: 74px; max-width: 760px; font-size: 22px; line-height: 1.25; opacity: .85; }
+.portada .fuente, .cierre .fuente, .prop .fuente { left: 50%; transform: translateX(-50%); bottom: 62px; white-space: nowrap; text-align: center; max-width: 900px; }
+
+/* ---- variantes para piezas de datos ---- */
+/* numerado con valor: el dato manda, la numeración acompaña */
+.numerado .cabecera { font-size: 40px; line-height: 1.2; font-weight: 500; margin-bottom: -10px; }
+.con-valor .lista { gap: 46px; }
+.con-valor .num { font-size: 64px; width: 84px; }
+.con-valor .barra { height: 60px; }
+.con-valor .titulo { font-size: 44px; font-weight: 600; }
+.numerado .valor { margin: 6px 0 0 150px; font-weight: 800; font-size: 76px; line-height: 1; color: var(--arena); letter-spacing: -.5px; }
+.numerado .valor small, .numerado .valor .chico { font-size: 38px; font-weight: 500; color: #fff; }
+/* viñetas de cajas: número o ninguna; fila de tabla con valor en acento */
+.caja li .nro { flex: none; width: 46px; height: 46px; margin-top: 2px; border-radius: 50%; background: rgba(255,255,255,.96); color: var(--azul);
+  font-size: 28px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.caja li.fila-tabla { align-items: baseline; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.3); }
+.caja li.fila-tabla:last-child { border-bottom: none; }
+.caja li.fila-tabla .valor { margin-left: auto; font-weight: 700; color: var(--arena); }
+/* grande: más cuerpo para piezas con poco texto */
+.grande h1 { font-size: 84px; }
+.grande.portada .bajada { font-size: 44px; }
+.grande .caja li { font-size: 48px; gap: 20px; }
+.grande .caja ul { gap: 18px; }
+.grande .encabezado .pildora { font-size: 46px; }
+.grande.cierre .firma { font-size: 128px; }
+.grande.cierre .bajada { font-size: 46px; }
+.grande .cta { font-size: 50px; padding: 10px 48px 14px; }

@@ -53,6 +53,15 @@ const GRADIENTES = {
   'violeta-celeste': 'linear-gradient(135deg,var(--violeta),#6a86e0 50%,#5fd3e6)',
   negro: 'linear-gradient(90deg,var(--negro) 0%,#2a2a2a 55%,#7a7a7a 100%)',
 };
+// Ítem de caja: "Palermo | USD 152.000" -> fila de tabla (valor a la derecha, en acento)
+const vineta = (v, i) => v === 'ninguna' ? '' : v === 'numero' ? `<span class="nro">${i + 1}</span>` : icono(v || 'check');
+const item = (txt, v, i) => {
+  const [a, b] = String(txt).split(' | ');
+  return b !== undefined
+    ? `<li class="fila-tabla">${vineta(v, i)}<span>${t(a)}</span><span class="valor">${t(b)}</span></li>`
+    : `<li>${vineta(v, i)}<span>${t(a)}</span></li>`;
+};
+const cajasHTML = cs => (cs || []).map(c => `<div class="caja"><div class="tag">${t(c.tag)}</div><ul>${c.items.map((x, i) => item(x, c.vineta, i)).join('')}</ul></div>`).join('');
 const flecha = cls => `<div class="flecha ${cls || ''}">${icono('flecha')}</div>`;
 const fondo = (s, blur, tinte) => s.foto
   ? `<div class="bg ${blur ? 'blur' : ''}" style="background-image:url('${url(s.foto)}');background-position:${s.encuadre || 'center'}"></div><div class="tinte ${tinte || ''}"></div>`
@@ -72,12 +81,13 @@ const LAYOUTS = {
   cajas: s => `${fondo(s, true, 'fuerte')}
     <div class="pila">
       ${s.encabezado ? `<div class="encabezado"><div class="icono-circulo">${icono(s.encabezado.icono || 'casa')}</div><div class="pildora">${t(s.encabezado.texto)}</div></div>` : ''}
-      ${(s.cajas || []).map(c => `<div class="caja"><div class="tag">${t(c.tag)}</div><ul>${c.items.map(i => `<li>${icono('check')}<span>${t(i)}</span></li>`).join('')}</ul></div>`).join('')}
+      ${cajasHTML(s.cajas)}
     </div>${s.flecha === false ? '' : flecha('abajo-der')}`,
 
   numerado: s => `${fondo(s, false, 'fuerte')}
     <div class="lista">
-      ${(s.items || []).map((it, i) => `<div class="fila"><div class="cab"><div class="num sombra">${String(i + 1).padStart(2, '0')}</div><div class="barra"></div><div class="titulo sombra">${t(it.titulo)}</div></div><div class="texto sombra">${t(it.texto)}</div></div>`).join('')}
+      ${s.titulo ? `<div class="cabecera sombra">${t(s.titulo)}</div>` : ''}
+      ${(s.items || []).map((it, i) => `<div class="fila"><div class="cab"><div class="num sombra">${String(i + 1).padStart(2, '0')}</div><div class="barra"></div><div class="titulo sombra">${t(it.titulo)}</div></div>${it.valor ? `<div class="valor sombra">${t(it.valor)}</div>` : ''}${it.texto ? `<div class="texto sombra">${t(it.texto)}</div>` : ''}</div>`).join('')}
     </div>${s.flecha === false ? '' : flecha('abajo-der')}`,
 
   cierre: s => `${fondo(s, false)}
@@ -106,7 +116,7 @@ const LAYOUTS = {
       <div class="caja"><div class="tag">${t(s.tag || 'Ficha técnica')}</div>
         <div class="grilla">${(s.datos || []).map(d => `<span class="dato">${icono(d.icono)}<span>${t(d.texto)}</span></span>`).join('')}</div>
       </div>
-      ${(s.cajas || []).map(c => `<div class="caja"><div class="tag">${t(c.tag)}</div><ul>${c.items.map(i => `<li>${icono('check')}<span>${t(i)}</span></li>`).join('')}</ul></div>`).join('')}
+      ${cajasHTML(s.cajas)}
     </div>${s.flecha === false ? '' : flecha('abajo-der')}`,
 
   foto: s => `${fondo(s, false, 'suave')}
@@ -125,8 +135,9 @@ const slides = pieza.slides || [];
 for (const [i, s] of slides.entries()) {
   const fn = LAYOUTS[s.layout];
   if (!fn) { console.error(`Layout desconocido: ${s.layout}. Opciones: ${Object.keys(LAYOUTS).join(', ')}`); process.exit(1); }
+  const fuente = s.fuente ? `<div class="fuente">${esc(s.fuente)}</div>` : '';
   const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="${css}"></head>
-    <body><div class="slide ${formato === 'story' ? 'story' : ''} ${s.layout} ${s.layout === 'propiedad' ? 'prop' : ''} ${s.foto ? '' : 'sin-foto'}">${fn(s)}</div></body></html>`;
+    <body><div class="slide ${formato === 'story' ? 'story' : ''} ${s.grande ? 'grande' : ''} ${(s.items || []).some(x => x.valor) ? 'con-valor' : ''} ${s.layout} ${s.layout === 'propiedad' ? 'prop' : ''} ${s.foto ? '' : 'sin-foto'}">${fn(s)}${fuente}</div></body></html>`;
   const tmp = path.join(salida, `.tmp-${i}.html`);
   fs.writeFileSync(tmp, html);
   await page.goto(pathToFileURL(tmp).href);

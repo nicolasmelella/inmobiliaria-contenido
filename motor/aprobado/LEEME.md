@@ -21,6 +21,12 @@ node motor/aprobado/render.mjs ejemplo/aprobado-educativo.json   # → salida/ap
 | `foto` | Galería | foto, pie |
 
 - **Fondo sin foto:** `"fondo"` puede ser `azul`, `celeste-azul`, `azul-violeta`, `violeta-celeste` o `negro` (gradientes del manual).
+- **Piezas de datos:**
+  - `numerado` acepta `"titulo"` (qué se mide, arriba) e ítems con `"valor"`: el valor va grande en arena y la numeración se achica.
+  - En `cajas`, `"vineta": "check" | "numero" | "ninguna"` por caja; un ítem `"Palermo | USD 152.000"` se arma como fila de tabla con el valor a la derecha.
+  - `"grande": true` en cualquier slide agranda la tipografía (piezas con poco texto).
+  - Ejemplo completo: `piezas/m2-corredor-norte.json`.
+- **Fuente del dato:** `"fuente": "Fuente: Zonaprop, sept. 2026. Precio publicado."` en cada slide con números (va chica, abajo).
 - **Otras opciones:** `encuadre` (CSS background-position), `marco:false`, `logo:false`, `flecha:false`.
 - **Texto:** `**negrita**` y `\n` para cortar renglón.
 - **Íconos:** casa, llave, documento, reloj, tasacion, ubicacion, dormitorio, bano, cochera, m2, jardin, luz, seguridad, legal, banco, calculadora, edificio, ambientes, antiguedad, expensas, pileta, terraza, amenities, estrella, o cualquier nombre de lucide-static.

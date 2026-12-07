@@ -1,0 +1,30 @@
+{
+  "formato": "feed",
+  "idea": "investigacion/ideas.md #3 · Pilar 1 (datos por barrio) · los tres públicos",
+  "slides": [
+    { "layout": "portada", "fondo": "celeste-azul", "icono": "m2", "grande": true,
+      "titulo": "De USD 2.632\na USD 3.047 el m²",
+      "bajada": "¿Cuánto vale un depto usado\nen el corredor norte?",
+      "fuente": "Fuente: Zonaprop, sept. 2026 (vía El Cronista). Precio publicado." },
+    { "layout": "numerado", "fondo": "azul",
+      "titulo": "Precio publicado del m²\n**depto usado · sept. 2026**",
+      "items": [ {"titulo":"Palermo","valor":"USD 3.047"},
+                 {"titulo":"Núñez","valor":"USD 2.955"},
+                 {"titulo":"Belgrano","valor":"USD 2.834"},
+                 {"titulo":"Colegiales","valor":"USD 2.632"} ],
+      "fuente": "Fuente: Zonaprop, sept. 2026 (vía El Cronista). Departamentos usados, precio publicado promedio." },
+    { "layout": "cajas", "fondo": "azul-violeta", "grande": true,
+      "encabezado": {"icono":"calculadora", "texto":"Llevado a un **2 ambientes**\nde 50 m²"},
+      "cajas": [ { "tag": "Precio publicado aprox.", "vineta": "ninguna",
+                   "items": ["Palermo | USD 152.000", "Núñez | USD 148.000", "Belgrano | USD 142.000", "Colegiales | USD 132.000"] } ],
+      "fuente": "Cálculo propio: precio publicado por m² × 50 m², redondeado. Fuente: Zonaprop, sept. 2026 (vía El Cronista)." },
+    { "layout": "cajas", "fondo": "azul", "grande": true,
+      "encabezado": {"icono":"documento", "texto":"Antes de sacar cuentas,\n**leé la letra chica**"},
+      "cajas": [ { "tag": "Ojo con el dato", "vineta": "numero",
+                   "items": ["Es precio **publicado**, no de cierre (lo que se paga)", "Es un **promedio** del barrio", "Luz, piso, cochera y estado mueven el número"] } ] },
+    { "layout": "cierre", "fondo": "violeta-celeste", "grande": true,
+      "firma": "Cada propiedad\ntiene su número.",
+      "bajada": "Si buscás en el corredor norte,\n**te mostramos opciones reales.**",
+      "cta": "VER PROPIEDADES" }
+  ]
+}
