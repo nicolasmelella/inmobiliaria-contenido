@@ -106,6 +106,11 @@ for carpeta, tam in (("out45", (1080, 1350)), ("out11", (1080, 1080))):
     assert (k / carpeta / "carrusel.pdf").stat().st_size > 10000
 print("carrusel OK (8 placas en 4:5 y 1:1 + PDF)")
 PY
+# Fotos de propiedad con logo (recorte 4:5 + desenfoque)
+F="$T/fotos"; mkdir -p "$F"; cp "$T/img/a.jpg" "$F/a.jpg"; cp "$T/img/b.jpg" "$F/b.jpg"
+printf '{"nombre":"f","carpeta":".","fotos":[{"src":"a.jpg","foco":[0.3,0.5],"desenfocar":[[0.1,0.1,0.3,0.3]]},{"src":"b.jpg"}]}' > "$F/sel.json"
+python3 motor/fotos.py "$F/sel.json" --salida "$F/out" | tail -1
+[ "$(dim "$F/out/f-01.png")" = "1080,1350" ] || { echo "FALLA fotos"; exit 1; }
 # Carrusel con el estilo aprobado (Node + Playwright). Se salta si no hay Node.
 if command -v node >/dev/null && [ -d node_modules/lucide-static ]; then
   node motor/aprobado/render.mjs ejemplo/aprobado-educativo.json "$T/aprobado" >/dev/null
