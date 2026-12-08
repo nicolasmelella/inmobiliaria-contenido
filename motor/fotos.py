@@ -15,13 +15,15 @@ seleccion.json:
     {"src": "comedor.jpg", "desenfocar": [[0.31, 0.55, 0.43, 0.65]]}  # cajas x0,y0,x1,y1 (0 a 1, sobre la foto original)
   ]
 }
+Portada con texto: en una foto, "portada": {"titulo": "LÍNEA 1\\nLÍNEA 2", "datos": "48 M² · COCHERA", "barrio": "RECOLETA"}
+(reemplaza al logo de la esquina: el logo va centrado abajo, entre dos líneas).
 Salida: <salida>/<nombre>-NN.png + vista.jpg (hoja para revisar).
 """
 import argparse
 import json
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 RAIZ = Path(__file__).resolve().parent.parent
 TAMANOS = {"4x5": (1080, 1350), "1x1": (1080, 1080), "9x16": (1080, 1920), "3x2": (1080, 720)}
@@ -79,6 +81,46 @@ def con_logo(im, logo, posicion, ancho_rel):
     return im
 
 
+def portada(im, logo, p):
+    """Texto de portada estilo aviso: degradé oscuro abajo, título en negrita, línea de datos,
+    barrio y el logo centrado entre dos líneas finas. p = {"titulo", "datos", "barrio"}."""
+    W, H = im.size
+    k = H / 720 if W > H else W / 1080           # escala: base 1080x720 (3:2) o ancho 1080
+    f_tit = ImageFont.truetype(str(RAIZ / "fuentes/Poppins-Bold.ttf"), round(40 * k))
+    f_dat = ImageFont.truetype(str(RAIZ / "fuentes/Poppins-Regular.ttf"), round(27 * k))
+    f_bar = ImageFont.truetype(str(RAIZ / "fuentes/Poppins-SemiBold.ttf"), round(27 * k))
+    lineas = [(l, f_tit) for l in p["titulo"].upper().split("\n")]
+    lineas += [(l, f_dat) for l in p.get("datos", "").upper().split("\n") if l]
+    if p.get("barrio"):
+        lineas.append((p["barrio"].upper(), f_bar))
+    d = ImageDraw.Draw(im)
+    alto_txt = sum(d.textbbox((0, 0), l, font=f)[3] + round(6 * k) for l, f in lineas)
+    lw = round(150 * k)
+    lg = logo.resize((lw, round(logo.height * lw / logo.width)), Image.LANCZOS)
+    pie = round(28 * k) + lg.height + round(26 * k)
+    y0 = H - pie - alto_txt
+    # degradé desde un poco arriba del texto hasta abajo
+    franja = H - y0 + round(110 * k)
+    grad = Image.new("L", (1, franja))
+    for i in range(franja):
+        grad.putpixel((0, i), round(225 * min(1, (i / franja) * 1.35) ** 1.5))
+    im.paste(Image.new("RGB", (W, franja), (6, 10, 22)), (0, H - franja), grad.resize((W, franja)))
+    d = ImageDraw.Draw(im)
+    y = y0
+    for l, f in lineas:
+        bb = d.textbbox((0, 0), l, font=f)
+        d.text(((W - (bb[2] - bb[0])) / 2 - bb[0], y), l, font=f, fill="white")
+        y += bb[3] + round(6 * k)
+    # logo entre dos líneas
+    yl = H - round(26 * k) - lg.height
+    im.paste(lg, ((W - lg.width) // 2, yl), lg)
+    ym = yl + lg.height // 2
+    margen, hueco = round(W * 0.08), round(lg.width / 2 + 24 * k)
+    d.line([(margen, ym), (W / 2 - hueco, ym)], fill="white", width=max(1, round(1.5 * k)))
+    d.line([(W / 2 + hueco, ym), (W - margen, ym)], fill="white", width=max(1, round(1.5 * k)))
+    return im
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("seleccion")
@@ -104,7 +146,9 @@ def main():
         im = desenfocar(im, f.get("desenfocar", []))
         im = (entera(im, ancho, alto) if a.sin_recorte
               else recortar(im, ancho, alto, f.get("foco", [0.5, 0.5])))
-        if f.get("logo", True):
+        if f.get("portada"):
+            im = portada(im, logo, f["portada"])
+        elif f.get("logo", True):
             im = con_logo(im, logo, f.get("logo_posicion", cfg.get("posicion", "arriba-izq")),
                           f.get("logo_ancho", cfg.get("ancho", 0.30)))
         out = salida / f"{sel['nombre']}-{i:02d}.png"

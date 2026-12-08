@@ -18,7 +18,12 @@
           0.545,
           0.565
         ]
-      ]
+      ],
+      "portada": {
+        "titulo": "2 ambientes apto Airbnb\na metros de Av. Santa Fe",
+        "datos": "48 m² · cochera fija · pileta · SUM",
+        "barrio": "Recoleta"
+      }
     },
     {
       "src": "x-fachada.jpg",
