@@ -4,23 +4,107 @@
   "nota": "Orden definido por el usuario el 08/12/2026 (1 y 2 fijas, resto en su orden). Fotos ENTERAS, sin recorte.",
   "formato": "3x2",
   "sin_recorte": true,
-  "logo": {"posicion": "arriba-izq", "ancho": 0.24},
+  "logo": {
+    "posicion": "arriba-izq",
+    "ancho": 0.24
+  },
   "fotos": [
-    {"src": "01-living-comedor.jpg", "desenfocar": [[0.48, 0.50, 0.545, 0.565]]},
-    {"src": "x-fachada.jpg", "desenfocar": [[0.84, 0.94, 0.94, 1.0]]},
-    {"src": "comedor-hacia-living.jpg"},
-    {"src": "comedor-living.jpg", "desenfocar": [[0.69, 0.62, 0.935, 0.79]]},
-    {"src": "04-living.jpg"},
-    {"src": "05-cocina.jpg"},
-    {"src": "cocina-2.jpg"},
-    {"src": "08-balcon.jpg"},
-    {"src": "toilette.jpg"},
-    {"src": "06-dormitorio.jpg"},
-    {"src": "bano-2.jpg"},
-    {"src": "vestidor.jpg"},
-    {"src": "cochera.jpg", "desenfocar": [[0.13, 0.60, 0.3, 0.70], [0.42, 0.72, 0.62, 0.80]]},
-    {"src": "02-pileta.jpg"},
-    {"src": "10-parrilla.jpg"},
-    {"src": "sum.jpg"}
+    {
+      "src": "01-living-comedor.jpg",
+      "desenfocar": [
+        [
+          0.48,
+          0.5,
+          0.545,
+          0.565
+        ]
+      ]
+    },
+    {
+      "src": "x-fachada.jpg",
+      "desenfocar": [
+        [
+          0.84,
+          0.94,
+          0.94,
+          1.0
+        ]
+      ]
+    },
+    {
+      "src": "comedor-hacia-living.jpg"
+    },
+    {
+      "src": "comedor-living.jpg",
+      "desenfocar": [
+        [
+          0.69,
+          0.62,
+          0.935,
+          0.79
+        ]
+      ]
+    },
+    {
+      "src": "04-living.jpg"
+    },
+    {
+      "src": "05-cocina.jpg"
+    },
+    {
+      "src": "cocina-2.jpg"
+    },
+    {
+      "src": "08-balcon.jpg"
+    },
+    {
+      "src": "toilette.jpg"
+    },
+    {
+      "src": "06-dormitorio.jpg"
+    },
+    {
+      "src": "bano-2.jpg"
+    },
+    {
+      "src": "vestidor.jpg"
+    },
+    {
+      "src": "cochera.jpg",
+      "desenfocar": [
+        [
+          0.13,
+          0.6,
+          0.3,
+          0.7
+        ],
+        [
+          0.42,
+          0.72,
+          0.62,
+          0.8
+        ]
+      ]
+    },
+    {
+      "src": "02-pileta.jpg"
+    },
+    {
+      "src": "10-parrilla.jpg"
+    },
+    {
+      "src": "sum.jpg"
+    },
+    {
+      "src": "laundry.jpg",
+      "desenfocar": [
+        [
+          0.67,
+          0.17,
+          1.0,
+          0.5
+        ]
+      ]
+    }
   ]
 }
