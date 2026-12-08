@@ -1,17 +1,23 @@
 {
   "nombre": "depto-1637",
   "carpeta": "../mis-imagenes/propiedades/depto-1637",
+  "nota": "Recorrido: portada, llegada (fachada, hall), social (living, comedor, balcón, cocina), privado (dormitorio, vestidor, baño, toilette) y cierre con amenities (cochera, laundry, pileta, parrilla).",
   "logo": {"posicion": "arriba-izq", "ancho": 0.34},
   "fotos": [
     {"src": "01-living-comedor.jpg", "foco": [0.52, 0.5], "desenfocar": [[0.48, 0.50, 0.545, 0.565]]},
-    {"src": "02-pileta.jpg", "foco": [0.62, 0.5]},
-    {"src": "03-comedor-balcon.jpg", "foco": [0.6, 0.5], "desenfocar": [[0.315, 0.545, 0.43, 0.65]]},
+    {"src": "x-fachada.jpg", "foco": [0.4, 0.5]},
+    {"src": "hall.jpg", "foco": [0.45, 0.5]},
     {"src": "04-living.jpg", "foco": [0.62, 0.5]},
+    {"src": "03-comedor-balcon.jpg", "foco": [0.6, 0.5], "desenfocar": [[0.315, 0.545, 0.43, 0.65]]},
+    {"src": "08-balcon.jpg", "foco": [0.5, 0.5]},
     {"src": "05-cocina.jpg", "foco": [0.45, 0.5]},
     {"src": "06-dormitorio.jpg", "foco": [0.5, 0.5]},
     {"src": "07-dormitorio-vestidor.jpg", "foco": [0.6, 0.5]},
-    {"src": "08-balcon.jpg", "foco": [0.5, 0.5]},
     {"src": "09-bano.jpg", "foco": [0.45, 0.5]},
+    {"src": "toilette.jpg", "foco": [0.45, 0.5]},
+    {"src": "cochera.jpg", "foco": [0.5, 0.5], "desenfocar": [[0.13, 0.60, 0.3, 0.70], [0.42, 0.72, 0.62, 0.80]]},
+    {"src": "laundry.jpg", "foco": [0.5, 0.5], "desenfocar": [[0.67, 0.17, 1.0, 0.50]]},
+    {"src": "02-pileta.jpg", "foco": [0.62, 0.5]},
     {"src": "10-parrilla.jpg", "foco": [0.5, 0.5]}
   ]
 }
