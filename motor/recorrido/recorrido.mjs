@@ -51,7 +51,7 @@ if (pieza.zona?.centro) {
 
 // ---------- 3. Página ----------
 fs.mkdirSync(path.join(salida, 'fuentes'), { recursive: true });
-for (const f of ['Poppins-Regular.ttf', 'Poppins-Medium.ttf', 'Poppins-SemiBold.ttf', 'Poppins-Bold.ttf'])
+for (const f of ['Poppins-Regular.ttf', 'Poppins-Medium.ttf', 'Poppins-SemiBold.ttf', 'Poppins-Bold.ttf', 'MrDafoe-Regular.woff2'])
   fs.copyFileSync(path.join(RAIZ, 'fuentes', f), path.join(salida, 'fuentes', f));
 fs.copyFileSync(path.join(RAIZ, 'marca', 'logo-horizontal-blanco.png'), path.join(salida, 'logo.png'));
 fs.copyFileSync(path.join(AQUI, 'estilos.css'), path.join(salida, 'estilos.css'));
@@ -67,7 +67,7 @@ const ALIAS = {
   precio: 'circle-dollar-sign', operacion: 'key-round', amenities: 'sparkles', pileta: 'waves', balcon: 'fence',
   airbnb: 'luggage', ubicacion: 'map-pin', subte: 'train-front', colectivo: 'bus', compras: 'shopping-bag',
   salud: 'hospital', parque: 'trees', museo: 'landmark', gastronomia: 'utensils', estudio: 'graduation-cap',
-  renta: 'trending-up', pareja: 'users', persona: 'user', casa: 'house', check: 'check',
+  renta: 'trending-up', pareja: 'users', persona: 'user', casa: 'house', check: 'circle-check',
   avenida: 'route', antiguedad: 'calendar', orientacion: 'compass', luz: 'sun', piso: 'building-2', credito: 'landmark',
 };
 const nombresIcono = [...(pieza.ficha?.datos || []), ...(pieza.zona?.items || []), ...(pieza.perfiles?.items || [])]
@@ -94,6 +94,7 @@ const datos = {
   contacto: {
     ...c,
     titulo: c.titulo || '¿Querés conocerlo?',
+    frase: c.frase ?? 'Tu próximo hogar está más cerca de lo que pensás.',
     bajada: c.bajada || 'Coordinamos tu visita.',
     wa: `https://wa.me/${numero}?text=${encodeURIComponent(pieza.mensaje_whatsapp || 'Hola, quiero coordinar una visita.')}`,
   },

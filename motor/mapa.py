@@ -63,15 +63,14 @@ def tesela(z, x, y):
 
 
 def oscuro(im):
-    """Modo oscuro con la paleta: manzanas casi negras, calles en gris tenue, textos claros, verdes y subtes con color."""
+    """Modo oscuro con la paleta: manzanas azul muy oscuro, calles en gris azulado, textos claros, verdes y subtes con color."""
     a = np.asarray(im).astype(np.float32)
     mx, mn = a.max(2), a.min(2)
     L, S = (mx + mn) / 2, mx - mn
     nl = np.where(L >= 200, 9 + (L - 200) / 55 * 32, 205 - L * 0.72)
-    gris = np.repeat(nl[..., None], 3, 2)
+    gris = nl[..., None] * np.array([0.78, 0.9, 1.2]) + np.array([2, 4, 10])  # gris con el azul de la marca
     color = (a - L[..., None]) * 0.7 + nl[..., None] * 0.9
     out = np.where((S > 40)[..., None], color, gris)
-    out[..., 2] += 3
     return Image.fromarray(np.clip(out, 0, 255).astype("uint8"))
 
 

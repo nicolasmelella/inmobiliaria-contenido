@@ -29,7 +29,7 @@
   const datos = el('ul', 'datos'); P.datos.forEach(d => datos.append(el('li', null, d)));
   const precio = el('div', 'precio'); precio.append(el('b', null, P.precio)); if (P.expensas) precio.append(el('span', null, P.expensas));
   const botones = el('div', 'botones');
-  const empezar = enlace('Empezar el recorrido', '#recorrido', 'btn btn-blanco'); empezar.id = 'empezar';
+  const empezar = enlace('Empezar el recorrido  →', '#recorrido', 'btn btn-blanco'); empezar.id = 'empezar';
   botones.append(empezar);
   if (D.ficha) botones.append(enlace('Ver la ficha', '#ficha', 'btn btn-borde'));
   tx.append(el('div', 'eyebrow', `${P.direccion} · ${P.barrio}`), el('h1', null, P.titulo), el('p', 'bajada', P.bajada), datos, precio, botones);
@@ -181,7 +181,7 @@
   if (C.oficina) lineas.append(el('span', null, `Oficina: ${C.oficina}`));
   const bwa = enlace('Escribinos por WhatsApp', wa, 'btn btn-blanco'); bwa.id = 'whatsapp';
   const firma = el('div', 'firma'); const lg2 = el('img'); lg2.src = 'logo.png'; lg2.alt = D.marca; firma.append(lg2);
-  ct.append(el('div', 'eyebrow', 'Visitas'), el('h2', null, C.titulo), el('p', null, C.bajada), bwa, lineas, firma, el('div', 'pie', `${D.marca} · ${C.matricula}`));
+  ct.append(el('div', 'eyebrow', 'Visitas'), ...(C.frase ? [el('p', 'script', C.frase)] : []), el('h2', null, C.titulo), el('p', null, C.bajada), bwa, lineas, firma, el('div', 'pie', `${D.marca} · ${C.matricula}`));
   partes.push(ct);
 
   // ---------- Tarjeta (modal) ----------
@@ -255,7 +255,7 @@
     const lgF = el('img'); lgF.src = 'logo.png'; lgF.alt = D.marca;
     const F = D.reel.final || {};
     const cta = el('div', 'cta'); cta.append(el('span', null, F.cta || 'Coordiná tu visita'), el('b', null, `WhatsApp ${C.whatsapp}`), el('span', null, C.email));
-    fin.append(lgF, el('div', 'linea-a'), el('h2', null, F.titulo || `${P.direccion}\n${P.barrio}`), el('div', 'precio-f', F.precio || P.precio), cta, el('div', 'eyebrow', `${D.marca} · ${C.matricula}`));
+    fin.append(lgF, C.frase ? el('p', 'script', C.frase) : el('div', 'linea-a'), el('h2', null, F.titulo || `${P.direccion}\n${P.barrio}`), el('div', 'precio-f', F.precio || P.precio), cta, el('div', 'eyebrow', `${D.marca} · ${C.matricula}`));
     fin.querySelector('h2').style.whiteSpace = 'pre-line';
     document.body.append(fondo, escena, fin);
     document.querySelectorAll('.revela').forEach((r, k) => { r.style.transitionDelay = `${(k % 5) * 110}ms`; });
