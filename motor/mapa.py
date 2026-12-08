@@ -63,13 +63,19 @@ def tesela(z, x, y):
 
 
 def oscuro(im):
-    """Modo oscuro con la paleta: manzanas azul muy oscuro, calles en gris azulado, textos claros, verdes y subtes con color."""
+    """Modo oscuro dentro de la paleta de la marca: manzanas azul muy oscuro, calles en gris azulado y textos claros.
+    Lo que en el mapa base tiene color (parques, avenidas, líneas de subte) pasa a la familia del azul/celeste:
+    los parques a un azul petróleo apagado; avenidas y líneas de subte a un azul grisáceo apagado."""
     a = np.asarray(im).astype(np.float32)
     mx, mn = a.max(2), a.min(2)
     L, S = (mx + mn) / 2, mx - mn
     nl = np.where(L >= 200, 9 + (L - 200) / 55 * 32, 205 - L * 0.72)
     gris = nl[..., None] * np.array([0.78, 0.9, 1.2]) + np.array([2, 4, 10])  # gris con el azul de la marca
-    color = (a - L[..., None]) * 0.7 + nl[..., None] * 0.9
+    verde = (a[..., 1] > a[..., 0] + 12) & (a[..., 1] >= a[..., 2])          # parques y espacios verdes
+    v = (a.mean(2) / 255.0)[..., None]                                       # brillo original del color
+    parque = np.array([16, 40, 74]) * (0.7 + 0.5 * v)                        # azul petróleo apagado
+    linea = np.array([40, 56, 88]) + v * np.array([14, 22, 34])              # avenidas y subtes: azul grisáceo apagado
+    color = np.where(verde[..., None], parque, linea)
     out = np.where((S > 40)[..., None], color, gris)
     return Image.fromarray(np.clip(out, 0, 255).astype("uint8"))
 

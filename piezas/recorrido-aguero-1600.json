@@ -232,7 +232,7 @@
         "icono": "persona",
         "titulo": "Persona sola",
         "razones": [
-          "Subte D en la esquina y colectivos por Av. Santa Fe",
+          "Subte D en la esquina y colectivos en Santa Fe",
           "Laundry en el edificio",
           "Hospital Alemán a ~5 cuadras",
           "48 m² totales con balcón y cochera"
@@ -371,7 +371,7 @@
       }
     ],
     "fuente": "Distancias estimadas en línea recta desde la cuadra (1 cuadra ≈ 100 m; ±60 m según la altura). Ubicaciones geocodificadas con USIG (Gobierno de la Ciudad de Buenos Aires), dic. 2026. El pin de la propiedad marca la cuadra, no el edificio.",
-    "fuente_corta": "Distancias estimadas, en línea recta. Mapa: USIG (GCBA).",
+    "fuente_corta": "Distancias estimadas, en línea recta · Mapa: USIG",
     "centro": {
       "nombre": "Agüero al 1600",
       "direccion": "Agüero 1650",
