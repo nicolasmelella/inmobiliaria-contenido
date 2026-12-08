@@ -16,7 +16,9 @@ seleccion.json:
   ]
 }
 Portada con texto: en una foto, "portada": {"titulo": "LÍNEA 1\\nLÍNEA 2", "datos": "48 M² · COCHERA", "barrio": "RECOLETA"}
-(reemplaza al logo de la esquina: el logo va centrado abajo, entre dos líneas).
+Placa de cierre: "cierre": {"titulo": "...", "lineas": ["WhatsApp ...", "mail"], "pie": "Matrícula"} (la foto va
+desenfocada de fondo)
+(la portada reemplaza al logo de la esquina: el logo va centrado abajo, entre dos líneas).
 Salida: <salida>/<nombre>-NN.png + vista.jpg (hoja para revisar).
 """
 import argparse
@@ -121,6 +123,41 @@ def portada(im, logo, p):
     return im
 
 
+def placa_cierre(im, logo, c):
+    """Placa final: la foto desenfocada y oscura de fondo, título, líneas de contacto y logo entre líneas.
+    c = {"titulo": "LÍNEA 1\\nLÍNEA 2", "lineas": ["WhatsApp ...", "mail"], "pie": "CUCICBA ..."}"""
+    from PIL import ImageEnhance
+    W, H = im.size
+    k = H / 720 if W > H else W / 1080
+    im = ImageEnhance.Brightness(im.filter(ImageFilter.GaussianBlur(28 * k))).enhance(0.38)
+    f_tit = ImageFont.truetype(str(RAIZ / "fuentes/Poppins-Bold.ttf"), round(46 * k))
+    f_lin = ImageFont.truetype(str(RAIZ / "fuentes/Poppins-Medium.ttf"), round(32 * k))
+    f_pie = ImageFont.truetype(str(RAIZ / "fuentes/Poppins-Regular.ttf"), round(20 * k))
+    d = ImageDraw.Draw(im)
+    bloques = [(l, f_tit, round(8 * k)) for l in c["titulo"].upper().split("\n")]
+    bloques[-1] = (bloques[-1][0], f_tit, round(30 * k))
+    bloques += [(l, f_lin, round(12 * k)) for l in c.get("lineas", [])]
+    lw = round(190 * k)
+    lg = logo.resize((lw, round(logo.height * lw / logo.width)), Image.LANCZOS)
+    alto = sum(d.textbbox((0, 0), l, font=f)[3] + sep for l, f, sep in bloques)
+    pie_alto = round(40 * k) + lg.height + (round(34 * k) if c.get("pie") else 0)
+    y = (H - alto - pie_alto) / 2
+    for l, f, sep in bloques:
+        bb = d.textbbox((0, 0), l, font=f)
+        d.text(((W - (bb[2] - bb[0])) / 2 - bb[0], y), l, font=f, fill="white")
+        y += bb[3] + sep
+    yl = round(y + 40 * k)
+    im.paste(lg, ((W - lg.width) // 2, yl), lg)
+    ym = yl + lg.height // 2
+    margen, hueco = round(W * 0.12), round(lg.width / 2 + 24 * k)
+    d.line([(margen, ym), (W / 2 - hueco, ym)], fill="white", width=max(1, round(1.5 * k)))
+    d.line([(W / 2 + hueco, ym), (W - margen, ym)], fill="white", width=max(1, round(1.5 * k)))
+    if c.get("pie"):
+        bb = d.textbbox((0, 0), c["pie"], font=f_pie)
+        d.text(((W - bb[2]) / 2, yl + lg.height + round(14 * k)), c["pie"], font=f_pie, fill=(220, 220, 220))
+    return im
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("seleccion")
@@ -146,7 +183,9 @@ def main():
         im = desenfocar(im, f.get("desenfocar", []))
         im = (entera(im, ancho, alto) if a.sin_recorte
               else recortar(im, ancho, alto, f.get("foco", [0.5, 0.5])))
-        if f.get("portada"):
+        if f.get("cierre"):
+            im = placa_cierre(im, logo, f["cierre"])
+        elif f.get("portada"):
             im = portada(im, logo, f["portada"])
         elif f.get("logo", True):
             im = con_logo(im, logo, f.get("logo_posicion", cfg.get("posicion", "arriba-izq")),
