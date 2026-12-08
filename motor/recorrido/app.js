@@ -79,7 +79,7 @@
   // ---------- Oportunidad ----------
   if (D.oportunidad) {
     const O = D.oportunidad;
-    const s = seccion('oportunidad', 'Por qué es una oportunidad', O.titulo, O.intro);
+    const s = seccion('oportunidad', O.etiqueta || 'Por qué esta propiedad', O.titulo, O.intro);
     const ops = el('div', 'ops');
     O.items.forEach(it => { const c = el('article', 'op revela'); if (it.cifra) c.append(el('div', 'cifra', it.cifra)); c.append(el('h3', null, it.titulo), el('p', null, it.texto)); ops.append(c); });
     s.append(ops); fuente(s, O.fuente); partes.push(s);
@@ -88,7 +88,7 @@
   // ---------- Zona ----------
   if (D.zona) {
     const Z = D.zona;
-    const s = seccion('zona', 'La zona', Z.titulo, Z.intro);
+    const s = seccion('zona', Z.etiqueta || 'La zona', Z.titulo, Z.intro);
     const ul = el('ul', 'lugares');
     Z.items.forEach(it => {
       const li = el('li', 'lugar revela'); const q = el('div', 'que');

@@ -164,7 +164,7 @@ a { color: inherit; text-decoration: none; }
   .ficha .dato { border-right: 1px solid var(--linea); }
   .ficha .dato:nth-child(4n) { border-right: 0; }
   .grilla { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-  .ops { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .ops { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
   .lugares { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
 }
 @media (prefers-reduced-motion: reduce) { .hero-foto { animation: none; } .revela { opacity: 1; transform: none; transition: none; } }
@@ -255,3 +255,18 @@ body.reel .contacto p, body.reel .contacto .lineas { font-size: 15px; }
 #final .precio-f { font-size: 40px; font-weight: 700; color: var(--arena); }
 #final .cta { display: grid; gap: 6px; font-size: 16px; color: var(--suave); margin-top: 6px; }
 #final .cta b { color: var(--blanco); font-weight: 600; font-size: 18px; }
+body.reel .ops { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+body.reel .op { padding: 14px 13px 12px; }
+body.reel .op .cifra { font-size: 24px; }
+body.reel .op h3 { font-size: 15px; line-height: 1.25; }
+body.reel .op p { font-size: 13px; line-height: 1.4; }
+body.reel .lugar .ico { width: 36px; height: 36px; padding: 8px; }
+body.reel .lugar { padding: 9px 2px; }
+body.reel .lugar small { font-size: 12px; }
+/* Reel: oportunidad y zona compactas (el detalle completo queda en la página) */
+body.reel .op p, body.reel #zona .intro, body.reel .lugar small, body.reel .seccion .fuente { display: none; }
+body.reel .op .cifra { font-size: 30px; }
+body.reel .op h3 { font-size: 16px; }
+body.reel .op { padding: 18px 14px 16px; }
+body.reel .lugar:nth-child(n+6) { display: none; }
+body.reel .lugar { padding: 12px 2px; }

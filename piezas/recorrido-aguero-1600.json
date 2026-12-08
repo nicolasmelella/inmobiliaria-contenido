@@ -1,6 +1,6 @@
 {
   "nombre": "recorrido-aguero-1600",
-  "nota": "Datos: propiedades/aguero-1600.md (aviso propio). Fotos y desenfoques: depto-1637-fotos.json. Sin plano: grilla de ambientes en lugar de plano 3D. Bajadas solo con dato del aviso (cocina/balcón sin bajada hasta confirmar).",
+  "nota": "Datos de la propiedad: propiedades/aguero-1600.md (aviso propio). Oportunidad y zona: investigacion/hallazgos/2026-12-08-zona-y-oportunidad-aguero-1600.md (sin afirmar precio de oportunidad: el m² publicado está sobre el promedio de usados). Fotos y desenfoques: depto-1637-fotos.json. Sin plano: grilla de ambientes.",
   "seleccion": "depto-1637-fotos.json",
   "portada": {
     "foto": "x-fachada",
@@ -167,6 +167,89 @@
       ]
     }
   ],
+  "oportunidad": {
+    "etiqueta": "Por qué esta propiedad",
+    "titulo": "Ubicación, cochera y renta",
+    "items": [
+      {
+        "cifra": "~60 m",
+        "titulo": "Subte D en la esquina",
+        "texto": "La estación Agüero de la línea D está a media cuadra, sobre Av. Santa Fe."
+      },
+      {
+        "cifra": "Cochera",
+        "titulo": "Cochera fija y amenities",
+        "texto": "Un 2 ambientes con cochera fija, y pileta, SUM, parrilla y laundry en el edificio."
+      },
+      {
+        "cifra": "5,2 %",
+        "titulo": "Recoleta rinde más que sus vecinos",
+        "texto": "Rentabilidad bruta anual del alquiler tradicional en Recoleta, contra 4,6–4,7 % en Palermo, Belgrano y Núñez."
+      },
+      {
+        "cifra": "Airbnb",
+        "titulo": "Apto alquiler temporario",
+        "texto": "En CABA la unidad se inscribe en el Registro de Alquileres Temporarios Turísticos (Ley 6255), gratuito y obligatorio."
+      }
+    ],
+    "fuente": "Distancia estimada en línea recta (USIG, datos abiertos de la Ciudad). Rentabilidad: Zonaprop Index, sept. 2026, vía El Cronista. Ley 6255 de la Ciudad de Buenos Aires."
+  },
+  "zona": {
+    "etiqueta": "La zona",
+    "titulo": "Recoleta, sobre Av. Santa Fe",
+    "intro": "La cuadra de Agüero que arranca en Av. Santa Fe: subte, colectivos, comercio y salud a pocas cuadras.",
+    "items": [
+      {
+        "icono": "subte",
+        "nombre": "Subte D · Estación Agüero",
+        "detalle": "Av. Santa Fe y Agüero",
+        "distancia": "~60 m"
+      },
+      {
+        "icono": "colectivo",
+        "nombre": "Colectivos por Av. Santa Fe",
+        "detalle": "Varias líneas, parada a una cuadra",
+        "distancia": "~80 m"
+      },
+      {
+        "icono": "subte",
+        "nombre": "Subte D Pueyrredón y Bulnes · H Santa Fe",
+        "detalle": "Dos líneas más a mano",
+        "distancia": "~5 cuadras"
+      },
+      {
+        "icono": "compras",
+        "nombre": "Alto Palermo",
+        "detalle": "Av. Santa Fe 3253",
+        "distancia": "~5 cuadras"
+      },
+      {
+        "icono": "salud",
+        "nombre": "Hospital Alemán",
+        "detalle": "Av. Pueyrredón 1640",
+        "distancia": "~5 cuadras"
+      },
+      {
+        "icono": "parque",
+        "nombre": "Parque Las Heras",
+        "detalle": "El verde más cercano",
+        "distancia": "~5 cuadras"
+      },
+      {
+        "icono": "estudio",
+        "nombre": "Universidad de Palermo · UBA Ingeniería",
+        "detalle": "Universidades cerca",
+        "distancia": "~7–9 cuadras"
+      },
+      {
+        "icono": "museo",
+        "nombre": "Cementerio de la Recoleta · Bellas Artes",
+        "detalle": "Atractivos turísticos",
+        "distancia": "< 2 km"
+      }
+    ],
+    "fuente": "Distancias estimadas en línea recta desde la cuadra (±60 m según la altura). Ubicaciones: USIG y datos abiertos de la Ciudad de Buenos Aires, dic. 2026."
+  },
   "mensaje_whatsapp": "Hola, quiero coordinar una visita al 2 ambientes de Agüero al 1600 (Recoleta).",
   "reel": {
     "titulo": "Recorré este 2 ambientes\n*apto Airbnb en Recoleta*",
@@ -174,34 +257,41 @@
     "guion": [
       [
         "intro",
-        1500
-      ],
-      [
-        "camara",
-        "#empezar",
-        1.0,
-        10
+        1400
       ],
       [
         "mostrar"
       ],
       [
+        "camara",
+        ".hero .precio",
+        1.07,
+        1800,
+        0.42
+      ],
+      [
         "mover",
         "#empezar",
-        1000
+        900
       ],
       [
         "esperar",
-        350
+        250
       ],
       [
         "clic",
         "#empezar"
       ],
       [
+        "camara",
+        "inicio",
+        1,
+        600
+      ],
+      [
         "desplazar",
         "#ficha",
-        1100
+        1000
       ],
       [
         "revelar",
@@ -214,16 +304,16 @@
       [
         "desplazar",
         "#recorrido",
-        1000
+        900
       ],
       [
         "mover",
         ".tile[data-i=\"0\"]",
-        650
+        600
       ],
       [
         "esperar",
-        150
+        120
       ],
       [
         "clic",
@@ -231,12 +321,12 @@
       ],
       [
         "esperar",
-        3300
+        3200
       ],
       [
         "mover",
         ".nav-sig",
-        550
+        500
       ],
       [
         "clic",
@@ -244,7 +334,7 @@
       ],
       [
         "esperar",
-        2300
+        2100
       ],
       [
         "clic",
@@ -252,7 +342,7 @@
       ],
       [
         "esperar",
-        1800
+        1700
       ],
       [
         "clic",
@@ -260,12 +350,12 @@
       ],
       [
         "esperar",
-        2700
+        2500
       ],
       [
         "mover",
         ".cerrar",
-        550
+        500
       ],
       [
         "clic",
@@ -273,12 +363,12 @@
       ],
       [
         "esperar",
-        300
+        250
       ],
       [
         "mover",
         ".tab[data-g=\"1\"]",
-        550
+        500
       ],
       [
         "clic",
@@ -286,12 +376,12 @@
       ],
       [
         "esperar",
-        350
+        300
       ],
       [
         "mover",
         ".tile[data-i=\"7\"]",
-        550
+        500
       ],
       [
         "clic",
@@ -299,12 +389,12 @@
       ],
       [
         "esperar",
-        2800
+        2600
       ],
       [
         "mover",
         ".cerrar",
-        550
+        500
       ],
       [
         "clic",
@@ -312,19 +402,45 @@
       ],
       [
         "esperar",
-        200
+        150
       ],
       [
         "ocultar"
       ],
       [
         "desplazar",
-        "#contacto",
-        1200
+        "#oportunidad",
+        1100
+      ],
+      [
+        "revelar",
+        "#oportunidad"
       ],
       [
         "esperar",
-        1400
+        4200
+      ],
+      [
+        "desplazar",
+        "#zona",
+        1100
+      ],
+      [
+        "revelar",
+        "#zona"
+      ],
+      [
+        "esperar",
+        4400
+      ],
+      [
+        "desplazar",
+        "#contacto",
+        1100
+      ],
+      [
+        "esperar",
+        1300
       ],
       [
         "final",
