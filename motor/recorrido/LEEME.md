@@ -6,7 +6,7 @@ Página web oscura con la marca. Tiene estas secciones:
 3. **Recorrido:** grilla de ambientes numerados en dos pestañas, Departamento y Edificio. Cada ambiente abre una tarjeta con sus fotos enteras, que van pasando solas.
 4. **Destacados** (por qué esta propiedad).
 5. **Pensado para:** perfiles de comprador según el tipo de propiedad (p. ej. en un 2 ambientes: inversor que busca renta, pareja joven, joven profesional), cada uno con sus razones. Los perfiles hablan de la unidad; los lugares de la zona son los mismos para todos.
-6. **La zona:** mapa (base oficial USIG en la paleta de la marca) con un pin por lugar con el ícono de su categoría y el pin de la propiedad marcando la cuadra. Arriba, filtros por categoría (Transporte, Supermercados, Compras, Plazas y parques, Salud, Universidades, Cultura y turismo). Tocar un pin muestra nombre, dirección y distancia.
+6. **La zona:** mapa (base oficial USIG en la paleta de la marca) con un pin por lugar con el ícono de su categoría y el pin de la propiedad marcando la cuadra. Arriba, filtros por categoría (Transporte, Supermercados, Compras, Plazas y parques, Salud, Universidades, Cultura y turismo). Tocar un pin muestra nombre, dirección y distancia. Debajo, opcional, un bloque de datos del barrio (p. ej. «Por qué Recoleta») en tarjetas con cifra y fuente corta; en el reel no aparece.
 7. **Contacto:** botón de WhatsApp con un mensaje ya escrito.
 
 Con `?reel` la página arma una «puesta en escena»:
@@ -34,7 +34,7 @@ Salida en `salida/recorrido/<nombre>/`:
 - **`grupos[]`:** `{nombre, paradas: [{titulo, texto, fotos[]}]}`. Los nombres de foto van sin extensión. Con más de una foto, pasan cada `angulo_ms`.
 - **`oportunidad`** (opcional): `{titulo, intro?, items: [{cifra?, titulo, texto}], fuente}`.
 - **`perfiles`** (opcional): `{menu?, etiqueta?, titulo, intro?, items: [{id, icono, titulo, corto?, razones: [..]}], fuente, fuente_corta?}`. Íconos: `renta`, `pareja`, `persona`, `profesional`. Cada razón tiene que salir del aviso o de `investigacion/`.
-- **`zona`** (opcional): `{titulo, intro?, centro: {nombre, direccion | lat+lon}, items: [{icono, nombre, detalle?, distancia?, direccion? | lat+lon, categoria?}], fuente}`.
+- **`zona`** (opcional): `{titulo, intro?, centro: {nombre, direccion | lat+lon}, items: [{icono, nombre, detalle?, distancia?, direccion? | lat+lon, categoria?}], datos?: {titulo, items: [{cifra, titulo, texto?, fuente}]}, fuente}`. Cada dato de `datos` tiene que estar en `investigacion/datos/` y ser del barrio, no de la unidad; nada de promesas de renta ni de valorización.
   - Con `centro`, `recorrido.mjs` corre `motor/mapa.py`: geocodifica con USIG las `direccion` sin coordenadas (y las guarda en la pieza), baja el mapa base (caché en `trabajo/cache-mapas/`) y deja `mapa.jpg` + `mapa.json`. El centro es la **cuadra**, no la dirección exacta del edificio.
   - Un lugar sin ubicación va en la lista pero no en el mapa; uno pegado a la propiedad (subte de la esquina) no lleva pin propio.
   - `distancia`: en línea recta desde la cuadra, 1 cuadra ≈ 100 m. La categoría sale del ícono (`subte`, `colectivo`, `super`, `compras`, `gastronomia`, `salud`, `parque`, `estudio`, `museo`) o de `categoria`. Comercios y plazas sin dirección oficial: coordenadas de OpenStreetMap (Nominatim), anotadas en `investigacion/datos/lugares-<propiedad>.csv`.

@@ -152,6 +152,20 @@
       const fig = el('figure', 'mapa-fig'); fig.append(caja, el('figcaption', 'atrib', 'El pin azul es la propiedad: marca la cuadra, no el edificio. ' + M.atribucion + '.'));
       s.append(fig);
     }
+    // «Por qué Recoleta»: datos del barrio con fuente (no dependen de la unidad), en tarjetas debajo del mapa.
+    if (Z.datos?.items?.length) {
+      const b = el('div', 'datos-barrio revela');
+      if (Z.datos.titulo) b.append(el('h3', 'datos-tit', Z.datos.titulo));
+      const g = el('div', 'datos-grilla');
+      Z.datos.items.forEach(it => {
+        const c = el('article', 'dato');
+        c.append(el('div', 'cifra', it.cifra), el('h4', null, it.titulo));
+        if (it.texto) c.append(el('p', null, it.texto));
+        if (it.fuente) c.append(el('small', null, 'Fuente: ' + it.fuente));
+        g.append(c);
+      });
+      b.append(g); s.append(b);
+    }
     function marcar(k) { pins.forEach((p, i) => p && p.classList.toggle('activo', i === k)); }
     const filtrar = c => {
       fl.querySelectorAll('.chip').forEach(b => b.classList.toggle('activa', b.dataset.cat === (c || '')));

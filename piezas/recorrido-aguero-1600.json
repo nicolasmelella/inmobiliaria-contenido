@@ -170,7 +170,7 @@
   ],
   "oportunidad": {
     "etiqueta": "Por qué esta propiedad",
-    "titulo": "Ubicación, cochera y amenities",
+    "titulo": "Ubicación, cochera y un barrio con todo cerca",
     "items": [
       {
         "cifra": "~70 m",
@@ -183,13 +183,18 @@
         "texto": "Un 2 ambientes con cochera fija, y pileta, SUM, parrilla y laundry en el edificio."
       },
       {
+        "cifra": "Top 3",
+        "titulo": "Entre los más visitados por turistas argentinos",
+        "texto": "Entre los turistas argentinos que se alojan en la Ciudad, Recoleta está entre los 3 barrios más visitados en las 8 provincias que revisamos: 1.º en Salta y 2.º en otras 5, detrás de Palermo."
+      },
+      {
         "titulo": "Apto temporario, a confirmar",
         "texto": "Según el aviso. Para alquilarla como temporario en CABA hay que confirmar que el reglamento de copropiedad lo permite e inscribirla en el Registro de Alquileres Temporarios Turísticos (Ley 6255, gratuito y obligatorio)."
       }
     ],
-    "fuente": "Distancia estimada en línea recta (USIG, datos abiertos de la Ciudad). Ley 6255 de la Ciudad de Buenos Aires.",
+    "fuente": "Distancia estimada en línea recta (USIG, datos abiertos de la Ciudad). Turismo: Observatorio de Turismo del Ente de Turismo de Buenos Aires, fichas de turistas de 8 provincias consultadas, ene.–nov. 2025 (publicadas en feb. 2026). Ley 6255 de la Ciudad de Buenos Aires.",
     "menu": "Destacados",
-    "fuente_corta": "Distancia estimada en línea recta (USIG)."
+    "fuente_corta": "Distancia: USIG · Turismo: Ente de Turismo BA, ene.–nov. 2025."
   },
   "perfiles": {
     "menu": "Para quién",
@@ -203,9 +208,9 @@
         "titulo": "Inversor que busca renta",
         "razones": [
           "Apto temporario según el aviso (reglamento y registro de la Ley 6255 a confirmar)",
+          "Recoleta es el barrio con más sedes universitarias de la Ciudad (20, entre ellas Medicina, Derecho e Ingeniería de la UBA); UBA Ingeniería y la Universidad de Palermo quedan a ~9–10 cuadras",
           "Subte D en la esquina: llegada directa al centro y a Palermo",
-          "Cementerio de la Recoleta y Bellas Artes a ~1,3–1,4 km",
-          "Universidad de Palermo y UBA Ingeniería a ~9–10 cuadras"
+          "Cementerio de la Recoleta y Bellas Artes a ~1,3–1,4 km"
         ]
       },
       {
@@ -221,7 +226,7 @@
         ]
       }
     ],
-    "fuente": "Datos de la unidad: aviso de Proyecto Dos Realty. Uso temporario: informado en el aviso; reglamento de copropiedad y registro de la Ley 6255 a confirmar. Distancias estimadas en línea recta (USIG y © colaboradores de OpenStreetMap).",
+    "fuente": "Datos de la unidad: aviso de Proyecto Dos Realty. Uso temporario: informado en el aviso; reglamento de copropiedad y registro de la Ley 6255 a confirmar. Distancias estimadas en línea recta (USIG y © colaboradores de OpenStreetMap). Sedes universitarias: datos abiertos del Gobierno de la Ciudad (dataset Universidades, actualizado dic. 2026), conteo propio por barrio.",
     "fuente_corta": "Temporario: según aviso, a confirmar."
   },
   "zona": {
@@ -374,13 +379,36 @@
         "lon": -58.394746
       }
     ],
-    "fuente": "Distancias estimadas en línea recta desde la cuadra (1 cuadra ≈ 100 m). Ubicaciones: USIG (Gobierno de la Ciudad de Buenos Aires) y © colaboradores de OpenStreetMap, dic. 2026; los comercios pueden cambiar.",
+    "fuente": "Distancias estimadas en línea recta desde la cuadra (1 cuadra ≈ 100 m). Ubicaciones: USIG (Gobierno de la Ciudad de Buenos Aires) y © colaboradores de OpenStreetMap, dic. 2026; los comercios pueden cambiar. «Por qué Recoleta»: Observatorio de Turismo del Ente de Turismo de Buenos Aires (fichas de 8 provincias consultadas, ene.–nov. 2025) y datos abiertos del Gobierno de la Ciudad (datasets Universidades, dic. 2026, y Espacios culturales, oct. 2023), conteos propios por barrio.",
     "fuente_corta": "Distancias estimadas en línea recta · USIG y © OpenStreetMap",
     "centro": {
       "nombre": "Agüero al 1600",
       "direccion": "Agüero 1650",
       "lat": -34.591197,
       "lon": -58.406625
+    },
+    "datos": {
+      "titulo": "Por qué Recoleta",
+      "items": [
+        {
+          "cifra": "Top 3",
+          "titulo": "De los barrios más visitados",
+          "texto": "Entre los turistas argentinos que se alojan en la Ciudad, en las 8 provincias que revisamos.",
+          "fuente": "Ente de Turismo BA, ene.–nov. 2025"
+        },
+        {
+          "cifra": "20",
+          "titulo": "Sedes universitarias: más que cualquier otro barrio",
+          "texto": "Entre ellas, las facultades de Medicina, Derecho e Ingeniería de la UBA.",
+          "fuente": "GCBA, datos abiertos, dic. 2026"
+        },
+        {
+          "cifra": "25",
+          "titulo": "Museos: más que cualquier otro barrio",
+          "texto": "Bellas Artes, Xul Solar y el Museo del Libro y de la Lengua, entre otros.",
+          "fuente": "GCBA, datos abiertos, oct. 2023"
+        }
+      ]
     }
   },
   "mensaje_whatsapp": "Hola, quiero coordinar una visita al 2 ambientes de Agüero al 1600 (Recoleta).",
