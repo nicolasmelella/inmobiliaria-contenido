@@ -1,34 +1,64 @@
-# Recorrido interactivo de una propiedad (página + reel)
+# Ficha + recorrido interactivo de una propiedad (página + reel)
 
-Página web oscura con la marca: portada con datos y precio, grilla de ambientes numerados (pestañas
-Departamento / Edificio) y una tarjeta por ambiente con sus fotos, que van pasando solas, y el botón
-«Coordinar visita» (abre WhatsApp con un mensaje). Con `?reel` se le suma una cabecera y un cursor, y
-`recorrido.mjs` la graba navegándola. Así sale un reel 9:16 del estilo «mirá cómo se recorre».
+Página web oscura con la marca. Tiene estas secciones:
+1. **Portada:** foto, datos y precio.
+2. **Ficha técnica.**
+3. **Recorrido:** grilla de ambientes numerados en dos pestañas, Departamento y Edificio. Cada ambiente abre una tarjeta con sus fotos enteras, que van pasando solas.
+4. **Por qué es una oportunidad.**
+5. **La zona.**
+6. **Contacto:** botón de WhatsApp con un mensaje ya escrito.
+
+Con `?reel` la página arma una «puesta en escena»:
+- fondo con brillo;
+- cabecera;
+- la página dentro de un marco;
+- cursor;
+- cámara;
+- placa final.
+
+`recorrido.mjs` la graba **cuadro a cuadro**: el reloj de la página y las animaciones CSS avanzan exactamente 1/60 s por cuadro. Así el video sale fluido, a 60 fps, aunque la máquina sea lenta. Además le suma efectos de sonido sutiles generados con ffmpeg (clic, apertura, barrido), sin licencias de por medio. La música se elige en Instagram.
 
 ```bash
-node motor/recorrido/recorrido.mjs piezas/recorrido-aguero-1600.json             # página + reel
+node motor/recorrido/recorrido.mjs piezas/recorrido-aguero-1600.json             # página + reel (~2-4 min)
 node motor/recorrido/recorrido.mjs piezas/recorrido-aguero-1600.json --sin-reel  # solo la página
 ```
-Salida: `salida/recorrido/<nombre>/`:
-- `index.html`, con `fotos/`, `fuentes/`, `logo.png`, `estilos.css` y `app.js`. Las rutas son relativas, así que se abre con doble clic o se sube tal cual a un hosting.
-- `reel_9x16.mp4`: 1080x1920 a 30 fps, sin audio. La música se elige en Instagram.
+Salida en `salida/recorrido/<nombre>/`:
+- `index.html`, con `fotos/`, `fuentes/`, `logo.png`, `estilos.css` y `app.js`. Las rutas son relativas.
+- `reel_9x16.mp4`: 1080x1920 a 60 fps.
 
 ## Pieza (JSON)
-- `seleccion`: la selección de fotos de `motor/fotos.py` (por ejemplo `depto-1637-fotos.json`). Las fotos se toman de ahí con `--original`: enteras, sin logo y con **los mismos desenfoques de privacidad**. Una foto que no esté en la selección da error.
-- `portada`: foto, operacion, barrio, direccion, titulo, bajada, datos[], precio, expensas.
-- `grupos[]`: nombre y paradas[]. Cada parada lleva titulo, texto y fotos[], que son los nombres de archivo sin extensión. Con más de una foto, van pasando cada `angulo_ms`.
-- `mensaje_whatsapp`: el contacto sale de `marca/marca.json` → `contacto`.
-- `reel`: titulo (las líneas entre `*` van en arena), bajada y `guion`. El guion admite estas acciones:
-  - `["mostrar"]`
-  - `["mover", sel, ms, fx?, fy?]`
-  - `["clic", sel]`
-  - `["desplazar", sel, ms]`
-  - `["esperar", ms]`
+- **`seleccion`:** la selección de fotos de `motor/fotos.py`. Las fotos salen con `--original`: enteras, sin logo y con los **mismos desenfoques de privacidad** que el carrusel.
+- **`portada`:** foto, operacion, barrio, direccion, titulo, bajada, datos[], precio, expensas.
+- **`ficha`** (opcional): `{titulo, intro?, datos: [{icono, etiqueta, valor}], fuente}`.
+- **`grupos[]`:** `{nombre, paradas: [{titulo, texto, fotos[]}]}`. Los nombres de foto van sin extensión. Con más de una foto, pasan cada `angulo_ms`.
+- **`oportunidad`** (opcional): `{titulo, intro?, items: [{cifra?, titulo, texto}], fuente}`.
+- **`zona`** (opcional): `{titulo, intro?, items: [{icono, nombre, detalle?, distancia?}], fuente}`.
+- **Íconos:** m2, ambientes, dormitorio, bano, cochera, expensas, precio, operacion, amenities, pileta, airbnb, ubicacion, subte, colectivo, compras, salud, parque, museo, gastronomia, estudio, avenida, antiguedad, orientacion, luz, piso, credito. También sirve cualquier nombre de lucide-static.
+- **`mensaje_whatsapp`:** el contacto sale de `marca/marca.json` → `contacto`.
+- **`reel`:** titulo (las líneas entre `*` van en arena), bajada, `final {titulo, cta, precio?}`, `fps` (60), `sonido` (true) y `guion`.
 
-  Selectores: `#empezar`, `.tile[data-i="N"]` (N cuenta desde 0), `.tab[data-g="1"]`, `.nav-sig`, `.nav-ant`, `.cerrar`, `#recorrido`, `#contacto` y `#whatsapp`.
+### Guion del reel
+Es una lista de pasos que se ejecutan en orden:
+
+| Paso | Qué hace |
+|---|---|
+| `["intro", ms]` | Entra la cabecera y sube el marco. |
+| `["mostrar"]` / `["ocultar"]` | Muestra u oculta el cursor. |
+| `["mover", sel, ms, fx?, fy?]` | Mueve el cursor en curva hasta el elemento. `fx` y `fy` indican el punto dentro del elemento, de 0 a 1. |
+| `["clic", sel]` | Hace clic, con onda y sonido. |
+| `["desplazar", sel, ms]` | Desplaza la página dentro del marco hasta esa sección. |
+| `["revelar", sel]` | Hace aparecer los bloques de esa sección. |
+| `["camara", sel, escala, ms, fy?]` | Acerca la cámara hacia el elemento. `["camara", "inicio", 1, ms]` la vuelve a la posición inicial. |
+| `["esperar", ms]` | Pausa. |
+| `["final", ms]` | Muestra la placa final con logo, dirección, precio y contacto. |
+
+Selectores disponibles:
+- botones y controles: `#empezar`, `.tile[data-i="N"]` (N cuenta desde 0), `.tab[data-g="1"]`, `.nav-sig`, `.nav-ant`, `.cerrar`, `.tarjeta`, `#whatsapp`;
+- secciones: `#ficha`, `#recorrido`, `#oportunidad`, `#zona`, `#contacto`.
 
 ## Reglas
-- Solo fotos autorizadas (`propiedades/inventario.md`) y datos con fuente (`propiedades/<propiedad>.md`). Si un ambiente no tiene un dato confirmado, se deja con `"texto": ""`.
-- Nada de renders ni de ambientes generados con IA: la página muestra la propiedad real.
-- Sin plano, la grilla de ambientes reemplaza al plano 3D. Si hay un plano real, puede agregarse como esquema ilustrativo.
+- Solo se usan fotos autorizadas (`propiedades/inventario.md`).
+- **Datos con fuente:** los de la propiedad, de `propiedades/<propiedad>.md`; los de mercado y zona, de `investigacion/datos/` o `investigacion/hallazgos/`. Lo que no esté confirmado no se pone: un ambiente sin dato va con `"texto": ""`.
+- Nada de renders ni ambientes generados con IA: la página muestra la propiedad real.
+- Sin plano, la grilla de ambientes reemplaza al plano 3D.
 - En el reel, todo lo que hay que leer termina antes del 75 % del alto, porque abajo lo tapa la interfaz de Instagram.

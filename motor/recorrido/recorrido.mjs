@@ -1,12 +1,12 @@
-// Recorrido interactivo de una propiedad (página web) + reel 9:16 grabado navegándola.
+// Ficha + recorrido interactivo de una propiedad (página web) + reel 9:16 grabado navegándola.
 // Uso: node motor/recorrido/recorrido.mjs <pieza.json> [carpeta-salida] [--sin-reel]
 //
 // 1. Fotos: corre motor/fotos.py --original sobre la selección de la pieza ("seleccion"), así salen
 //    con los mismos desenfoques de privacidad que el carrusel, enteras y sin logo.
 // 2. Página: <salida>/index.html (+ fotos/, fuentes/, logo.png, estilos.css, app.js). Se abre con doble clic
 //    o se publica tal cual (todas las rutas son relativas).
-// 3. Reel: abre la página con ?reel, la recorre con un cursor según "reel.guion" y la graba en 1080x1920
-//    (reel_9x16.mp4, sin audio: la música se elige en Instagram).
+// 3. Reel: abre la página con ?reel, la recorre según "reel.guion" y la graba cuadro a cuadro en 1080x1920 a 60 fps
+//    (reel_9x16.mp4, con efectos de sonido sutiles; la música se elige en Instagram).
 // Ver motor/recorrido/LEEME.md.
 
 import { createRequire } from 'node:module';
@@ -49,10 +49,32 @@ fs.copyFileSync(path.join(AQUI, 'app.js'), path.join(salida, 'app.js'));
 
 const c = { ...marca.contacto, ...(pieza.contacto || {}) };
 const numero = c.whatsapp.replace(/\D/g, '');
+
+// Íconos lineales (lucide-static), embebidos en la página. Nombre corto -> archivo.
+const ICONOS = path.join(RAIZ, 'node_modules/lucide-static/icons');
+const ALIAS = {
+  m2: 'ruler', ambientes: 'layout-grid', dormitorio: 'bed-double', bano: 'bath', cochera: 'car', expensas: 'receipt',
+  precio: 'circle-dollar-sign', operacion: 'key-round', amenities: 'sparkles', pileta: 'waves', balcon: 'fence',
+  airbnb: 'luggage', ubicacion: 'map-pin', subte: 'train-front', colectivo: 'bus', compras: 'shopping-bag',
+  salud: 'hospital', parque: 'trees', museo: 'landmark', gastronomia: 'utensils', estudio: 'graduation-cap',
+  avenida: 'route', antiguedad: 'calendar', orientacion: 'compass', luz: 'sun', piso: 'building-2', credito: 'landmark',
+};
+const nombresIcono = [...(pieza.ficha?.datos || []), ...(pieza.zona?.items || [])].map(d => d.icono || 'ubicacion');
+const iconos = {};
+for (const n of new Set(nombresIcono)) {
+  const f = path.join(ICONOS, (ALIAS[n] || n) + '.svg');
+  if (!fs.existsSync(f)) { console.warn(`  ⚠ ícono "${n}" no existe`); continue; }
+  iconos[n] = fs.readFileSync(f, 'utf8').replace(/<!--.*?-->/gs, '').replace(/<svg[^>]*>/, t => t.replace(/\s(width|height|stroke|stroke-width|stroke-linecap|stroke-linejoin|fill)="[^"]*"/g, '')).trim();
+}
+
 const datos = {
   marca: marca.nombre,
   portada: pieza.portada,
+  ficha: pieza.ficha,
   grupos: pieza.grupos,
+  oportunidad: pieza.oportunidad,
+  zona: pieza.zona,
+  iconos,
   angulo_ms: pieza.angulo_ms,
   reel: pieza.reel || { titulo: '', bajada: '' },
   contacto: {
@@ -62,7 +84,7 @@ const datos = {
     wa: `https://wa.me/${numero}?text=${encodeURIComponent(pieza.mensaje_whatsapp || 'Hola, quiero coordinar una visita.')}`,
   },
 };
-const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const titulo = `${pieza.portada.titulo} · ${pieza.portada.direccion}, ${pieza.portada.barrio} · ${marca.nombre}`;
 fs.writeFileSync(path.join(salida, 'index.html'), `<!DOCTYPE html>
 <html lang="es">
@@ -70,8 +92,8 @@ fs.writeFileSync(path.join(salida, 'index.html'), `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(titulo)}</title>
+<meta name="claude:search" content="Ficha web de un departamento en venta, oscura y elegante: portada con precio, ficha técnica, recorrido por ambientes con fotos, por qué es una oportunidad y qué tiene la zona. Tipo tour virtual inmobiliario con botón para coordinar visita.">
 <meta name="description" content="${esc(pieza.portada.bajada)}">
-<meta name="claude:search" content="Recorrido interactivo de un departamento en venta: portada con precio y datos, grilla de ambientes numerados y una tarjeta con fotos por ambiente. Página oscura tipo tour virtual inmobiliario, con botón para coordinar visita.">
 <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
@@ -85,43 +107,52 @@ console.log(`✓ página -> ${path.relative(RAIZ, path.join(salida, 'index.html'
 if (sinReel || !pieza.reel) process.exit(0);
 
 // ---------- 3. Reel ----------
+// Grabación determinística cuadro a cuadro: el reloj de la página (timers, requestAnimationFrame) y las
+// animaciones CSS avanzan exactamente 1/FPS por cuadro, así el video sale fluido aunque la máquina sea lenta.
+const FPS = pieza.reel.fps || 60, DT = 1000 / FPS;
 const frames = path.join(salida, '.frames');
 fs.rmSync(frames, { recursive: true, force: true }); fs.mkdirSync(frames);
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 432, height: 768 }, deviceScaleFactor: 2.5 });
+await page.clock.install({ time: 0 });
+await page.clock.pauseAt(1000); // el reloj solo avanza cuando lo mueve la grabación
 await page.goto(pathToFileURL(path.join(salida, 'index.html')).href + '?reel');
 await page.evaluate(async () => { await document.fonts.ready; await Promise.all([...document.images].map(i => i.decode().catch(() => {}))); });
-await page.waitForTimeout(400);
-
 const cdp = await page.context().newCDPSession(page);
-const lista = [];
-cdp.on('Page.screencastFrame', async f => {
-  const archivo = path.join(frames, `${String(lista.length).padStart(5, '0')}.jpg`);
-  fs.writeFileSync(archivo, Buffer.from(f.data, 'base64'));
-  lista.push({ archivo, t: f.metadata.timestamp });
-  await cdp.send('Page.screencastFrameAck', { sessionId: f.sessionId }).catch(() => {});
-});
-await page.evaluate(() => window.scrollTo(0, 0));
-await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: 1080, maxHeight: 1920, everyNthFrame: 1 });
-await page.evaluate(() => document.querySelector('.hero-foto').getAnimations().forEach(a => { a.currentTime = 0; }));
-
-// guion: ["esperar", ms] | ["mostrar"] | ["mover", selector, ms, fx?, fy?] (fx/fy: punto dentro del elemento, 0 a 1) | ["clic", selector] | ["desplazar", selector, ms]
-// Selectores útiles: #empezar, .tile[data-i="N"] (N desde 0), .tab[data-g="1"], .nav-sig, .nav-ant, .cerrar, #contacto, #whatsapp
-for (const [accion, ...a] of pieza.reel.guion) {
-  if (accion === 'esperar') await page.waitForTimeout(a[0]);
-  else await page.evaluate(([f, a]) => window.demo[f](...a), [accion, a]);
+// guion: ver motor/recorrido/LEEME.md
+await page.evaluate(g => { window.__fin = false; window.demo.correr(g).then(() => { window.__fin = true; }, e => { window.__fin = 'ERROR ' + e; }); }, pieza.reel.guion);
+let n = 0;
+for (;;) {
+  await page.clock.runFor(DT);
+  const fin = await page.evaluate(dt => { window.__tick(dt); return window.__fin; }, DT);
+  const { data } = await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 92 });
+  fs.writeFileSync(path.join(frames, `${String(n++).padStart(5, '0')}.jpg`), Buffer.from(data, 'base64'));
+  if (typeof fin === 'string') throw new Error(fin);
+  if (fin) break;
+  if (n > FPS * 120) throw new Error('el guion no terminó en 2 minutos');
+  if (n % (FPS * 5) === 0) process.stdout.write(`  ${n / FPS} s\r`);
 }
-const fin = Date.now() / 1000;
-await cdp.send('Page.stopScreencast');
+const eventos = await page.evaluate(() => window.__ev);
 await browser.close();
+const dur = n / FPS;
 
-// frames con su duración real -> video 30 fps
-const txt = lista.map((f, i) => `file '${f.archivo}'\nduration ${(((lista[i + 1]?.t ?? fin) - f.t)).toFixed(4)}`).join('\n')
-  + `\nfile '${lista.at(-1).archivo}'\n`;
-fs.writeFileSync(path.join(frames, 'lista.txt'), txt);
+// Efectos de sonido sutiles (generados, sin licencia de por medio): clic, apertura y barrido.
 const reel = path.join(salida, 'reel_9x16.mp4');
-execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(frames, 'lista.txt'),
-  '-vf', 'fps=30,scale=1080:1920:flags=lanczos,format=yuv420p', '-c:v', 'libx264', '-preset', 'slow', '-crf', '19',
-  '-movflags', '+faststart', reel], { stdio: 'inherit' });
+const args2 = ['-y', '-v', 'error', '-framerate', String(FPS), '-i', path.join(frames, '%05d.jpg')];
+const SFX = {
+  clic: 'aevalsrc=0.55*exp(-t*55)*sin(2*PI*1650*t)+0.35*exp(-t*35)*sin(2*PI*420*t):d=0.12:s=48000',
+  abrir: 'aevalsrc=0.22*exp(-t*9)*sin(2*PI*(520+380*t)*t):d=0.45:s=48000',
+  whoosh: 'anoisesrc=d=0.7:c=pink:a=0.6:r=48000,bandpass=f=700:w=900,afade=t=in:d=0.3,afade=t=out:st=0.3:d=0.4,volume=0.5',
+};
+const usar = pieza.reel.sonido !== false ? eventos.filter(e => SFX[e.tipo] && e.t / 1000 < dur) : [];
+usar.forEach(e => args2.push('-f', 'lavfi', '-i', SFX[e.tipo]));
+const filtros = usar.map((e, k) => `[${k + 1}:a]adelay=${Math.round(e.t)}:all=1[s${k}]`);
+if (usar.length) {
+  filtros.push(`${usar.map((_, k) => `[s${k}]`).join('')}amix=inputs=${usar.length}:normalize=0:duration=longest,apad,atrim=0:${dur.toFixed(3)},volume=0.8[a]`);
+  args2.push('-filter_complex', filtros.join(';'), '-map', '0:v', '-map', '[a]', '-c:a', 'aac', '-b:a', '160k');
+}
+args2.push('-vf', 'scale=1080:1920:flags=lanczos,format=yuv420p', '-c:v', 'libx264', '-preset', 'slow', '-crf', '18',
+  '-r', String(FPS), '-movflags', '+faststart', reel);
+execFileSync('ffmpeg', args2, { stdio: 'inherit' });
 fs.rmSync(frames, { recursive: true, force: true });
-console.log(`✓ reel (${lista.length} cuadros) -> ${path.relative(RAIZ, reel)}`);
+console.log(`✓ reel (${n} cuadros, ${dur.toFixed(1)} s, ${FPS} fps, ${usar.length} efectos) -> ${path.relative(RAIZ, reel)}`);

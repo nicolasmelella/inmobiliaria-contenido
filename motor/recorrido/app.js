@@ -1,31 +1,61 @@
-// Recorrido interactivo — arma la página desde los datos embebidos (#datos) que escribe recorrido.mjs.
-// Con ?reel se muestra la cabecera del reel, el marco y el cursor que maneja la grabación (window.demo).
-(() => {
+// Ficha + recorrido interactivo — arma la página desde los datos embebidos (#datos) que escribe recorrido.mjs.
+// Con ?reel arma la "puesta en escena" del reel (fondo, cabecera, marco, cursor, cámara y placa final) y expone
+// window.demo para que la grabación la recorra cuadro a cuadro.
+{
   const D = JSON.parse(document.getElementById('datos').textContent);
   const REEL = new URLSearchParams(location.search).has('reel');
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  // Íconos: SVG de lucide-static que recorrido.mjs embebe al armar la página (contenido propio, no del usuario).
+  const ico = n => { const s = el('span', 'ico'); s.innerHTML = (D.iconos || {})[n] || ''; return s; };
   const foto = n => `fotos/${n}.jpg`;
   const app = document.getElementById('app');
   const wa = D.contacto.wa;
+  const enlace = (txt, href, cls) => { const a = el('a', cls, txt); a.href = href; if (/^https?:/.test(href)) { a.target = '_blank'; a.rel = 'noopener'; } return a; };
+  const P = D.portada;
+
+  // ---------- Navegación ----------
+  const nav = el('nav', 'nav');
+  const logoN = el('img'); logoN.src = 'logo.png'; logoN.alt = D.marca;
+  const links = el('div', 'links');
+  const secciones = [['ficha', 'Ficha'], ['recorrido', 'Recorrido'], ['oportunidad', 'Oportunidad'], ['zona', 'La zona'], ['contacto', 'Contacto']]
+    .filter(([id]) => id === 'recorrido' || id === 'contacto' || D[id]);
+  secciones.forEach(([id, t]) => links.append(enlace(t, `#${id}`)));
+  nav.append(logoN, el('span', 'pastilla', `${P.operacion} · ${P.barrio}`), links, enlace('Coordinar visita', wa, 'btn btn-blanco'));
 
   // ---------- Portada ----------
-  const P = D.portada;
   const hero = el('section', 'hero');
   const hf = el('div', 'hero-foto'); hf.style.setProperty('--foto', `url(${foto(P.foto)})`);
-  const barra = el('div', 'barra');
-  const logo = el('img'); logo.src = 'logo.png'; logo.alt = D.marca;
-  barra.append(logo, el('span', 'pastilla', `${P.operacion} · ${P.barrio}`));
   const tx = el('div', 'hero-texto');
   const datos = el('ul', 'datos'); P.datos.forEach(d => datos.append(el('li', null, d)));
   const precio = el('div', 'precio'); precio.append(el('b', null, P.precio)); if (P.expensas) precio.append(el('span', null, P.expensas));
-  const empezar = el('a', 'btn btn-blanco', 'Empezar el recorrido'); empezar.id = 'empezar'; empezar.href = '#recorrido';
-  tx.append(el('div', 'eyebrow', `${P.direccion} · ${P.barrio}`), el('h1', null, P.titulo), el('p', 'bajada', P.bajada), datos, precio, empezar);
-  hero.append(hf, barra, tx);
+  const botones = el('div', 'botones');
+  const empezar = enlace('Empezar el recorrido', '#recorrido', 'btn btn-blanco'); empezar.id = 'empezar';
+  botones.append(empezar);
+  if (D.ficha) botones.append(enlace('Ver la ficha', '#ficha', 'btn btn-borde'));
+  tx.append(el('div', 'eyebrow', `${P.direccion} · ${P.barrio}`), el('h1', null, P.titulo), el('p', 'bajada', P.bajada), datos, precio, botones);
+  hero.append(hf, tx);
 
-  // ---------- Grilla de ambientes ----------
+  const seccion = (id, eyebrow, titulo, intro) => {
+    const s = el('section', 'seccion'); s.id = id;
+    s.append(el('div', 'eyebrow revela', eyebrow), el('h2', 'revela', titulo));
+    if (intro) s.append(el('p', 'intro revela', intro));
+    return s;
+  };
+  const fuente = (s, txt) => { if (txt) s.append(el('p', 'fuente revela', txt)); };
+
+  // ---------- Ficha ----------
+  const partes = [hero];
+  if (D.ficha) {
+    const F = D.ficha;
+    const s = seccion('ficha', 'Ficha', F.titulo || 'La propiedad en detalle', F.intro);
+    const g = el('div', 'ficha');
+    F.datos.forEach(d => { const c = el('div', 'dato revela'); const t = el('div'); t.append(el('small', null, d.etiqueta), el('b', null, d.valor)); c.append(ico(d.icono), t); g.append(c); });
+    s.append(g); fuente(s, F.fuente); partes.push(s);
+  }
+
+  // ---------- Recorrido ----------
   const PARADAS = [];
-  const rec = el('section', 'recorrido'); rec.id = 'recorrido';
-  rec.append(el('div', 'eyebrow', 'Recorrido'), el('h2', null, 'Elegí un ambiente'));
+  const rec = seccion('recorrido', 'Recorrido', 'Elegí un ambiente');
   const tabs = el('div', 'tabs'); rec.append(tabs);
   const grillas = [];
   D.grupos.forEach((g, gi) => {
@@ -44,6 +74,40 @@
     grillas.forEach((g, k) => { g.hidden = k !== gi; });
   };
   tabs.onclick = e => { const t = e.target.closest('.tab'); if (t) verGrupo(+t.dataset.g); };
+  partes.push(rec);
+
+  // ---------- Oportunidad ----------
+  if (D.oportunidad) {
+    const O = D.oportunidad;
+    const s = seccion('oportunidad', 'Por qué es una oportunidad', O.titulo, O.intro);
+    const ops = el('div', 'ops');
+    O.items.forEach(it => { const c = el('article', 'op revela'); if (it.cifra) c.append(el('div', 'cifra', it.cifra)); c.append(el('h3', null, it.titulo), el('p', null, it.texto)); ops.append(c); });
+    s.append(ops); fuente(s, O.fuente); partes.push(s);
+  }
+
+  // ---------- Zona ----------
+  if (D.zona) {
+    const Z = D.zona;
+    const s = seccion('zona', 'La zona', Z.titulo, Z.intro);
+    const ul = el('ul', 'lugares');
+    Z.items.forEach(it => {
+      const li = el('li', 'lugar revela'); const q = el('div', 'que');
+      q.append(el('b', null, it.nombre)); if (it.detalle) q.append(el('small', null, it.detalle));
+      li.append(ico(it.icono || 'ubicacion'), q); if (it.distancia) li.append(el('span', 'dist', it.distancia)); ul.append(li);
+    });
+    s.append(ul); fuente(s, Z.fuente); partes.push(s);
+  }
+
+  // ---------- Contacto ----------
+  const C = D.contacto;
+  const ct = el('section', 'contacto'); ct.id = 'contacto';
+  const lineas = el('div', 'lineas');
+  lineas.append(el('span', null, `WhatsApp ${C.whatsapp}`), enlace(C.email, `mailto:${C.email}`));
+  if (C.oficina) lineas.append(el('span', null, `Oficina: ${C.oficina}`));
+  const bwa = enlace('Escribinos por WhatsApp', wa, 'btn btn-blanco'); bwa.id = 'whatsapp';
+  const firma = el('div', 'firma'); const lg2 = el('img'); lg2.src = 'logo.png'; lg2.alt = D.marca; firma.append(lg2);
+  ct.append(el('div', 'eyebrow', 'Visitas'), el('h2', null, C.titulo), el('p', null, C.bajada), bwa, lineas, firma, el('div', 'pie', `${D.marca} · ${C.matricula}`));
+  partes.push(ct);
 
   // ---------- Tarjeta (modal) ----------
   const modal = el('div', 'modal'); const velo = el('div', 'velo'); const tar = el('div', 'tarjeta');
@@ -52,11 +116,12 @@
   const puntos = el('div', 'puntos');
   const info = el('div', 'info'); const eb = el('div', 'eyebrow'); const h3 = el('h3'); const pp = el('p');
   const acc = el('div', 'acciones');
-  const visita = el('a', 'btn btn-blanco', 'Coordinar visita'); visita.href = wa; visita.target = '_blank'; visita.rel = 'noopener';
   const fl = el('div', 'flechas'); const ant = el('button', 'flecha nav-ant', '‹'); const sig = el('button', 'flecha nav-sig', '›');
   ant.setAttribute('aria-label', 'Anterior'); sig.setAttribute('aria-label', 'Siguiente');
-  fl.append(ant, sig); acc.append(visita, fl); info.append(eb, h3, pp, acc);
-  visor.append(cont, cerrarB, puntos); tar.append(visor, info); modal.append(velo, tar); app.append(hero, rec, modal);
+  fl.append(ant, sig); acc.append(enlace('Coordinar visita', wa, 'btn btn-blanco'), fl); info.append(eb, h3, pp, acc);
+  visor.append(cont, cerrarB, puntos); tar.append(visor, info); modal.append(velo, tar);
+  app.append(...partes, modal);
+  if (!REEL) document.body.prepend(nav);
 
   let actual = -1, angulo = 0, reloj = null;
   function mostrarAngulo(k) {
@@ -90,56 +155,92 @@
     if (e.key === 'ArrowLeft') abrir(actual - 1);
   });
 
-  // ---------- Contacto ----------
-  const C = D.contacto;
-  const ct = el('section', 'contacto'); ct.id = 'contacto';
-  const lineas = el('div', 'lineas');
-  const mail = el('a', null, C.email); mail.href = `mailto:${C.email}`;
-  lineas.append(el('span', null, `WhatsApp ${C.whatsapp}`), mail);
-  if (C.oficina) lineas.append(el('span', null, `Oficina: ${C.oficina}`));
-  const bwa = el('a', 'btn btn-blanco', 'Escribinos por WhatsApp'); bwa.id = 'whatsapp'; bwa.href = wa; bwa.target = '_blank'; bwa.rel = 'noopener';
-  const firma = el('div', 'firma'); const lg2 = el('img'); lg2.src = 'logo.png'; lg2.alt = D.marca; firma.append(lg2);
-  ct.append(el('div', 'eyebrow', 'Visitas'), el('h2', null, C.titulo), el('p', null, C.bajada), bwa, lineas, firma, el('div', 'pie', `${D.marca} · ${C.matricula}`));
-  app.insertBefore(ct, modal);
+  if (!REEL) {
+    // apariciones al hacer scroll + barra sólida pasada la portada
+    const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -8% 0px' }) : null;
+    document.querySelectorAll('.revela').forEach((r, k) => { r.style.transitionDelay = `${(k % 4) * 70}ms`; io ? io.observe(r) : r.classList.add('visible'); });
+    const alScroll = () => nav.classList.toggle('solida', scrollY > 40);
+    addEventListener('scroll', alScroll, { passive: true }); alScroll();
+  } else {
+    // ---------- Modo reel ----------
+    document.body.classList.add('reel', 'pre');
+    const fondo = el('div'); fondo.id = 'fondo';
+    const escena = el('div'); escena.id = 'escena';
+    const cab = el('header', 'reel-cab');
+    const lg3 = el('img'); lg3.src = 'logo.png'; lg3.alt = D.marca;
+    const h2 = el('h2');
+    D.reel.titulo.split('\n').forEach((l, k) => { if (k) h2.append(el('br')); const b = /^\*(.*)\*$/.exec(l); h2.append(b ? el('b', null, b[1]) : document.createTextNode(l)); });
+    cab.append(lg3, h2, el('div', 'eyebrow', D.reel.bajada));
+    const cur = el('div'); cur.id = 'cursor';
+    cur.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26"><path d="M3 2l7.5 19 2.6-7.9L21 10.5z" fill="#fff" stroke="#080808" stroke-width="1.2" stroke-linejoin="round"/></svg><span class="onda"></span>';
+    escena.append(cab, app, cur);
+    const fin = el('div'); fin.id = 'final';
+    const lgF = el('img'); lgF.src = 'logo.png'; lgF.alt = D.marca;
+    const F = D.reel.final || {};
+    const cta = el('div', 'cta'); cta.append(el('span', null, F.cta || 'Coordiná tu visita'), el('b', null, `WhatsApp ${C.whatsapp}`), el('span', null, C.email));
+    fin.append(lgF, el('div', 'linea-a'), el('h2', null, F.titulo || `${P.direccion}\n${P.barrio}`), el('div', 'precio-f', F.precio || P.precio), cta, el('div', 'eyebrow', `${D.marca} · ${C.matricula}`));
+    fin.querySelector('h2').style.whiteSpace = 'pre-line';
+    document.body.append(fondo, escena, fin);
+    document.querySelectorAll('.revela').forEach((r, k) => { r.style.transitionDelay = `${(k % 5) * 110}ms`; });
 
-  // ---------- Modo reel ----------
-  if (!REEL) return;
-  document.body.classList.add('reel');
-  const cab = el('header', 'reel-cab');
-  const lg3 = el('img'); lg3.src = 'logo.png'; lg3.alt = D.marca;
-  const h2 = el('h2');
-  D.reel.titulo.split('\n').forEach((l, k) => { if (k) h2.append(el('br')); const b = /^\*(.*)\*$/.exec(l); h2.append(b ? el('b', null, b[1]) : document.createTextNode(l)); });
-  cab.append(lg3, h2, el('div', 'eyebrow', D.reel.bajada));
-  document.body.prepend(cab);
-  const cur = el('div'); cur.id = 'cursor';
-  cur.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26"><path d="M3 2l7.5 19 2.6-7.9L21 10.5z" fill="#fff" stroke="#080808" stroke-width="1.2" stroke-linejoin="round"/></svg><span class="onda"></span>';
-  document.body.append(cur);
-  let cx = 270, cy = 700;
-  const esperar = ms => new Promise(r => setTimeout(r, ms));
-  const centro = (sel, fx = .55, fy = .55) => { const r = document.querySelector(sel).getBoundingClientRect(); return [r.left + r.width * fx, r.top + r.height * fy]; };
-  window.demo = {
-    async mostrar() { cur.style.transitionDuration = '0s'; cur.style.transform = `translate(${cx}px,${cy}px)`; await esperar(30); cur.style.transitionDuration = '.4s'; cur.style.opacity = 1; await esperar(400); },
-    async mover(sel, ms = 800, fx = .55, fy = .55) {
-      [cx, cy] = centro(sel, fx, fy);
-      cur.style.transitionDuration = `${ms}ms`; cur.style.transform = `translate(${cx}px,${cy}px)`;
-      document.querySelectorAll('.foco').forEach(e => e.classList.remove('foco'));
-      await esperar(ms);
-      document.querySelector(sel).classList.add('foco');
-    },
-    async clic(sel) {
-      const e = document.querySelector(sel);
-      cur.classList.remove('clic'); void cur.offsetWidth; cur.classList.add('clic');
-      e.classList.add('presionado'); await esperar(160); e.classList.remove('presionado', 'foco');
-      if (sel === '#empezar') return; // el desplazamiento lo hace desplazar()
-      e.click();
-    },
-    async desplazar(sel, ms = 1200) {
-      const caja = app, desde = caja.scrollTop;
-      const hasta = Math.min(document.querySelector(sel).offsetTop - 8, caja.scrollHeight - caja.clientHeight);
-      const t0 = performance.now();
-      await new Promise(r => { const paso = t => { const k = Math.min(1, (t - t0) / ms); const s = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
-        caja.scrollTop = desde + (hasta - desde) * s; k < 1 ? requestAnimationFrame(paso) : r(); }; requestAnimationFrame(paso); });
-    },
-    esperar,
-  };
-})();
+    window.__ev = []; // eventos para los efectos de sonido: {t, tipo}
+    const sonido = tipo => window.__ev.push({ t: performance.now(), tipo });
+    const esperar = ms => new Promise(r => setTimeout(r, ms));
+    const anim = (ms, paso) => new Promise(r => { const t0 = performance.now(); const f = t => { const k = Math.min(1, (t - t0) / ms); paso(k); k < 1 ? requestAnimationFrame(f) : r(); }; requestAnimationFrame(f); });
+    const suave = k => k < .5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2;
+    // cámara: escala y posición actuales de #escena
+    let cam = { s: 1, x: 0, y: 0 };
+    const local = (sel, fx = .5, fy = .5) => {
+      const r = document.querySelector(sel).getBoundingClientRect(), m = new DOMMatrix(getComputedStyle(escena).transform);
+      return [(r.left + r.width * fx - m.e) / m.a, (r.top + r.height * fy - m.f) / m.a];
+    };
+    let cx = 300, cy = 690;
+    const ponerCursor = () => { cur.style.transform = `translate(${cx}px,${cy}px)`; };
+    ponerCursor();
+    const correr = async guion => { for (const [accion, ...a] of guion) await window.demo[accion](...a); };
+    window.demo = {
+      correr, esperar,
+      async intro(ms = 1600) { sonido('whoosh'); document.body.classList.remove('pre'); await esperar(ms); },
+      async mostrar() { cur.style.opacity = 1; await esperar(350); },
+      async ocultar() { cur.style.opacity = 0; await esperar(350); },
+      async mover(sel, ms = 800, fx = .55, fy = .55) {
+        const [x0, y0] = [cx, cy]; const [x1, y1] = local(sel, fx, fy);
+        // curva suave: punto de control desplazado en perpendicular
+        const dx = x1 - x0, dy = y1 - y0, d = Math.hypot(dx, dy) || 1, k2 = Math.min(60, d * .18);
+        const qx = (x0 + x1) / 2 - dy / d * k2, qy = (y0 + y1) / 2 + dx / d * k2;
+        document.querySelectorAll('.foco').forEach(e => e.classList.remove('foco'));
+        await anim(ms, k => { const t = suave(k), u = 1 - t; cx = u * u * x0 + 2 * u * t * qx + t * t * x1; cy = u * u * y0 + 2 * u * t * qy + t * t * y1; ponerCursor(); });
+        document.querySelector(sel).classList.add('foco');
+      },
+      async clic(sel, accionar = true) {
+        const e = document.querySelector(sel);
+        cur.classList.remove('clic'); void cur.offsetWidth; cur.classList.add('clic'); sonido('clic');
+        e.classList.add('presionado'); await esperar(170); e.classList.remove('presionado', 'foco');
+        if (accionar && sel !== '#empezar') { e.click(); if (e.matches('.tile, .nav-sig, .nav-ant')) sonido('abrir'); }
+      },
+      async desplazar(sel, ms = 1200) {
+        const desde = app.scrollTop, hasta = Math.min(document.querySelector(sel).offsetTop, app.scrollHeight - app.clientHeight);
+        sonido('whoosh');
+        await anim(ms, k => { app.scrollTop = desde + (hasta - desde) * suave(k); });
+      },
+      revelar(sel) { document.querySelectorAll(`${sel} .revela`).forEach(r => r.classList.add('visible')); return esperar(0); },
+      async camara(sel, s = 1.12, ms = 1000, fy = .45) {
+        const W = innerWidth, H = innerHeight;
+        if (sel === 'inicio' || s === 1) cam = { s: 1, x: 0, y: 0 };
+        else {
+          const [lx, ly] = local(sel);
+          const x = Math.min(0, Math.max(W - W * s, W / 2 - s * lx)), y = Math.min(0, Math.max(H - H * s, H * fy - s * ly));
+          cam = { s, x, y };
+        }
+        escena.style.transitionDuration = `${ms}ms`;
+        escena.style.transform = `translate(${cam.x}px, ${cam.y}px) scale(${cam.s})`;
+        await esperar(ms);
+      },
+      async final(ms = 3200) { sonido('whoosh'); fin.classList.add('visible'); await esperar(ms); },
+    };
+    // control de las animaciones CSS cuadro a cuadro (lo usa la grabación)
+    window.__tick = dt => { for (const a of document.getAnimations()) { if (!a.__v) { a.__v = 1; a.pause(); a.currentTime = 0; } else a.currentTime += dt; } };
+  }
+}

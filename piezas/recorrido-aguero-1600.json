@@ -17,6 +17,62 @@
     "precio": "USD 159.000",
     "expensas": "Expensas $ 400.000"
   },
+  "ficha": {
+    "titulo": "La propiedad en detalle",
+    "datos": [
+      {
+        "icono": "operacion",
+        "etiqueta": "Operación",
+        "valor": "Venta"
+      },
+      {
+        "icono": "precio",
+        "etiqueta": "Precio",
+        "valor": "USD 159.000"
+      },
+      {
+        "icono": "expensas",
+        "etiqueta": "Expensas",
+        "valor": "$ 400.000"
+      },
+      {
+        "icono": "m2",
+        "etiqueta": "Superficie",
+        "valor": "48 m²"
+      },
+      {
+        "icono": "ambientes",
+        "etiqueta": "Ambientes",
+        "valor": "2"
+      },
+      {
+        "icono": "dormitorio",
+        "etiqueta": "Dormitorio",
+        "valor": "En suite, con vestidor"
+      },
+      {
+        "icono": "bano",
+        "etiqueta": "Baños",
+        "valor": "Baño en suite + toilette"
+      },
+      {
+        "icono": "cochera",
+        "etiqueta": "Cochera",
+        "valor": "Fija, amplia"
+      },
+      {
+        "icono": "amenities",
+        "etiqueta": "Amenities",
+        "valor": "Pileta, SUM, parrilla, laundry"
+      },
+      {
+        "icono": "airbnb",
+        "etiqueta": "Uso",
+        "valor": "Apto Airbnb / temporario"
+      }
+    ],
+    "fuente": "Datos del aviso publicado por Proyecto Dos Realty."
+  },
   "grupos": [
     {
       "nombre": "Departamento",
@@ -117,20 +173,43 @@
     "bajada": "Agüero al 1600 · Venta",
     "guion": [
       [
+        "intro",
+        1500
+      ],
+      [
+        "camara",
+        "#empezar",
+        1.0,
+        10
+      ],
+      [
         "mostrar"
       ],
       [
         "mover",
         "#empezar",
-        1100
+        1000
       ],
       [
         "esperar",
-        500
+        350
       ],
       [
         "clic",
         "#empezar"
+      ],
+      [
+        "desplazar",
+        "#ficha",
+        1100
+      ],
+      [
+        "revelar",
+        "#ficha"
+      ],
+      [
+        "esperar",
+        2600
       ],
       [
         "desplazar",
@@ -144,7 +223,7 @@
       ],
       [
         "esperar",
-        200
+        150
       ],
       [
         "clic",
@@ -152,20 +231,12 @@
       ],
       [
         "esperar",
-        4300
+        3300
       ],
       [
         "mover",
         ".nav-sig",
-        600
-      ],
-      [
-        "clic",
-        ".nav-sig"
-      ],
-      [
-        "esperar",
-        2400
+        550
       ],
       [
         "clic",
@@ -181,12 +252,20 @@
       ],
       [
         "esperar",
+        1800
+      ],
+      [
+        "clic",
+        ".nav-sig"
+      ],
+      [
+        "esperar",
         2700
       ],
       [
         "mover",
         ".cerrar",
-        600
+        550
       ],
       [
         "clic",
@@ -199,7 +278,7 @@
       [
         "mover",
         ".tab[data-g=\"1\"]",
-        600
+        550
       ],
       [
         "clic",
@@ -207,33 +286,20 @@
       ],
       [
         "esperar",
-        400
+        350
       ],
       [
         "mover",
-        ".tile[data-i=\"6\"]",
+        ".tile[data-i=\"7\"]",
         550
       ],
       [
         "clic",
-        ".tile[data-i=\"6\"]"
+        ".tile[data-i=\"7\"]"
       ],
       [
         "esperar",
-        2000
-      ],
-      [
-        "mover",
-        ".nav-sig",
-        550
-      ],
-      [
-        "clic",
-        ".nav-sig"
-      ],
-      [
-        "esperar",
-        3000
+        2800
       ],
       [
         "mover",
@@ -245,22 +311,30 @@
         ".cerrar"
       ],
       [
+        "esperar",
+        200
+      ],
+      [
+        "ocultar"
+      ],
+      [
         "desplazar",
         "#contacto",
         1200
       ],
       [
-        "mover",
-        "#whatsapp",
-        700,
-        1.08,
-        0.9
+        "esperar",
+        1400
       ],
       [
-        "esperar",
-        2600
+        "final",
+        3400
       ]
-    ]
+    ],
+    "final": {
+      "titulo": "Agüero al 1600\nRecoleta",
+      "cta": "Coordiná tu visita"
+    }
   },
-  "angulo_ms": 1450
+  "angulo_ms": 1500
 }
