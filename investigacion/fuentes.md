@@ -10,6 +10,22 @@ Estado de acceso desde la sesión en la nube (probado el 2026-11-16):
   extracción automática. Para avisos concretos: el usuario pasa links o capturas. Para tendencias: sus informes
   públicos de precios (salen en medios y en sus blogs).
 
+**Actualización 2026-12-08:** desde esta sesión la **lectura directa sí anduvo** (curl a PDFs de Zonaprop, UCEMA,
+UADE, Estadística Ciudad, páginas de Mudafy, iProfesional, Ámbito, GuestFavorites y buenosaires.gob.ar).
+Fallaron: turismo.buenosaires.gob.ar (PDF de la Res. 8/ENTUR/2025), boletinoficial.buenosaires.gob.ar,
+data.buenosaires.gob.ar (API CKAN) y overpass-api.de. Andan bien para ubicar direcciones y medir distancias:
+- **USIG** (geocodificador oficial): `https://servicios.usig.buenosaires.gob.ar/normalizar/?direccion=...&geocodificar=true`
+  y `https://ws.usig.buenosaires.gob.ar/datos_utiles?calle=...&altura=...` (barrio, comuna, CP, área hospitalaria).
+- **Datos abiertos GCBA (CDN):** `https://cdn.buenosaires.gob.ar/datosabiertos/datasets/...` → estaciones de subte
+  (`sbase/subte-estaciones/estaciones-de-subte.csv`), paradas de colectivo
+  (`transporte-y-obras-publicas/colectivos-paradas/paradas-de-colectivo.geojson`), hospitales
+  (`salud/hospitales/hospitales.csv`), universidades (`ministerio-de-educacion/universidades/universidades.csv`),
+  espacios verdes (`secretaria-de-desarrollo-urbano/espacios-verdes/espacio-verde-publico.csv`). Los datasets no
+  siempre tienen fecha: verificar lo que pueda haber cambiado (recorridos, sedes).
+- **Estadística Ciudad, informe trimestral de venta de departamentos** (ej. ir_2026_2052.pdf, 2.º trim. 2026):
+  trae m² publicado por **barrio y ambientes, usado y a estrenar**. Es la mejor fuente oficial por barrio.
+- **Temporario:** GuestFavorites (por barrio, comercial), Zipcode (vía notas), AirDNA (gratis solo a nivel ciudad).
+
 ## ⭐ Precio de CIERRE (lo que de verdad se paga) — la mejor fuente es gratis
 - **Índice M² Real** (RE/MAX Argentina + UCEMA + Reporte Inmobiliario): mensual y público. Precio efectivo de cierre de
   deptos de 1 a 3 ambientes en CABA y brecha con el precio publicado. Clave para vendedores («cuánto se negocia»)
