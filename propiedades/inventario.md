@@ -13,7 +13,7 @@ Carpeta madre: https://drive.google.com/drive/folders/1H7wLDs1938GvgPkRkzomNV0DJ
 | Lacroze 1648 | ❌ | con y sin marca | ✓ | — | ⬜ |
 | Caseros 499 | ✅ | ✓ (+ "seleccionadas para redes") | ✓ | ✓ (Caseros 493) | ⬜ |
 | Luis María Campos 1244 | ✅ | ✓ | ✓ | — | ⬜ |
-| Depto en edificio N.º 1637 (calle a confirmar) | ✅ (compartida para posteo, 08/12/2026) | 27 | ✓ (recorrido 16:9, 70 s) | — | ⬜ |
+| Agüero al 1600, Recoleta (depto 2 amb., edificio N.º 1637) | ✅ (compartida para posteo, 08/12/2026) | 27 | ✓ (recorrido 16:9, 70 s) | — | ⬜ |
 | Roosevelt 2229 | ✅ | ✓ (+ caseras) | ✓ | — | ⬜ |
 
 **Solo las ✅ se pueden usar en piezas** (autorizadas el 07/12/2026). Las ❌ están como referencia interna.
