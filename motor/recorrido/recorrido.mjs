@@ -92,7 +92,7 @@ fs.writeFileSync(path.join(salida, 'index.html'), `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(titulo)}</title>
-<meta name="claude:search" content="Ficha web de un departamento en venta, oscura y elegante: portada con precio, ficha técnica, recorrido por ambientes con fotos, por qué es una oportunidad y qué tiene la zona. Tipo tour virtual inmobiliario con botón para coordinar visita.">
+<meta name="claude:search" content="Ficha web de un departamento en venta, oscura y elegante: portada con precio, ficha técnica, recorrido por ambientes con fotos, destacados de la propiedad y qué tiene la zona. Tipo tour virtual inmobiliario con botón para coordinar visita.">
 <meta name="description" content="${esc(pieza.portada.bajada)}">
 <link rel="stylesheet" href="estilos.css">
 </head>
@@ -133,6 +133,7 @@ for (;;) {
   if (n % (FPS * 5) === 0) process.stdout.write(`  ${n / FPS} s\r`);
 }
 const eventos = await page.evaluate(() => window.__ev);
+console.log(`  eventos de sonido: ${eventos.map(e => `${e.tipo}@${(e.t / 1000).toFixed(1)}`).join(' ')}`);
 await browser.close();
 const dur = n / FPS;
 
@@ -140,9 +141,10 @@ const dur = n / FPS;
 const reel = path.join(salida, 'reel_9x16.mp4');
 const args2 = ['-y', '-v', 'error', '-framerate', String(FPS), '-i', path.join(frames, '%05d.jpg')];
 const SFX = {
-  clic: 'aevalsrc=0.55*exp(-t*55)*sin(2*PI*1650*t)+0.35*exp(-t*35)*sin(2*PI*420*t):d=0.12:s=48000',
+  clic: 'aevalsrc=0.28*exp(-t*55)*sin(2*PI*1650*t)+0.2*exp(-t*35)*sin(2*PI*420*t):d=0.12:s=48000',
   abrir: 'aevalsrc=0.22*exp(-t*9)*sin(2*PI*(520+380*t)*t):d=0.45:s=48000',
-  whoosh: 'anoisesrc=d=0.7:c=pink:a=0.6:r=48000,bandpass=f=700:w=900,afade=t=in:d=0.3,afade=t=out:st=0.3:d=0.4,volume=0.5',
+  golpe: 'aevalsrc=0.5*exp(-t*7)*sin(2*PI*110*t)+0.25*exp(-t*5)*sin(2*PI*220*t):d=0.9:s=48000',
+  whoosh: 'anoisesrc=d=0.7:c=pink:a=0.6:r=48000,highpass=f=250,lowpass=f=2600,afade=t=in:d=0.3,afade=t=out:st=0.3:d=0.4,volume=0.75',
 };
 const usar = pieza.reel.sonido !== false ? eventos.filter(e => SFX[e.tipo] && e.t / 1000 < dur) : [];
 usar.forEach(e => args2.push('-f', 'lavfi', '-i', SFX[e.tipo]));

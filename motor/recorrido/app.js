@@ -17,7 +17,7 @@
   const nav = el('nav', 'nav');
   const logoN = el('img'); logoN.src = 'logo.png'; logoN.alt = D.marca;
   const links = el('div', 'links');
-  const secciones = [['ficha', 'Ficha'], ['recorrido', 'Recorrido'], ['oportunidad', 'Oportunidad'], ['zona', 'La zona'], ['contacto', 'Contacto']]
+  const secciones = [['ficha', 'Ficha'], ['recorrido', 'Recorrido'], ['oportunidad', (D.oportunidad || {}).menu || 'Destacados'], ['zona', 'La zona'], ['contacto', 'Contacto']]
     .filter(([id]) => id === 'recorrido' || id === 'contacto' || D[id]);
   secciones.forEach(([id, t]) => links.append(enlace(t, `#${id}`)));
   nav.append(logoN, el('span', 'pastilla', `${P.operacion} · ${P.barrio}`), links, enlace('Coordinar visita', wa, 'btn btn-blanco'));
@@ -41,7 +41,7 @@
     if (intro) s.append(el('p', 'intro revela', intro));
     return s;
   };
-  const fuente = (s, txt) => { if (txt) s.append(el('p', 'fuente revela', txt)); };
+  const fuente = (s, txt, corta) => { if (txt) s.append(el('p', 'fuente revela', txt)); if (corta) s.append(el('p', 'fuente-corta revela', corta)); };
 
   // ---------- Ficha ----------
   const partes = [hero];
@@ -50,7 +50,7 @@
     const s = seccion('ficha', 'Ficha', F.titulo || 'La propiedad en detalle', F.intro);
     const g = el('div', 'ficha');
     F.datos.forEach(d => { const c = el('div', 'dato revela'); const t = el('div'); t.append(el('small', null, d.etiqueta), el('b', null, d.valor)); c.append(ico(d.icono), t); g.append(c); });
-    s.append(g); fuente(s, F.fuente); partes.push(s);
+    s.append(g); fuente(s, F.fuente, F.fuente_corta); partes.push(s);
   }
 
   // ---------- Recorrido ----------
@@ -82,7 +82,7 @@
     const s = seccion('oportunidad', O.etiqueta || 'Por qué esta propiedad', O.titulo, O.intro);
     const ops = el('div', 'ops');
     O.items.forEach(it => { const c = el('article', 'op revela'); if (it.cifra) c.append(el('div', 'cifra', it.cifra)); c.append(el('h3', null, it.titulo), el('p', null, it.texto)); ops.append(c); });
-    s.append(ops); fuente(s, O.fuente); partes.push(s);
+    s.append(ops); fuente(s, O.fuente, O.fuente_corta); partes.push(s);
   }
 
   // ---------- Zona ----------
@@ -95,7 +95,7 @@
       q.append(el('b', null, it.nombre)); if (it.detalle) q.append(el('small', null, it.detalle));
       li.append(ico(it.icono || 'ubicacion'), q); if (it.distancia) li.append(el('span', 'dist', it.distancia)); ul.append(li);
     });
-    s.append(ul); fuente(s, Z.fuente); partes.push(s);
+    s.append(ul); fuente(s, Z.fuente, Z.fuente_corta); partes.push(s);
   }
 
   // ---------- Contacto ----------
@@ -186,7 +186,8 @@
     document.querySelectorAll('.revela').forEach((r, k) => { r.style.transitionDelay = `${(k % 5) * 110}ms`; });
 
     window.__ev = []; // eventos para los efectos de sonido: {t, tipo}
-    const sonido = tipo => window.__ev.push({ t: performance.now(), tipo });
+    let t0 = 0;
+    const sonido = tipo => window.__ev.push({ t: performance.now() - t0, tipo });
     const esperar = ms => new Promise(r => setTimeout(r, ms));
     const anim = (ms, paso) => new Promise(r => { const t0 = performance.now(); const f = t => { const k = Math.min(1, (t - t0) / ms); paso(k); k < 1 ? requestAnimationFrame(f) : r(); }; requestAnimationFrame(f); });
     const suave = k => k < .5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2;
@@ -199,7 +200,7 @@
     let cx = 300, cy = 690;
     const ponerCursor = () => { cur.style.transform = `translate(${cx}px,${cy}px)`; };
     ponerCursor();
-    const correr = async guion => { for (const [accion, ...a] of guion) await window.demo[accion](...a); };
+    const correr = async guion => { t0 = performance.now(); for (const [accion, ...a] of guion) await window.demo[accion](...a); };
     window.demo = {
       correr, esperar,
       async intro(ms = 1600) { sonido('whoosh'); document.body.classList.remove('pre'); await esperar(ms); },
@@ -238,7 +239,7 @@
         escena.style.transform = `translate(${cam.x}px, ${cam.y}px) scale(${cam.s})`;
         await esperar(ms);
       },
-      async final(ms = 3200) { sonido('whoosh'); fin.classList.add('visible'); await esperar(ms); },
+      async final(ms = 3200) { sonido('golpe'); fin.classList.add('visible'); await esperar(ms); },
     };
     // control de las animaciones CSS cuadro a cuadro (lo usa la grabación)
     window.__tick = dt => { for (const a of document.getAnimations()) { if (!a.__v) { a.__v = 1; a.pause(); a.currentTime = 0; } else a.currentTime += dt; } };

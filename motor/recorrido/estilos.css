@@ -191,11 +191,11 @@ body.reel #app { position: absolute; top: var(--cab); left: 14px; right: 14px; b
   border-radius: 22px; border: 1px solid rgba(255,255,255,.16); background: var(--negro); box-shadow: 0 30px 90px rgba(0,0,0,.7), 0 0 0 6px rgba(255,255,255,.03);
   transition: opacity .9s, transform 1.1s var(--curva); }
 body.reel #app::-webkit-scrollbar { display: none; }
-body.reel.pre #app { opacity: 0; transform: translateY(70px) scale(.94); }
-body.reel.pre .reel-cab > * { opacity: 0; transform: translateY(16px); }
+body.reel.pre #app { transform: translateY(46px) scale(.95); }
+body.reel.pre .reel-cab > * { transform: translateY(10px); }
 body.reel .reel-cab > :nth-child(2) { transition-delay: .12s; }
 body.reel .reel-cab > :nth-child(3) { transition-delay: .24s; }
-body.reel #app { transition-delay: .3s; }
+body.reel #app { transition-delay: 0s; }
 body.reel .eyebrow { font-size: 12px; }
 body.reel .hero { padding: 24px 22px 250px; }
 body.reel .hero .eyebrow, body.reel .hero .botones .btn-borde { display: none; }
@@ -250,7 +250,7 @@ body.reel .contacto p, body.reel .contacto .lineas { font-size: 15px; }
 #final.visible > :nth-child(4) { transition-delay: .55s; } #final.visible > :nth-child(5) { transition-delay: .7s; }
 #final.visible > :nth-child(6) { transition-delay: .85s; }
 #final img { width: 170px; margin-bottom: 18px; }
-#final .linea-a { width: 56px; height: 2px; background: var(--arena); }
+#final .linea-a { width: 72px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--azul), var(--celeste)); }
 #final h2 { font-size: 30px; line-height: 1.12; font-weight: 700; }
 #final .precio-f { font-size: 40px; font-weight: 700; color: var(--arena); }
 #final .cta { display: grid; gap: 6px; font-size: 16px; color: var(--suave); margin-top: 6px; }
@@ -270,3 +270,14 @@ body.reel .op h3 { font-size: 16px; }
 body.reel .op { padding: 18px 14px 16px; }
 body.reel .lugar:nth-child(n+6) { display: none; }
 body.reel .lugar { padding: 12px 2px; }
+/* Reel v3: fuentes cortas, ficha y zona dentro de la zona segura */
+.fuente-corta { display: none; }
+body.reel .fuente-corta { display: block; font-size: 11px; color: rgba(255,255,255,.5); margin-top: 12px; }
+body.reel .ficha .dato:nth-child(n+7) { display: none; }
+body.reel .ficha .dato:nth-child(5), body.reel .ficha .dato:nth-child(6) { border-bottom: 0; }
+body.reel .lugar:nth-child(n+5) { display: none; }
+body.reel .lugar { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; row-gap: 2px; padding: 11px 2px; }
+body.reel .lugar .ico { grid-row: span 2; }
+body.reel .lugar .dist { grid-column: 2; text-align: left; font-size: 13px; }
+body.reel .seccion > .eyebrow { color: var(--celeste); }
+body.reel .op .cifra { font-size: 27px; }
