@@ -134,7 +134,9 @@ a { color: inherit; text-decoration: none; }
 
 /* Zona: filtro, mapa con pines y lugares por categoría */
 .filtros { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
-.chip { flex: none; padding: 9px 15px; border-radius: 999px; border: 1px solid var(--linea); font-size: 13px; font-weight: 500; color: var(--suave); transition: background .2s, color .2s, border-color .2s; }
+.chip { flex: none; display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--linea); font-size: 13px; font-weight: 500; color: var(--suave); transition: background .2s, color .2s, border-color .2s; }
+.chip .ico { width: 15px; height: 15px; color: var(--acento); }
+.chip.activa .ico { color: var(--azul); }
 .chip.activa { background: var(--blanco); color: var(--azul); border-color: var(--blanco); font-weight: 600; }
 .zona-cuerpo { display: grid; gap: 22px; }
 .mapa-fig { margin: 0; }
@@ -145,10 +147,13 @@ a { color: inherit; text-decoration: none; }
 .pin::before { content: ""; position: absolute; left: 50%; top: 100%; margin: -3px 0 0 -6px; border: 6px solid transparent; border-top: 9px solid var(--blanco); }
 .pin .ico { width: 16px; height: 16px; }
 .pin .rotulo { position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); white-space: nowrap;
-  background: var(--fondo); color: var(--blanco); border: 1px solid rgba(255,255,255,.3); border-radius: 8px; padding: 5px 9px; font-size: 12px; font-weight: 500;
+  background: var(--fondo); color: var(--blanco); border: 1px solid rgba(255,255,255,.3); border-radius: 10px; padding: 6px 10px; font-size: 12px; font-weight: 400; text-align: left;
   opacity: 0; pointer-events: none; transition: opacity .2s; }
 .pin.izq .rotulo { left: -4px; transform: none; }
 .pin.der .rotulo { left: auto; right: -4px; transform: none; }
+.pin .rotulo { white-space: normal; width: max-content; max-width: 220px; }
+.pin .rotulo b { display: block; font-weight: 600; font-size: 13px; }
+.pin .rotulo span { color: var(--suave); }
 .pin.abajo .rotulo { bottom: auto; top: calc(100% + 12px); }
 .pin.activo { transform: scale(1.2); z-index: 4; background: var(--celeste); color: var(--blanco); }
 .pin.activo::before { border-top-color: var(--celeste); }
@@ -224,8 +229,7 @@ a { color: inherit; text-decoration: none; }
   .grilla { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
   .ops { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
   .perfiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-  .zona-cuerpo { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 36px; align-items: start; }
-  .mapa-fig { position: sticky; top: 90px; }
+  #zona .mapa-fig { max-width: 1100px; }
 }
 @media (prefers-reduced-motion: reduce) { .hero-foto { animation: none; } .revela { opacity: 1; transform: none; transition: none; } }
 
@@ -358,10 +362,24 @@ body.reel .perfil { padding: 12px 14px 10px; }
 body.reel .perfil-cab { margin-bottom: 6px; gap: 10px; }
 body.reel .perfil-cab .ico { width: 30px; height: 30px; padding: 6px; }
 body.reel .filtros { justify-content: center; flex-wrap: nowrap; }
-body.reel #zona .mapa-fig { width: 316px; margin: 0 auto; }
+body.reel #zona .mapa-fig { width: 360px; margin: 0 auto; }
 /* la salvedad de distancias va sobre el borde inferior del mapa, dentro de la zona segura */
-body.reel #zona .fuente-corta { position: relative; z-index: 2; width: 316px; margin: -26px auto 0; padding: 4px 10px 6px; text-align: center;
+body.reel #zona .fuente-corta { position: relative; z-index: 2; width: 360px; margin: -26px auto 0; padding: 4px 10px 6px; text-align: center;
   background: linear-gradient(transparent, rgba(10,18,32,.88) 40%); border-radius: 0 0 16px 16px; color: rgba(255,255,255,.75); }
 body.reel .perfiles { gap: 6px; }
 body.reel .perfil { padding: 10px 14px 8px; }
 body.reel .contacto .lineas, body.reel .contacto .firma, body.reel .contacto .pie { display: none; } /* el contacto completo va en la placa final */
+/* Celular: pines más chicos (el mapa cubre ~2,5 km en 360 px) y categorías en una fila que se desliza */
+@media (max-width: 899px) {
+  body:not(.reel) #zona .filtros { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -18px; padding-right: 30px;
+    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  body:not(.reel) #zona .filtros::-webkit-scrollbar { display: none; }
+}
+@media (max-width: 899px), (max-height: 800px) {
+  .pin { width: 24px; height: 24px; margin: -31px 0 0 -12px; }
+  .pin::before { margin: -2px 0 0 -5px; border-width: 5px; border-top-width: 8px; }
+  .pin .ico { width: 13px; height: 13px; }
+  .pin.casa { width: 32px; height: 32px; margin: -40px 0 0 -16px; }
+  .pin.casa .ico { width: 17px; height: 17px; }
+}
+body.reel #zona .filtros { display: none; } /* en el reel el cursor toca los pines directamente */

@@ -200,7 +200,7 @@
     "menu": "Para quién",
     "etiqueta": "Pensado para",
     "titulo": "¿Para quién es este 2 ambientes?",
-    "intro": "Tres perfiles que suelen buscar un 2 ambientes en esta zona, y lo que la propiedad les ofrece a cada uno. Tocá uno para ver sus lugares en el mapa.",
+    "intro": "Tres perfiles que suelen buscar un 2 ambientes en esta zona, y lo que la propiedad le ofrece a cada uno.",
     "items": [
       {
         "id": "inversor",
@@ -212,8 +212,7 @@
           "Cementerio de la Recoleta y Bellas Artes a ~1,3–1,4 km",
           "Universidad de Palermo y UBA Ingeniería a ~9–10 cuadras",
           "Renta bruta de alquiler tradicional en Recoleta: 5,2 % anual (dato del barrio, sept. 2026)"
-        ],
-        "corto": "Inversor"
+        ]
       },
       {
         "id": "pareja",
@@ -224,20 +223,18 @@
           "Cochera fija incluida",
           "Pileta, parrilla y SUM en el edificio",
           "Alto Palermo y Parque Las Heras a ~5 cuadras"
-        ],
-        "corto": "Pareja joven"
+        ]
       },
       {
-        "id": "sola",
-        "icono": "persona",
-        "titulo": "Persona sola",
+        "id": "profesional",
+        "icono": "profesional",
+        "titulo": "Joven profesional",
         "razones": [
           "Subte D en la esquina y colectivos en Santa Fe",
-          "Laundry en el edificio",
+          "Supermercados a 2–3 cuadras y laundry en el edificio",
           "Hospital Alemán a ~5 cuadras",
           "48 m² totales con balcón y cochera"
-        ],
-        "corto": "Persona sola"
+        ]
       }
     ],
     "fuente": "Renta bruta: Zonaprop Index, sept. 2026, vía El Cronista (promedio del barrio en alquiler tradicional, no de esta unidad). Uso temporario: informado en el aviso; reglamento de copropiedad y registro de la Ley 6255 a confirmar. Distancias estimadas en línea recta (USIG).",
@@ -246,132 +243,155 @@
   "zona": {
     "etiqueta": "La zona",
     "titulo": "Recoleta, a metros de Av. Santa Fe",
-    "intro": "La cuadra de Agüero que arranca en Av. Santa Fe: subte, colectivos, comercio y salud a pocas cuadras.",
+    "intro": "Subte en la esquina, supermercados a dos cuadras y plazas, salud, universidades y cultura cerca. Tocá un pin para ver qué es y a qué distancia está.",
     "items": [
       {
         "icono": "subte",
+        "categoria": "Transporte",
         "nombre": "Subte D · Estación Agüero",
-        "detalle": "Av. Santa Fe y Agüero",
+        "detalle": "Av. Santa Fe y Agüero · colectivos por Santa Fe",
         "distancia": "~70 m",
         "lat": -34.591673,
-        "lon": -58.407142,
-        "perfiles": [
-          "inversor",
-          "pareja",
-          "sola"
-        ]
-      },
-      {
-        "icono": "colectivo",
-        "nombre": "Colectivos por Av. Santa Fe",
-        "detalle": "Varias líneas, parada a una cuadra",
-        "distancia": "~80 m",
-        "lat": -34.59119,
-        "lon": -58.40749,
-        "perfiles": [
-          "pareja",
-          "sola"
-        ]
+        "lon": -58.407142
       },
       {
         "icono": "subte",
+        "categoria": "Transporte",
         "nombre": "Subte D Pueyrredón · H Santa Fe",
         "detalle": "Combinación con la línea H",
         "distancia": "~5 cuadras",
         "lat": -34.594442,
-        "lon": -58.402354,
-        "perfiles": [
-          "inversor",
-          "pareja",
-          "sola"
-        ]
+        "lon": -58.402354
+      },
+      {
+        "icono": "super",
+        "categoria": "Supermercados",
+        "nombre": "Carrefour",
+        "detalle": "Beruti 2951",
+        "distancia": "~180 m",
+        "lat": -34.5899773,
+        "lon": -58.4052855
+      },
+      {
+        "icono": "super",
+        "categoria": "Supermercados",
+        "nombre": "Disco",
+        "detalle": "Av. Santa Fe 3047",
+        "distancia": "~180 m",
+        "lat": -34.5903358,
+        "lon": -58.4083441
+      },
+      {
+        "icono": "super",
+        "categoria": "Supermercados",
+        "nombre": "Vea",
+        "detalle": "Av. Santa Fe",
+        "distancia": "~3 cuadras",
+        "lat": -34.5933343,
+        "lon": -58.4041336
       },
       {
         "icono": "compras",
+        "categoria": "Compras",
         "nombre": "Alto Palermo",
         "detalle": "Av. Santa Fe 3253",
         "distancia": "~5 cuadras",
         "lat": -34.588556,
-        "lon": -58.410667,
-        "perfiles": [
-          "inversor",
-          "pareja",
-          "sola"
-        ]
+        "lon": -58.410667
+      },
+      {
+        "icono": "parque",
+        "categoria": "Plazas y parques",
+        "nombre": "Parque Las Heras",
+        "detalle": "Juncal y Cnel. Díaz",
+        "distancia": "~5 cuadras",
+        "lat": -34.586545,
+        "lon": -58.408322
+      },
+      {
+        "icono": "parque",
+        "categoria": "Plazas y parques",
+        "nombre": "Plaza Monseñor Miguel de Andrea",
+        "detalle": "Barrio Norte",
+        "distancia": "~7 cuadras",
+        "lat": -34.5974243,
+        "lon": -58.4071853
+      },
+      {
+        "icono": "parque",
+        "categoria": "Plazas y parques",
+        "nombre": "Plaza República del Paraguay",
+        "detalle": "Barrio Norte",
+        "distancia": "~8 cuadras",
+        "lat": -34.5891054,
+        "lon": -58.3983899
       },
       {
         "icono": "salud",
+        "categoria": "Salud",
         "nombre": "Hospital Alemán",
         "detalle": "Av. Pueyrredón 1640",
         "distancia": "~5 cuadras",
         "lat": -34.591949,
-        "lon": -58.401328,
-        "perfiles": [
-          "pareja",
-          "sola"
-        ]
+        "lon": -58.401328
       },
       {
-        "icono": "parque",
-        "nombre": "Parque Las Heras",
-        "detalle": "Espacio verde · borde más cercano: Juncal y Cnel. Díaz",
-        "distancia": "~5 cuadras",
-        "lat": -34.586545,
-        "lon": -58.408322,
-        "perfiles": [
-          "pareja",
-          "sola"
-        ]
+        "icono": "salud",
+        "categoria": "Salud",
+        "nombre": "Hospital Rivadavia",
+        "detalle": "Av. Las Heras 2670",
+        "distancia": "~9 cuadras",
+        "lat": -34.584358,
+        "lon": -58.400812
       },
       {
         "icono": "estudio",
+        "categoria": "Universidades",
         "nombre": "Universidad de Palermo",
         "detalle": "Mario Bravo 1259",
         "distancia": "~9 cuadras",
         "lat": -34.595005,
-        "lon": -58.414739,
-        "perfiles": [
-          "inversor",
-          "sola"
-        ]
+        "lon": -58.414739
       },
       {
         "icono": "estudio",
+        "categoria": "Universidades",
         "nombre": "UBA · Facultad de Ingeniería",
         "detalle": "Av. Las Heras 2214",
         "distancia": "~1,0 km",
         "lat": -34.588399,
-        "lon": -58.396198,
-        "perfiles": [
-          "inversor",
-          "sola"
-        ]
+        "lon": -58.396198
       },
       {
         "icono": "museo",
+        "categoria": "Cultura y turismo",
+        "nombre": "Biblioteca Nacional",
+        "detalle": "Agüero 2502",
+        "distancia": "~1,1 km",
+        "lat": -34.584762,
+        "lon": -58.397754
+      },
+      {
+        "icono": "museo",
+        "categoria": "Cultura y turismo",
         "nombre": "Cementerio de la Recoleta",
-        "detalle": "Atractivo turístico",
+        "detalle": "Junín 1760",
         "distancia": "~1,3 km",
         "lat": -34.588138,
-        "lon": -58.392385,
-        "perfiles": [
-          "inversor"
-        ]
+        "lon": -58.392385
       },
       {
         "icono": "museo",
+        "categoria": "Cultura y turismo",
         "nombre": "Museo Nacional de Bellas Artes",
-        "detalle": "Atractivo turístico",
+        "detalle": "Av. del Libertador 1473",
         "distancia": "~1,4 km",
         "lat": -34.583673,
-        "lon": -58.394746,
-        "perfiles": [
-          "inversor"
-        ]
+        "lon": -58.394746
       }
     ],
-    "fuente": "Distancias estimadas en línea recta desde la cuadra (1 cuadra ≈ 100 m; ±60 m según la altura). Ubicaciones geocodificadas con USIG (Gobierno de la Ciudad de Buenos Aires), dic. 2026. El pin de la propiedad marca la cuadra, no el edificio.",
-    "fuente_corta": "Distancias estimadas, en línea recta · Mapa: USIG",
+    "fuente": "Distancias estimadas en línea recta desde la cuadra (1 cuadra ≈ 100 m). Ubicaciones: USIG (Gobierno de la Ciudad de Buenos Aires) y OpenStreetMap, dic. 2026; los comercios pueden cambiar. El pin de la propiedad marca la cuadra, no el edificio.",
+    "fuente_corta": "Distancias estimadas en línea recta · USIG y OSM",
     "centro": {
       "nombre": "Agüero al 1600",
       "direccion": "Agüero 1650",
@@ -580,59 +600,46 @@
       ],
       [
         "esperar",
-        1200
+        1000
       ],
       [
         "mover",
-        "#zona .chip[data-perfil=\"inversor\"]",
+        ".pin[data-k=\"3\"]",
         600
       ],
       [
         "clic",
-        "#zona .chip[data-perfil=\"inversor\"]"
+        ".pin[data-k=\"3\"]"
       ],
       [
         "esperar",
-        1200
+        1500
       ],
       [
         "mover",
-        ".pin[data-k=\"8\"]",
+        ".pin[data-k=\"6\"]",
         600
       ],
       [
         "clic",
-        ".pin[data-k=\"8\"]"
+        ".pin[data-k=\"6\"]"
       ],
       [
         "esperar",
-        1800
+        1500
       ],
       [
         "mover",
-        "#zona .chip[data-perfil=\"pareja\"]",
+        ".pin[data-k=\"14\"]",
         600
       ],
       [
         "clic",
-        "#zona .chip[data-perfil=\"pareja\"]"
+        ".pin[data-k=\"14\"]"
       ],
       [
         "esperar",
-        1200
-      ],
-      [
-        "mover",
-        ".pin[data-k=\"5\"]",
-        600
-      ],
-      [
-        "clic",
-        ".pin[data-k=\"5\"]"
-      ],
-      [
-        "esperar",
-        1800
+        1700
       ],
       [
         "desplazar",

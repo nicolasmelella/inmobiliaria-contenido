@@ -67,7 +67,7 @@ const ALIAS = {
   precio: 'circle-dollar-sign', operacion: 'key-round', amenities: 'sparkles', pileta: 'waves', balcon: 'fence',
   airbnb: 'luggage', ubicacion: 'map-pin', subte: 'train-front', colectivo: 'bus', compras: 'shopping-bag',
   salud: 'hospital', parque: 'trees', museo: 'landmark', gastronomia: 'utensils', estudio: 'graduation-cap',
-  renta: 'trending-up', pareja: 'users', persona: 'user', casa: 'house', check: 'circle-check',
+  renta: 'trending-up', pareja: 'users', persona: 'user', profesional: 'briefcase', super: 'shopping-cart', casa: 'house', check: 'circle-check',
   avenida: 'route', antiguedad: 'calendar', orientacion: 'compass', luz: 'sun', piso: 'building-2', credito: 'landmark',
 };
 const nombresIcono = [...(pieza.ficha?.datos || []), ...(pieza.zona?.items || []), ...(pieza.perfiles?.items || [])]

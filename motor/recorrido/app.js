@@ -86,88 +86,62 @@
   }
 
   // ---------- Perfiles: para quién es ----------
-  let filtrar = () => {};
   if (D.perfiles) {
     const PF = D.perfiles;
     const s = seccion('perfiles', PF.etiqueta || 'Pensado para', PF.titulo, PF.intro);
     const g = el('div', 'perfiles');
     PF.items.forEach(p => {
-      const c = el('article', 'perfil revela'); c.dataset.perfil = p.id;
+      const c = el('article', 'perfil revela'); c.dataset.perfil = p.id || '';
       const cab = el('div', 'perfil-cab'); cab.append(ico(p.icono || 'persona'), el('h3', null, p.titulo));
       const ul = el('ul', 'razones');
       p.razones.forEach(r => { const li = el('li'); li.append(ico('check'), el('span', null, r)); ul.append(li); });
       c.append(cab, ul);
-      if (D.zona) { const b = el('button', 'btn-texto ver-mapa', 'Ver sus lugares en el mapa →'); b.onclick = () => { filtrar(p.id); document.getElementById('zona').scrollIntoView({ behavior: 'smooth' }); }; c.append(b); }
       g.append(c);
     });
     s.append(g); fuente(s, PF.fuente, PF.fuente_corta); partes.push(s);
   }
 
-  // ---------- Zona: mapa + lugares por categoría ----------
+  // ---------- Zona: mapa con los lugares (los mismos para todos los perfiles) ----------
   if (D.zona) {
     const Z = D.zona, M = D.mapa;
     const s = seccion('zona', Z.etiqueta || 'La zona', Z.titulo, Z.intro);
-    // Filtro por perfil de comprador
-    if (D.perfiles) {
-      const fl = el('div', 'filtros revela');
-      [['', 'Todo'], ...D.perfiles.items.map(p => [p.id, p.corto || p.titulo])].forEach(([id, t]) => {
-        const b = el('button', 'chip' + (id ? '' : ' activa'), t); b.dataset.perfil = id; fl.append(b);
-      });
-      fl.onclick = e => { const b = e.target.closest('.chip'); if (b) filtrar(b.dataset.perfil); };
-      s.append(fl);
-    }
-    const cuerpo = el('div', 'zona-cuerpo');
+    // Categoría: la del ítem o la que sale de su ícono. Las categorías filtran los pines (como en los portales).
+    const CAT = { subte: 'Transporte', colectivo: 'Transporte', super: 'Supermercados', compras: 'Compras', gastronomia: 'Gastronomía',
+      salud: 'Salud', parque: 'Plazas y parques', estudio: 'Universidades', museo: 'Cultura y turismo' };
+    const catDe = it => it.categoria || CAT[it.icono] || 'Otros';
+    const cats = [...new Set(Z.items.map(catDe))];
     const pins = [];
+    const fl = el('div', 'filtros revela');
+    [['', 'Todo'], ...cats.map(c => [c, c])].forEach(([id, t]) => {
+      const b = el('button', 'chip' + (id ? '' : ' activa')); b.dataset.cat = id;
+      const ic = id && Z.items.find(it => catDe(it) === id); if (ic) b.append(ico(ic.icono || 'ubicacion'));
+      b.append(el('span', null, t)); fl.append(b);
+    });
+    fl.onclick = e => { const b = e.target.closest('.chip'); if (b) filtrar(b.dataset.cat); };
+    s.append(fl);
     if (M) {
       const caja = el('div', 'mapa revela');
       const im = el('img'); im.src = M.archivo; im.alt = `Mapa de la zona de ${Z.centro?.nombre || P.direccion}`; im.width = M.ancho; im.height = M.alto;
       caja.append(im);
-      const ubicar = (e, xy) => { e.style.left = xy[0] + '%'; e.style.top = xy[1] + '%'; e.classList.toggle('izq', xy[0] < 30); e.classList.toggle('der', xy[0] > 70); e.classList.toggle('abajo', xy[1] < 22); };
+      const ubicar = (e, xy) => { e.style.left = xy[0] + '%'; e.style.top = xy[1] + '%'; e.classList.toggle('izq', xy[0] < 35); e.classList.toggle('der', xy[0] > 65); e.classList.toggle('abajo', xy[1] < 35); };
       const casa = el('div', 'pin casa'); casa.append(ico('casa'), el('span', 'rotulo', Z.centro?.nombre || P.direccion)); ubicar(casa, M.centro); caja.append(casa);
       Z.items.forEach((it, k) => {
         if (!M.items[k]) return;
-        // lo que está pegado a la propiedad (subte de la esquina, parada) ya lo marca el pin de la casa
+        // lo que está pegado a la propiedad (subte de la esquina) ya lo marca el pin de la casa
         if (Math.hypot(M.items[k][0] - M.centro[0], (M.items[k][1] - M.centro[1]) * M.alto / M.ancho) < 4) return;
-        const p = el('button', 'pin'); p.dataset.k = k; p.setAttribute('aria-label', it.nombre);
-        p.append(ico(it.icono || 'ubicacion'), el('span', 'rotulo', `${it.nombre} · ${it.distancia || ''}`));
+        const p = el('button', 'pin'); p.dataset.k = k; p.setAttribute('aria-label', `${it.nombre}, ${it.distancia || ''}`);
+        const r = el('span', 'rotulo'); r.append(el('b', null, it.nombre), el('span', null, [it.detalle, it.distancia].filter(Boolean).join(' · ')));
+        p.append(ico(it.icono || 'ubicacion'), r);
         ubicar(p, M.items[k]); pins[k] = p; caja.append(p);
       });
       caja.onclick = e => { const p = e.target.closest('.pin[data-k]'); marcar(p ? +p.dataset.k : -1); };
       const fig = el('figure', 'mapa-fig'); fig.append(caja, el('figcaption', 'atrib', M.atribucion + ' · El pin de la propiedad marca la cuadra, no el edificio.'));
-      cuerpo.append(fig);
+      s.append(fig);
     }
-    // Lugares agrupados por categoría (como en los portales): Transporte, Compras, Salud…
-    const CAT = { subte: 'Transporte', colectivo: 'Transporte', compras: 'Compras y comida', gastronomia: 'Compras y comida',
-      salud: 'Salud', parque: 'Espacios verdes', estudio: 'Universidades', museo: 'Cultura y turismo' };
-    const grupos = new Map();
-    Z.items.forEach((it, k) => { const c = it.categoria || CAT[it.icono] || 'Otros'; if (!grupos.has(c)) grupos.set(c, { icono: it.icono, items: [] }); grupos.get(c).items.push([it, k]); });
-    const cats = el('div', 'cats');
-    const filas = [];
-    for (const [nombre, g] of grupos) {
-      const cat = el('div', 'cat revela');
-      const cab = el('div', 'cat-cab'); cab.append(ico(g.icono || 'ubicacion'), el('h3', null, nombre)); cat.append(cab);
-      const ul = el('ul', 'lugares');
-      g.items.forEach(([it, k]) => {
-        const li = el('li', 'lugar'); li.dataset.k = k; const q = el('div', 'que');
-        q.append(el('b', null, it.nombre)); if (it.detalle) q.append(el('small', null, it.detalle));
-        li.append(q); if (it.distancia) li.append(el('span', 'dist', it.distancia));
-        li.onclick = () => marcar(k); filas[k] = li; ul.append(li);
-      });
-      cat.append(ul); cats.append(cat);
-    }
-    cuerpo.append(cats); s.append(cuerpo);
-    function marcar(k) {
-      pins.forEach((p, i) => p && p.classList.toggle('activo', i === k));
-      filas.forEach((f, i) => f && f.classList.toggle('activo', i === k));
-    }
-    filtrar = id => {
-      s.querySelectorAll('.chip').forEach(b => b.classList.toggle('activa', b.dataset.perfil === (id || '')));
-      Z.items.forEach((it, k) => {
-        const fuera = !!id && !(it.perfiles || []).includes(id);
-        if (pins[k]) pins[k].classList.toggle('fuera', fuera);
-        if (filas[k]) filas[k].classList.toggle('fuera', fuera);
-      });
-      cats.querySelectorAll('.cat').forEach(c => { c.hidden = !c.querySelector('.lugar:not(.fuera)'); });
+    function marcar(k) { pins.forEach((p, i) => p && p.classList.toggle('activo', i === k)); }
+    const filtrar = c => {
+      fl.querySelectorAll('.chip').forEach(b => b.classList.toggle('activa', b.dataset.cat === (c || '')));
+      Z.items.forEach((it, k) => { if (pins[k]) pins[k].classList.toggle('fuera', !!c && catDe(it) !== c); });
       marcar(-1);
     };
     fuente(s, Z.fuente, Z.fuente_corta); partes.push(s);
