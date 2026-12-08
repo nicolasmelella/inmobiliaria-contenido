@@ -3,9 +3,10 @@
 //
 // 1. Fotos: corre motor/fotos.py --original sobre la selección de la pieza ("seleccion"), así salen
 //    con los mismos desenfoques de privacidad que el carrusel, enteras y sin logo.
-// 2. Página: <salida>/index.html (+ fotos/, fuentes/, logo.png, estilos.css, app.js). Se abre con doble clic
+// 2. Mapa: si la zona tiene "centro", corre motor/mapa.py (mapa base USIG en modo oscuro + posición de cada lugar).
+// 3. Página: <salida>/index.html (+ fotos/, fuentes/, logo.png, estilos.css, app.js). Se abre con doble clic
 //    o se publica tal cual (todas las rutas son relativas).
-// 3. Reel: abre la página con ?reel, la recorre según "reel.guion" y la graba cuadro a cuadro en 1080x1920 a 60 fps
+// 4. Reel: abre la página con ?reel, la recorre según "reel.guion" y la graba cuadro a cuadro en 1080x1920 a 60 fps
 //    (reel_9x16.mp4, con efectos de sonido sutiles; la música se elige en Instagram).
 // Ver motor/recorrido/LEEME.md.
 
@@ -39,7 +40,16 @@ if (faltan.length) { console.error(`✗ Estas fotos no están en la selección (
 // solo quedan las fotos que usa la página
 for (const f of fs.readdirSync(fotosDir)) if (!usadas.includes(path.parse(f).name)) fs.rmSync(path.join(fotosDir, f));
 
-// ---------- 2. Página ----------
+// ---------- 2. Mapa de la zona ----------
+// motor/mapa.py geocodifica (USIG) lo que falte, baja el mapa base oficial y deja mapa.jpg + mapa.json.
+let mapa = null;
+if (pieza.zona?.centro) {
+  execFileSync('python3', [path.join(RAIZ, 'motor', 'mapa.py'), path.resolve(piezaPath), '--salida', salida], { stdio: 'inherit' });
+  mapa = JSON.parse(fs.readFileSync(path.join(salida, 'mapa.json'), 'utf8'));
+  Object.assign(pieza, JSON.parse(fs.readFileSync(piezaPath, 'utf8')));  // por si mapa.py guardó coordenadas nuevas
+}
+
+// ---------- 3. Página ----------
 fs.mkdirSync(path.join(salida, 'fuentes'), { recursive: true });
 for (const f of ['Poppins-Regular.ttf', 'Poppins-Medium.ttf', 'Poppins-SemiBold.ttf', 'Poppins-Bold.ttf'])
   fs.copyFileSync(path.join(RAIZ, 'fuentes', f), path.join(salida, 'fuentes', f));
@@ -57,9 +67,11 @@ const ALIAS = {
   precio: 'circle-dollar-sign', operacion: 'key-round', amenities: 'sparkles', pileta: 'waves', balcon: 'fence',
   airbnb: 'luggage', ubicacion: 'map-pin', subte: 'train-front', colectivo: 'bus', compras: 'shopping-bag',
   salud: 'hospital', parque: 'trees', museo: 'landmark', gastronomia: 'utensils', estudio: 'graduation-cap',
+  renta: 'trending-up', pareja: 'users', persona: 'user', casa: 'house', check: 'check',
   avenida: 'route', antiguedad: 'calendar', orientacion: 'compass', luz: 'sun', piso: 'building-2', credito: 'landmark',
 };
-const nombresIcono = [...(pieza.ficha?.datos || []), ...(pieza.zona?.items || [])].map(d => d.icono || 'ubicacion');
+const nombresIcono = [...(pieza.ficha?.datos || []), ...(pieza.zona?.items || []), ...(pieza.perfiles?.items || [])]
+  .map(d => d.icono || 'ubicacion').concat(['casa', 'check']);
 const iconos = {};
 for (const n of new Set(nombresIcono)) {
   const f = path.join(ICONOS, (ALIAS[n] || n) + '.svg');
@@ -73,7 +85,9 @@ const datos = {
   ficha: pieza.ficha,
   grupos: pieza.grupos,
   oportunidad: pieza.oportunidad,
+  perfiles: pieza.perfiles,
   zona: pieza.zona,
+  mapa,
   iconos,
   angulo_ms: pieza.angulo_ms,
   reel: pieza.reel || { titulo: '', bajada: '' },
@@ -92,7 +106,7 @@ fs.writeFileSync(path.join(salida, 'index.html'), `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(titulo)}</title>
-<meta name="claude:search" content="Ficha web de un departamento en venta, oscura y elegante: portada con precio, ficha técnica, recorrido por ambientes con fotos, destacados de la propiedad y qué tiene la zona. Tipo tour virtual inmobiliario con botón para coordinar visita.">
+<meta name="claude:search" content="Ficha web de un departamento en venta, oscura y elegante: portada con precio, ficha técnica, recorrido por ambientes con fotos, destacados de la propiedad, para qué tipo de comprador es y mapa de la zona con lo que hay cerca. Tipo tour virtual inmobiliario con botón para coordinar visita.">
 <meta name="description" content="${esc(pieza.portada.bajada)}">
 <link rel="stylesheet" href="estilos.css">
 </head>
@@ -106,7 +120,7 @@ fs.writeFileSync(path.join(salida, 'index.html'), `<!DOCTYPE html>
 console.log(`✓ página -> ${path.relative(RAIZ, path.join(salida, 'index.html'))}`);
 if (sinReel || !pieza.reel) process.exit(0);
 
-// ---------- 3. Reel ----------
+// ---------- 4. Reel ----------
 // Grabación determinística cuadro a cuadro: el reloj de la página (timers, requestAnimationFrame) y las
 // animaciones CSS avanzan exactamente 1/FPS por cuadro, así el video sale fluido aunque la máquina sea lenta.
 const FPS = pieza.reel.fps || 60, DT = 1000 / FPS;

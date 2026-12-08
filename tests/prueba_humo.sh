@@ -121,6 +121,13 @@ if command -v node >/dev/null && [ -d node_modules/lucide-static ]; then
   node motor/recorrido/recorrido.mjs "$F/rec.json" "$T/recorrido" --sin-reel >/dev/null
   [ -f "$T/recorrido/index.html" ] && [ "$(ls "$T/recorrido/fotos" | wc -l)" -eq 2 ] || { echo "FALLA recorrido"; exit 1; }
   echo "recorrido OK (página)"
+  # Mapa de la zona (necesita la red de USIG, salvo que las teselas ya estén en trabajo/cache-mapas)
+  printf '{"zona":{"centro":{"lat":-34.591197,"lon":-58.406625},"items":[{"nombre":"x","lat":-34.588556,"lon":-58.410667},{"nombre":"sin ubicar"}]}}' > "$F/mapa.json"
+  if python3 motor/mapa.py "$F/mapa.json" --salida "$T/mapa" >/dev/null 2>&1; then
+    python3 -c "import json,sys; m=json.load(open(sys.argv[1])); assert m['items'][1] is None and 0<m['items'][0][0]<100, m" "$T/mapa/mapa.json" || { echo "FALLA mapa"; exit 1; }
+    echo "mapa OK"
+  elif curl -s -m 10 -o /dev/null https://servicios.usig.buenosaires.gob.ar/; then echo "FALLA mapa"; exit 1
+  else echo "mapa SALTEADO (sin acceso a USIG)"; fi
 else
   echo "aprobado SALTEADO (falta Node o npm install)"
 fi
