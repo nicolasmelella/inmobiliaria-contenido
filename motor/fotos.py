@@ -3,7 +3,7 @@
 desenfoque de zonas privadas (portarretratos, patentes, carteles de otras inmobiliarias).
 
 Uso:
-    python3 motor/fotos.py <seleccion.json> [--salida carpeta] [--formato 4x5|1x1|9x16]
+    python3 motor/fotos.py <seleccion.json> [--salida carpeta] [--formato 4x5|1x1|9x16|3x2] [--sin-recorte]
 
 seleccion.json:
 {
@@ -24,7 +24,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter
 
 RAIZ = Path(__file__).resolve().parent.parent
-TAMANOS = {"4x5": (1080, 1350), "1x1": (1080, 1080), "9x16": (1080, 1920)}
+TAMANOS = {"4x5": (1080, 1350), "1x1": (1080, 1080), "9x16": (1080, 1920), "3x2": (1080, 720)}
 
 
 def recortar(im, ancho, alto, foco):
@@ -36,6 +36,17 @@ def recortar(im, ancho, alto, foco):
     x = min(max(round(fx * w - ancho / 2), 0), w - ancho)
     y = min(max(round(fy * h - alto / 2), 0), h - alto)
     return im.crop((x, y, x + ancho, y + alto))
+
+
+def entera(im, ancho, alto):
+    """Sin recortar: la foto entra completa y el sobrante se rellena con la misma foto desenfocada
+    (en fotos 3:2 el relleno es de pocos píxeles). Instagram recorta el carrusel a la proporción de
+    la primera foto, así que todas tienen que salir con el mismo tamaño."""
+    fondo = recortar(im, ancho, alto, (0.5, 0.5)).filter(ImageFilter.GaussianBlur(30))
+    escala = min(ancho / im.width, alto / im.height)
+    im = im.resize((round(im.width * escala), round(im.height * escala)), Image.LANCZOS)
+    fondo.paste(im, ((ancho - im.width) // 2, (alto - im.height) // 2))
+    return fondo
 
 
 def desenfocar(im, cajas):
@@ -72,7 +83,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("seleccion")
     ap.add_argument("--salida")
-    ap.add_argument("--formato", default="4x5", choices=TAMANOS)
+    ap.add_argument("--formato", default=None, choices=TAMANOS, help="default: el del json o 4x5")
+    ap.add_argument("--sin-recorte", action="store_true", help="la foto entra entera (o \"sin_recorte\": true en el json)")
     a = ap.parse_args()
 
     sel_path = Path(a.seleccion).resolve()
@@ -82,13 +94,16 @@ def main():
     salida.mkdir(parents=True, exist_ok=True)
     cfg = sel.get("logo", {})
     logo = Image.open(RAIZ / "marca" / cfg.get("archivo", "logo-horizontal-blanco.png")).convert("RGBA")
+    a.formato = a.formato or sel.get("formato", "4x5")
+    a.sin_recorte = a.sin_recorte or sel.get("sin_recorte", False)
     ancho, alto = TAMANOS[a.formato]
 
     hechas = []
     for i, f in enumerate(sel["fotos"], 1):
         im = Image.open(base / f["src"]).convert("RGB")
         im = desenfocar(im, f.get("desenfocar", []))
-        im = recortar(im, ancho, alto, f.get("foco", [0.5, 0.5]))
+        im = (entera(im, ancho, alto) if a.sin_recorte
+              else recortar(im, ancho, alto, f.get("foco", [0.5, 0.5])))
         if f.get("logo", True):
             im = con_logo(im, logo, f.get("logo_posicion", cfg.get("posicion", "arriba-izq")),
                           f.get("logo_ancho", cfg.get("ancho", 0.30)))
