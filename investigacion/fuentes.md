@@ -26,6 +26,15 @@ data.buenosaires.gob.ar (API CKAN) y overpass-api.de. Andan bien para ubicar dir
   trae m² publicado por **barrio y ambientes, usado y a estrenar**. Es la mejor fuente oficial por barrio.
 - **Temporario:** GuestFavorites (por barrio, comercial), Zipcode (vía notas), AirDNA (gratis solo a nivel ciudad).
 
+**Actualización 2026-12-08 (bis, «Recoleta plus»):** andan por curl las **fichas ATI del Observatorio de Turismo**
+en `https://cdn2.buenosaires.gob.ar/turismo/ATI-<Provincia>-Feb2026.pdf` (BuenosAires, Cordoba, Neuquen, SantaFe,
+Mendoza, Tucuman, RioNegro, Salta): traen los «barrios más visitados» por turistas de cada provincia (red Personal).
+Siguen fallando por curl **turismo.buenosaires.gob.ar** (connection reset) y **data.buenosaires.gob.ar** (páginas
+de datasets). WebFetch sí bajó un PDF de turismo.buenosaires.gob.ar (quedó guardado como binario y se leyó con
+pdftotext). Los CSV del CDN (`cdn.buenosaires.gob.ar/datosabiertos/...`) traen la fecha en el encabezado
+`Last-Modified` (`curl -I`). Ojo con iProfesional: muestra la fecha del día en notas viejas (por ejemplo, una de
+2021 aparece con fecha 2026). Hay que confirmar la fecha real dentro de la nota.
+
 ## ⭐ Precio de CIERRE (lo que de verdad se paga) — la mejor fuente es gratis
 - **Índice M² Real** (RE/MAX Argentina + UCEMA + Reporte Inmobiliario): mensual y público. Precio efectivo de cierre de
   deptos de 1 a 3 ambientes en CABA y brecha con el precio publicado. Clave para vendedores («cuánto se negocia»)
