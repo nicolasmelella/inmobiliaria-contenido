@@ -1,0 +1,266 @@
+{
+  "nombre": "recorrido-aguero-1600",
+  "nota": "Datos: propiedades/aguero-1600.md (aviso propio). Fotos y desenfoques: depto-1637-fotos.json. Sin plano: grilla de ambientes en lugar de plano 3D. Bajadas solo con dato del aviso (cocina/balcón sin bajada hasta confirmar).",
+  "seleccion": "depto-1637-fotos.json",
+  "portada": {
+    "foto": "x-fachada",
+    "operacion": "Venta",
+    "barrio": "Recoleta",
+    "direccion": "Agüero al 1600",
+    "titulo": "2 ambientes apto Airbnb",
+    "bajada": "A metros de Av. Santa Fe",
+    "datos": [
+      "48 m²",
+      "2 ambientes",
+      "Cochera fija"
+    ],
+    "precio": "USD 159.000",
+    "expensas": "Expensas $ 400.000"
+  },
+  "grupos": [
+    {
+      "nombre": "Departamento",
+      "paradas": [
+        {
+          "titulo": "Living-comedor",
+          "texto": "",
+          "fotos": [
+            "01-living-comedor",
+            "04-living",
+            "comedor-hacia-living",
+            "comedor-living"
+          ]
+        },
+        {
+          "titulo": "Cocina",
+          "texto": "",
+          "fotos": [
+            "05-cocina",
+            "cocina-2"
+          ]
+        },
+        {
+          "titulo": "Balcón",
+          "texto": "",
+          "fotos": [
+            "08-balcon"
+          ]
+        },
+        {
+          "titulo": "Dormitorio en suite",
+          "texto": "Con vestidor",
+          "fotos": [
+            "06-dormitorio",
+            "vestidor"
+          ]
+        },
+        {
+          "titulo": "Baño",
+          "texto": "",
+          "fotos": [
+            "bano-2"
+          ]
+        },
+        {
+          "titulo": "Toilette",
+          "texto": "De recepción",
+          "fotos": [
+            "toilette"
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "Edificio",
+      "paradas": [
+        {
+          "titulo": "Cochera fija",
+          "texto": "Amplia y de fácil acceso",
+          "fotos": [
+            "cochera"
+          ]
+        },
+        {
+          "titulo": "Pileta",
+          "texto": "Amenity del edificio",
+          "fotos": [
+            "02-pileta"
+          ]
+        },
+        {
+          "titulo": "Parrilla",
+          "texto": "Amenity del edificio",
+          "fotos": [
+            "10-parrilla"
+          ]
+        },
+        {
+          "titulo": "SUM",
+          "texto": "Salón de usos múltiples",
+          "fotos": [
+            "sum"
+          ]
+        },
+        {
+          "titulo": "Laundry",
+          "texto": "Amenity del edificio",
+          "fotos": [
+            "laundry"
+          ]
+        }
+      ]
+    }
+  ],
+  "mensaje_whatsapp": "Hola, quiero coordinar una visita al 2 ambientes de Agüero al 1600 (Recoleta).",
+  "reel": {
+    "titulo": "Recorré este 2 ambientes\n*apto Airbnb en Recoleta*",
+    "bajada": "Agüero al 1600 · Venta",
+    "guion": [
+      [
+        "mostrar"
+      ],
+      [
+        "mover",
+        "#empezar",
+        1100
+      ],
+      [
+        "esperar",
+        500
+      ],
+      [
+        "clic",
+        "#empezar"
+      ],
+      [
+        "desplazar",
+        "#recorrido",
+        1000
+      ],
+      [
+        "mover",
+        ".tile[data-i=\"0\"]",
+        650
+      ],
+      [
+        "esperar",
+        200
+      ],
+      [
+        "clic",
+        ".tile[data-i=\"0\"]"
+      ],
+      [
+        "esperar",
+        4300
+      ],
+      [
+        "mover",
+        ".nav-sig",
+        600
+      ],
+      [
+        "clic",
+        ".nav-sig"
+      ],
+      [
+        "esperar",
+        2400
+      ],
+      [
+        "clic",
+        ".nav-sig"
+      ],
+      [
+        "esperar",
+        2300
+      ],
+      [
+        "clic",
+        ".nav-sig"
+      ],
+      [
+        "esperar",
+        2700
+      ],
+      [
+        "mover",
+        ".cerrar",
+        600
+      ],
+      [
+        "clic",
+        ".cerrar"
+      ],
+      [
+        "esperar",
+        300
+      ],
+      [
+        "mover",
+        ".tab[data-g=\"1\"]",
+        600
+      ],
+      [
+        "clic",
+        ".tab[data-g=\"1\"]"
+      ],
+      [
+        "esperar",
+        400
+      ],
+      [
+        "mover",
+        ".tile[data-i=\"6\"]",
+        550
+      ],
+      [
+        "clic",
+        ".tile[data-i=\"6\"]"
+      ],
+      [
+        "esperar",
+        2000
+      ],
+      [
+        "mover",
+        ".nav-sig",
+        550
+      ],
+      [
+        "clic",
+        ".nav-sig"
+      ],
+      [
+        "esperar",
+        3000
+      ],
+      [
+        "mover",
+        ".cerrar",
+        550
+      ],
+      [
+        "clic",
+        ".cerrar"
+      ],
+      [
+        "desplazar",
+        "#contacto",
+        1200
+      ],
+      [
+        "mover",
+        "#whatsapp",
+        700,
+        1.08,
+        0.9
+      ],
+      [
+        "esperar",
+        2600
+      ]
+    ]
+  },
+  "angulo_ms": 1450
+}

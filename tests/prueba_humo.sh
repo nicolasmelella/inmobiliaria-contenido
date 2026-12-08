@@ -116,6 +116,11 @@ if command -v node >/dev/null && [ -d node_modules/lucide-static ]; then
   node motor/aprobado/render.mjs ejemplo/aprobado-educativo.json "$T/aprobado" >/dev/null
   [ "$(ls "$T/aprobado"/*.png | wc -l)" -eq 4 ] || { echo "FALLA aprobado"; exit 1; }
   echo "aprobado OK (4 placas)"
+  # Recorrido interactivo (solo la página; el reel tarda ~1 min)
+  printf '{"nombre":"r","seleccion":"sel.json","portada":{"foto":"a","operacion":"Venta","barrio":"B","direccion":"D","titulo":"T","bajada":"b","datos":["1"],"precio":"USD 1"},"grupos":[{"nombre":"G","paradas":[{"titulo":"A","texto":"","fotos":["a","b"]}]}]}' > "$F/rec.json"
+  node motor/recorrido/recorrido.mjs "$F/rec.json" "$T/recorrido" --sin-reel >/dev/null
+  [ -f "$T/recorrido/index.html" ] && [ "$(ls "$T/recorrido/fotos" | wc -l)" -eq 2 ] || { echo "FALLA recorrido"; exit 1; }
+  echo "recorrido OK (página)"
 else
   echo "aprobado SALTEADO (falta Node o npm install)"
 fi

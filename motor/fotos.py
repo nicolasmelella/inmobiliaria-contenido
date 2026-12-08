@@ -20,6 +20,9 @@ Placa de cierre: "cierre": {"titulo": "...", "lineas": ["WhatsApp ...", "mail"],
 desenfocada de fondo)
 (la portada reemplaza al logo de la esquina: el logo va centrado abajo, entre dos líneas).
 Salida: <salida>/<nombre>-NN.png + vista.jpg (hoja para revisar).
+
+--original: solo desenfoca las zonas privadas y guarda cada foto entera, sin logo ni texto, como
+<salida>/<nombre-de-la-foto>.jpg (sirve de insumo para otras piezas, p. ej. motor/recorrido/).
 """
 import argparse
 import json
@@ -164,6 +167,7 @@ def main():
     ap.add_argument("--salida")
     ap.add_argument("--formato", default=None, choices=TAMANOS, help="default: el del json o 4x5")
     ap.add_argument("--sin-recorte", action="store_true", help="la foto entra entera (o \"sin_recorte\": true en el json)")
+    ap.add_argument("--original", action="store_true", help="solo desenfoque, foto entera en JPG, sin logo")
     a = ap.parse_args()
 
     sel_path = Path(a.seleccion).resolve()
@@ -176,6 +180,17 @@ def main():
     a.formato = a.formato or sel.get("formato", "4x5")
     a.sin_recorte = a.sin_recorte or sel.get("sin_recorte", False)
     ancho, alto = TAMANOS[a.formato]
+
+    if a.original:
+        vistas = set()
+        for f in sel["fotos"]:
+            if f["src"] in vistas or f.get("cierre"):
+                continue
+            vistas.add(f["src"])
+            im = desenfocar(Image.open(base / f["src"]).convert("RGB"), f.get("desenfocar", []))
+            im.save(salida / (Path(f["src"]).stem + ".jpg"), quality=90)
+        print(f"OK {len(vistas)} fotos originales (con desenfoque) -> {salida}")
+        return
 
     hechas = []
     for i, f in enumerate(sel["fotos"], 1):

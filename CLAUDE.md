@@ -20,6 +20,8 @@ Proyecto para producir videos verticales (9:16 + 4:5) y placas estáticas (1:1 +
 - **Dos formatos de carrusel:** el del feed (`motor/carrusel.py`) y el **aprobado del diseñador** (portada con
   ícono, cajas, numerado, cierre con script) en `motor/aprobado/` (Node + Playwright; ver su LEEME). Si el usuario
   no dice cuál, preguntar. Datos de propiedades: `propiedades/`. Guiones y anuncios: `plantillas/`.
+- **Recorrido interactivo de una propiedad** (página web + reel grabado navegándola): `motor/recorrido/` (ver su LEEME).
+  Solo fotos reales autorizadas, nunca ambientes generados con IA.
 - **Oficina:** Av. Luis María Campos 559, Belgrano. «Perú 89» es vieja: no usarla.
 - **Investigación:** `investigacion/` (ver su LEEME). `/investigar <tema>` · `/material` (lo que comparte el
   usuario) · `/plan-semana`. Agente `investigador`. Ningún dato en una pieza sin fuente en `investigacion/datos/`.
