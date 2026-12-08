@@ -71,6 +71,7 @@ fs.writeFileSync(path.join(salida, 'index.html'), `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(titulo)}</title>
 <meta name="description" content="${esc(pieza.portada.bajada)}">
+<meta name="claude:search" content="Recorrido interactivo de un departamento en venta: portada con precio y datos, grilla de ambientes numerados y una tarjeta con fotos por ambiente. Página oscura tipo tour virtual inmobiliario, con botón para coordinar visita.">
 <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
