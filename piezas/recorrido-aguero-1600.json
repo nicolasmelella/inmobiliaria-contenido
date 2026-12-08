@@ -183,24 +183,19 @@
         "texto": "Un 2 ambientes con cochera fija, y pileta, SUM, parrilla y laundry en el edificio."
       },
       {
-        "cifra": "5,2 %",
-        "titulo": "Recoleta: renta bruta del barrio",
-        "texto": "Rentabilidad bruta anual del alquiler tradicional en Recoleta (dato del barrio, no de esta unidad). Es la más alta entre nuestros barrios foco: Palermo, Belgrano y Núñez rinden 4,6–4,7 %."
-      },
-      {
         "titulo": "Apto temporario, a confirmar",
         "texto": "Según el aviso. Para alquilarla como temporario en CABA hay que confirmar que el reglamento de copropiedad lo permite e inscribirla en el Registro de Alquileres Temporarios Turísticos (Ley 6255, gratuito y obligatorio)."
       }
     ],
-    "fuente": "Distancia estimada en línea recta (USIG, datos abiertos de la Ciudad). Rentabilidad: Zonaprop Index, sept. 2026, vía El Cronista. Ley 6255 de la Ciudad de Buenos Aires.",
+    "fuente": "Distancia estimada en línea recta (USIG, datos abiertos de la Ciudad). Ley 6255 de la Ciudad de Buenos Aires.",
     "menu": "Destacados",
-    "fuente_corta": "Renta: Zonaprop Index, sept. 2026 (barrio, alquiler tradicional). Distancia estimada."
+    "fuente_corta": "Distancia estimada en línea recta (USIG)."
   },
   "perfiles": {
     "menu": "Para quién",
     "etiqueta": "Pensado para",
     "titulo": "¿Para quién es este 2 ambientes?",
-    "intro": "Tres perfiles que suelen buscar un 2 ambientes en esta zona, y lo que la propiedad le ofrece a cada uno.",
+    "intro": "Los dos perfiles que suelen buscar un 2 ambientes en esta zona, y lo que la propiedad le ofrece a cada uno.",
     "items": [
       {
         "id": "inversor",
@@ -210,35 +205,24 @@
           "Apto temporario según el aviso (reglamento y registro de la Ley 6255 a confirmar)",
           "Subte D en la esquina: llegada directa al centro y a Palermo",
           "Cementerio de la Recoleta y Bellas Artes a ~1,3–1,4 km",
-          "Universidad de Palermo y UBA Ingeniería a ~9–10 cuadras",
-          "Renta bruta de alquiler tradicional en Recoleta: 5,2 % anual (dato del barrio, sept. 2026)"
+          "Universidad de Palermo y UBA Ingeniería a ~9–10 cuadras"
         ]
       },
       {
-        "id": "pareja",
+        "id": "vivir",
         "icono": "pareja",
-        "titulo": "Pareja joven",
+        "titulo": "Para vivir: pareja joven o profesional",
         "razones": [
-          "Dormitorio en suite y toilette para visitas",
+          "Dormitorio en suite con vestidor y toilette para visitas",
           "Cochera fija incluida",
-          "Pileta, parrilla y SUM en el edificio",
+          "Pileta, parrilla, SUM y laundry en el edificio",
+          "Subte D en la esquina y supermercados a 2 cuadras",
           "Alto Palermo y Parque Las Heras a ~5 cuadras"
-        ]
-      },
-      {
-        "id": "profesional",
-        "icono": "profesional",
-        "titulo": "Joven profesional",
-        "razones": [
-          "Subte D en la esquina y colectivos en Santa Fe",
-          "Supermercados a 2–3 cuadras y laundry en el edificio",
-          "Hospital Alemán a ~5 cuadras",
-          "48 m² totales con balcón y cochera"
         ]
       }
     ],
-    "fuente": "Renta bruta: Zonaprop Index, sept. 2026, vía El Cronista (promedio del barrio en alquiler tradicional, no de esta unidad). Uso temporario: informado en el aviso; reglamento de copropiedad y registro de la Ley 6255 a confirmar. Distancias estimadas en línea recta (USIG).",
-    "fuente_corta": "Renta: Zonaprop Index, sept. 2026 (barrio, no la unidad)."
+    "fuente": "Datos de la unidad: aviso de Proyecto Dos Realty. Uso temporario: informado en el aviso; reglamento de copropiedad y registro de la Ley 6255 a confirmar. Distancias estimadas en línea recta (USIG y © colaboradores de OpenStreetMap).",
+    "fuente_corta": "Temporario: según aviso, a confirmar."
   },
   "zona": {
     "etiqueta": "La zona",
@@ -312,7 +296,7 @@
         "icono": "parque",
         "categoria": "Plazas y parques",
         "nombre": "Plaza Monseñor Miguel de Andrea",
-        "detalle": "Barrio Norte",
+        "detalle": "Recoleta",
         "distancia": "~7 cuadras",
         "lat": -34.5974243,
         "lon": -58.4071853
@@ -321,7 +305,7 @@
         "icono": "parque",
         "categoria": "Plazas y parques",
         "nombre": "Plaza República del Paraguay",
-        "detalle": "Barrio Norte",
+        "detalle": "Recoleta",
         "distancia": "~8 cuadras",
         "lat": -34.5891054,
         "lon": -58.3983899
@@ -390,8 +374,8 @@
         "lon": -58.394746
       }
     ],
-    "fuente": "Distancias estimadas en línea recta desde la cuadra (1 cuadra ≈ 100 m). Ubicaciones: USIG (Gobierno de la Ciudad de Buenos Aires) y OpenStreetMap, dic. 2026; los comercios pueden cambiar. El pin de la propiedad marca la cuadra, no el edificio.",
-    "fuente_corta": "Distancias estimadas en línea recta · USIG y OSM",
+    "fuente": "Distancias estimadas en línea recta desde la cuadra (1 cuadra ≈ 100 m). Ubicaciones: USIG (Gobierno de la Ciudad de Buenos Aires) y © colaboradores de OpenStreetMap, dic. 2026; los comercios pueden cambiar.",
+    "fuente_corta": "Distancias estimadas en línea recta · USIG y © OpenStreetMap",
     "centro": {
       "nombre": "Agüero al 1600",
       "direccion": "Agüero 1650",
@@ -604,12 +588,12 @@
       ],
       [
         "mover",
-        ".pin[data-k=\"3\"]",
+        ".pin[data-k=\"0\"]",
         600
       ],
       [
         "clic",
-        ".pin[data-k=\"3\"]"
+        ".pin[data-k=\"0\"]"
       ],
       [
         "esperar",
@@ -617,12 +601,12 @@
       ],
       [
         "mover",
-        ".pin[data-k=\"6\"]",
+        ".pin[data-k=\"3\"]",
         600
       ],
       [
         "clic",
-        ".pin[data-k=\"6\"]"
+        ".pin[data-k=\"3\"]"
       ],
       [
         "esperar",

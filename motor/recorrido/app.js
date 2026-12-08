@@ -124,24 +124,38 @@
       const im = el('img'); im.src = M.archivo; im.alt = `Mapa de la zona de ${Z.centro?.nombre || P.direccion}`; im.width = M.ancho; im.height = M.alto;
       caja.append(im);
       const ubicar = (e, xy) => { e.style.left = xy[0] + '%'; e.style.top = xy[1] + '%'; e.classList.toggle('izq', xy[0] < 35); e.classList.toggle('der', xy[0] > 65); e.classList.toggle('abajo', xy[1] < 35); };
-      const casa = el('div', 'pin casa'); casa.append(ico('casa'), el('span', 'rotulo', Z.centro?.nombre || P.direccion)); ubicar(casa, M.centro); caja.append(casa);
+      const casa = el('div', 'pin casa'); casa.title = Z.centro?.nombre || P.direccion; casa.append(ico('casa')); ubicar(casa, M.centro);
+      const ar = M.alto / M.ancho;  // para medir en las mismas unidades en x y en y
       Z.items.forEach((it, k) => {
         if (!M.items[k]) return;
-        // lo que está pegado a la propiedad (subte de la esquina) ya lo marca el pin de la casa
-        if (Math.hypot(M.items[k][0] - M.centro[0], (M.items[k][1] - M.centro[1]) * M.alto / M.ancho) < 4) return;
+        let [x, y] = M.items[k];
+        // Un lugar pegado a la propiedad (subte de la esquina, súper a 2 cuadras) se corre hacia afuera y una
+        // línea fina lo une con su punto real, así no queda tapado por el pin de la casa.
+        const dx = x - M.centro[0], dy = (y - M.centro[1]) * ar, d = Math.hypot(dx, dy), MIN = 9;
+        if (d < MIN) {
+          const ang = d > 0.01 ? Math.atan2(dy, dx) : -Math.PI / 2;
+          x = M.centro[0] + Math.cos(ang) * MIN; y = M.centro[1] + Math.sin(ang) * MIN / ar;
+          const ln = el('span', 'guia'); const [rx, ry] = M.items[k];
+          const lx = x - rx, ly = (y - ry) * ar;
+          ln.style.left = rx + '%'; ln.style.top = ry + '%'; ln.style.width = `calc(${Math.hypot(lx, ly)} * 1% )`;
+          ln.style.transform = `rotate(${Math.atan2(ly, lx)}rad)`;
+          const pt = el('span', 'punto'); pt.style.left = rx + '%'; pt.style.top = ry + '%';
+          ln.dataset.k = pt.dataset.k = k; caja.append(ln, pt);
+        }
         const p = el('button', 'pin'); p.dataset.k = k; p.setAttribute('aria-label', `${it.nombre}, ${it.distancia || ''}`);
         const r = el('span', 'rotulo'); r.append(el('b', null, it.nombre), el('span', null, [it.detalle, it.distancia].filter(Boolean).join(' · ')));
         p.append(ico(it.icono || 'ubicacion'), r);
-        ubicar(p, M.items[k]); pins[k] = p; caja.append(p);
+        ubicar(p, [x, y]); pins[k] = p; caja.append(p);
       });
+      caja.append(casa);
       caja.onclick = e => { const p = e.target.closest('.pin[data-k]'); marcar(p ? +p.dataset.k : -1); };
-      const fig = el('figure', 'mapa-fig'); fig.append(caja, el('figcaption', 'atrib', M.atribucion + ' · El pin de la propiedad marca la cuadra, no el edificio.'));
+      const fig = el('figure', 'mapa-fig'); fig.append(caja, el('figcaption', 'atrib', 'El pin azul es la propiedad: marca la cuadra, no el edificio. ' + M.atribucion + '.'));
       s.append(fig);
     }
     function marcar(k) { pins.forEach((p, i) => p && p.classList.toggle('activo', i === k)); }
     const filtrar = c => {
       fl.querySelectorAll('.chip').forEach(b => b.classList.toggle('activa', b.dataset.cat === (c || '')));
-      Z.items.forEach((it, k) => { if (pins[k]) pins[k].classList.toggle('fuera', !!c && catDe(it) !== c); });
+      Z.items.forEach((it, k) => { const f = !!c && catDe(it) !== c; s.querySelectorAll(`.pin[data-k="${k}"], .guia[data-k="${k}"], .punto[data-k="${k}"]`).forEach(e => e.classList.toggle('fuera', f)); });
       marcar(-1);
     };
     fuente(s, Z.fuente, Z.fuente_corta); partes.push(s);

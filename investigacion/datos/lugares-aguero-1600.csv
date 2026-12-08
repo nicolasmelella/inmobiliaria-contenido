@@ -1,17 +1,17 @@
-nombre,categoria,detalle,lat,lon,distancia_m_linea_recta,distancia_publicada,fuente
-Subte D · Estación Agüero,Transporte,Av. Santa Fe y Agüero · colectivos por Santa Fe,-34.591673,-58.407142,71,~70 m,"USIG (GCBA), geocodificador, 08/12/2026"
-Subte D Pueyrredón · H Santa Fe,Transporte,Combinación con la línea H,-34.594442,-58.402354,531,~5 cuadras,"USIG (GCBA), geocodificador, 08/12/2026"
-Carrefour,Supermercados,Beruti 2951,-34.5899773,-58.4052855,182,~180 m,"OpenStreetMap (Nominatim), consulta 08/12/2026"
-Disco,Supermercados,Av. Santa Fe 3047,-34.5903358,-58.4083441,184,~180 m,"OpenStreetMap (Nominatim), consulta 08/12/2026"
-Vea,Supermercados,Av. Santa Fe,-34.5933343,-58.4041336,329,~3 cuadras,"OpenStreetMap (Nominatim), consulta 08/12/2026"
-Alto Palermo,Compras,Av. Santa Fe 3253,-34.588556,-58.410667,472,~5 cuadras,"USIG (GCBA), geocodificador, 08/12/2026"
-Parque Las Heras,Plazas y parques,Juncal y Cnel. Díaz (esquina del parque más cercana; la distancia es a ese borde),-34.586545,-58.408322,537,~5 cuadras,"USIG (GCBA), geocodificador, 08/12/2026"
-Plaza Monseñor Miguel de Andrea,Plazas y parques,Barrio Norte,-34.5974243,-58.4071853,690,~7 cuadras,"OpenStreetMap (Nominatim), consulta 08/12/2026"
-Plaza República del Paraguay,Plazas y parques,Barrio Norte,-34.5891054,-58.3983899,789,~8 cuadras,"OpenStreetMap (Nominatim), consulta 08/12/2026"
-Hospital Alemán,Salud,Av. Pueyrredón 1640,-34.591949,-58.401328,492,~5 cuadras,"USIG (GCBA), geocodificador, 08/12/2026"
-Hospital Rivadavia,Salud,Av. Las Heras 2670,-34.584358,-58.400812,925,~9 cuadras,"USIG (GCBA), geocodificador, 08/12/2026"
-Universidad de Palermo,Universidades,Mario Bravo 1259,-34.595005,-58.414739,855,~9 cuadras,"USIG (GCBA), geocodificador, 08/12/2026"
-UBA · Facultad de Ingeniería,Universidades,Av. Las Heras 2214,-34.588399,-58.396198,1004,"~1,0 km","USIG (GCBA), geocodificador, 08/12/2026"
-Biblioteca Nacional,Cultura y turismo,Agüero 2502,-34.584762,-58.397754,1080,"~1,1 km","USIG (GCBA), geocodificador, 08/12/2026"
-Cementerio de la Recoleta,Cultura y turismo,Junín 1760,-34.588138,-58.392385,1348,"~1,3 km","USIG (GCBA), geocodificador, 08/12/2026"
-Museo Nacional de Bellas Artes,Cultura y turismo,Av. del Libertador 1473,-34.583673,-58.394746,1370,"~1,4 km","USIG (GCBA), geocodificador, 08/12/2026"
+nombre,categoria,detalle,lat,lon,distancia_m_linea_recta,distancia_publicada,fuente,nota
+Subte D · Estación Agüero,Transporte,Av. Santa Fe y Agüero · colectivos por Santa Fe,-34.591673,-58.407142,71,~70 m,"USIG (GCBA), geocodificador, 08/12/2026",
+Subte D Pueyrredón · H Santa Fe,Transporte,Combinación con la línea H,-34.594442,-58.402354,531,~5 cuadras,"USIG (GCBA), geocodificador, 08/12/2026",
+Carrefour,Supermercados,Beruti 2951,-34.5899773,-58.4052855,182,~180 m,"© colaboradores de OpenStreetMap (Nominatim), consulta 08/12/2026",
+Disco,Supermercados,Av. Santa Fe 3047,-34.5903358,-58.4083441,184,~180 m,"© colaboradores de OpenStreetMap (Nominatim), consulta 08/12/2026",
+Vea,Supermercados,Av. Santa Fe,-34.5933343,-58.4041336,329,~3 cuadras,"© colaboradores de OpenStreetMap (Nominatim), consulta 08/12/2026",
+Alto Palermo,Compras,Av. Santa Fe 3253,-34.588556,-58.410667,472,~5 cuadras,"USIG (GCBA), geocodificador, 08/12/2026",
+Parque Las Heras,Plazas y parques,Juncal y Cnel. Díaz (esquina del parque más cercana; la distancia es a ese borde),-34.586545,-58.408322,537,~5 cuadras,"USIG (GCBA), geocodificador, 08/12/2026",
+Plaza Monseñor Miguel de Andrea,Plazas y parques,Recoleta,-34.5974243,-58.4071853,690,~7 cuadras,"© colaboradores de OpenStreetMap (Nominatim), consulta 08/12/2026",distancia al centro del polígono de OSM
+Plaza República del Paraguay,Plazas y parques,Recoleta,-34.5891054,-58.3983899,789,~8 cuadras,"© colaboradores de OpenStreetMap (Nominatim), consulta 08/12/2026",distancia al centro del polígono de OSM
+Hospital Alemán,Salud,Av. Pueyrredón 1640,-34.591949,-58.401328,492,~5 cuadras,"USIG (GCBA), geocodificador, 08/12/2026",
+Hospital Rivadavia,Salud,Av. Las Heras 2670,-34.584358,-58.400812,925,~9 cuadras,"USIG (GCBA), geocodificador, 08/12/2026",
+Universidad de Palermo,Universidades,Mario Bravo 1259,-34.595005,-58.414739,855,~9 cuadras,"USIG (GCBA), geocodificador, 08/12/2026",
+UBA · Facultad de Ingeniería,Universidades,Av. Las Heras 2214,-34.588399,-58.396198,1004,"~1,0 km","USIG (GCBA), geocodificador, 08/12/2026",
+Biblioteca Nacional,Cultura y turismo,Agüero 2502,-34.584762,-58.397754,1080,"~1,1 km","USIG (GCBA), geocodificador, 08/12/2026",
+Cementerio de la Recoleta,Cultura y turismo,Junín 1760,-34.588138,-58.392385,1348,"~1,3 km","USIG (GCBA), geocodificador, 08/12/2026",
+Museo Nacional de Bellas Artes,Cultura y turismo,Av. del Libertador 1473,-34.583673,-58.394746,1370,"~1,4 km","USIG (GCBA), geocodificador, 08/12/2026",
