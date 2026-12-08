@@ -26,6 +26,10 @@ Plan (rutas relativas a la carpeta del plan):
   "cierre": true      -> logo, fondo, CTA y fuente salen de marca/marca.json
   (o un objeto para pisar algo: {"dur": 3, "cta": "Otro CTA", "logo": "otro.png", "fondo": "#hex"})
 }
+  "encuadre": "entera",  (opcional, también por escena: la toma entra COMPLETA, centrada, sobre una copia
+                          desenfocada de sí misma; sirve para usar un video horizontal en un reel sin recortarlo)
+  "logo_fijo": {"y": 0.86, "ancho": 0.32},  (opcional: logo de marca.json encima de todas las escenas,
+                          menos el cierre; "y" = centro vertical del logo, de 0 a 1)
 mov (fotos): acercar | alejar | izquierda | derecha | fijo.
 foco [x, y] (0 a 1): qué punto de la imagen queda en el centro al recortar. Importa sobre todo en 4:5, donde el
 cuadro es más bajo: si la cara o el producto quedan cortados, se corrige el foco de esa escena.
@@ -54,6 +58,28 @@ def cubrir(w, h, foco=None):
             f"crop={w}:{h}:(iw-{w})*{fx}:(ih-{h})*{fy},setsar=1")
 
 
+def entera_filtro(w, h):
+    """La toma completa centrada sobre una copia desenfocada y oscurecida (sin franjas negras, sin recorte)."""
+    return (f"split[a][b];[a]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},"
+            f"boxblur=30:3,eq=brightness=-0.22[bg];[b]scale={w}:{h}:force_original_aspect_ratio=decrease[fg];"
+            f"[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1")
+
+
+def foto_entera(src, w, h, tmp):
+    from PIL import Image, ImageFilter, ImageEnhance
+    im = Image.open(src).convert("RGB")
+    k = max(w / im.width, h / im.height)
+    bg = im.resize((round(im.width * k), round(im.height * k)))
+    bg = bg.crop(((bg.width - w) // 2, (bg.height - h) // 2, (bg.width - w) // 2 + w, (bg.height - h) // 2 + h))
+    bg = ImageEnhance.Brightness(bg.filter(ImageFilter.GaussianBlur(w / 30))).enhance(0.75)
+    k = min(w / im.width, h / im.height)
+    fg = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+    bg.paste(fg, ((w - fg.width) // 2, (h - fg.height) // 2))
+    out = tmp / f"entera_{Path(src).stem}_{w}x{h}.png"
+    bg.save(out)
+    return out
+
+
 def escena_foto(src, dur, mov, foco, w, h, fps, out):
     n = max(1, round(dur * fps))
     W, H = w * 2, h * 2  # se trabaja al doble para que el movimiento no tiemble
@@ -70,9 +96,10 @@ def escena_foto(src, dur, mov, foco, w, h, fps, out):
             *ENC, "-an", str(out)])
 
 
-def escena_clip(src, dur, desde, foco, w, h, fps, out):
+def escena_clip(src, dur, desde, foco, w, h, fps, out, entera=False):
+    vf = entera_filtro(w, h) if entera else cubrir(w, h, foco)
     correr(["ffmpeg", "-y", "-ss", str(desde), "-i", str(src), "-t", str(dur),
-            "-vf", f"{cubrir(w, h, foco)},fps={fps},format=yuv420p", *ENC, "-an", str(out)])
+            "-filter_complex", f"[0:v]{vf},fps={fps},format=yuv420p[v]", "-map", "[v]", *ENC, "-an", str(out)])
     real = duracion(out)
     if real < dur - 0.05:  # el clip era más corto: se congela el último cuadro
         tmp = out.with_suffix(".tmp.mp4")
@@ -169,10 +196,14 @@ def render(plan, base, w, h, fps, salida, borrador, tmp):
             if not src.exists():
                 sys.exit(f"No existe {src}")
             foco = e.get("foco")
+            entera = e.get("encuadre", plan.get("encuadre")) == "entera"
             if src.suffix.lower() in EXT_VIDEO:
-                escena_clip(src, dur, e.get("desde", 0), foco, w, h, fps, out)
+                escena_clip(src, dur, e.get("desde", 0), foco, w, h, fps, out, entera)
             else:
-                escena_foto(src, dur, e.get("mov", "acercar"), foco, w, h, fps, out)
+                if entera:
+                    src = foto_entera(src, w * 2, h * 2, tmp)
+                    foco = None
+                escena_foto(src, dur, e.get("mov", "acercar" if not entera else "fijo"), foco, w, h, fps, out)
         partes.append(out)
     if plan.get("cierre"):
         out = tmp / f"cierre_{w}x{h}.mp4"
@@ -236,7 +267,19 @@ def render(plan, base, w, h, fps, salida, borrador, tmp):
             vf += f":fontsdir='{fd}'"
         if borrador:  # el .ass está pensado a resolución completa: se escala el video al revés
             vf = f"scale={w * 2}:{h * 2},{vf},scale={w}:{h}"
-    filtros.append(f"[0:v]{vf}[v]")
+    lf = plan.get("logo_fijo")
+    if lf:
+        m = cargar_marca()
+        ruta_logo = base / lf["archivo"] if lf.get("archivo") else Path(archivo_marca(m, g(m, "logo")))
+        entradas += ["-i", str(ruta_logo)]
+        t_fin = total - (float(cierre_con_marca(plan["cierre"]).get("dur", 2.5)) if plan.get("cierre") else 0)
+        lw = round(w * lf.get("ancho", 0.32)) // 2 * 2
+        filtros.append(f"[{n}:v]scale={lw}:-1[lg]")
+        filtros.append(f"[0:v][lg]overlay=(W-w)/2:{h}*{lf.get('y', 0.86)}-h/2:enable='lt(t,{t_fin:.2f})'[vl]")
+        filtros.append(f"[vl]{vf}[v]")
+        n += 1
+    else:
+        filtros.append(f"[0:v]{vf}[v]")
 
     mapa = ["-map", "[v]"]
     if mezcla:

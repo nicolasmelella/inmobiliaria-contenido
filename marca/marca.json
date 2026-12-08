@@ -58,5 +58,11 @@
     "borde": 3,
     "sombra": 4,
     "entrada": "palabras"
+  },
+  "contacto": {
+    "whatsapp": "+54 9 11 4041-5356",
+    "email": "info@proyectodos.com.ar",
+    "matricula": "CUCICBA 8809",
+    "oficina": "Av. Luis María Campos 559, Belgrano"
   }
 }
