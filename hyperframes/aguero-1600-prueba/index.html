@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* Proyecto Dos Realty: paleta del manual (marca/estilo.md) */
+      :root {
+        --azul: #27529e;
+        --azul-hondo: #122a57;
+        --negro: #080808;
+        --blanco: #ffffff;
+        --arena: #ddc5a2;
+        --celeste: #3daad2;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--azul-hondo);
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        font-family: "Poppins", sans-serif;
+        color: var(--blanco);
+      }
+      #fondo {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(120% 70% at 85% 10%, rgba(61, 170, 210, 0.35), rgba(61, 170, 210, 0) 60%),
+          linear-gradient(165deg, var(--azul) 0%, var(--azul-hondo) 100%);
+      }
+      #fondo-cierre {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        background:
+          radial-gradient(110% 60% at 20% 95%, rgba(39, 82, 158, 0.45), rgba(39, 82, 158, 0) 60%),
+          var(--negro);
+      }
+      #marco {
+        position: absolute;
+        inset: 44px;
+        border: 2px solid rgba(255, 255, 255, 0.28);
+        border-radius: 36px;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="15"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div id="fondo" data-layout-ignore></div>
+      <div id="fondo-cierre" data-layout-ignore></div>
+      <div id="marco" data-layout-ignore></div>
+
+      <div
+        id="gancho"
+        data-composition-id="gancho"
+        data-composition-src="compositions/gancho.html"
+        data-start="0"
+        data-duration="3.6"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="depto"
+        data-composition-id="depto"
+        data-composition-src="compositions/depto.html"
+        data-start="3.6"
+        data-duration="3.8"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="edificio"
+        data-composition-id="edificio"
+        data-composition-src="compositions/edificio.html"
+        data-start="7.4"
+        data-duration="3.7"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="cierre"
+        data-composition-id="cierre"
+        data-composition-src="compositions/cierre.html"
+        data-start="11.1"
+        data-duration="3.9"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // Colour flood al cierre: el azul pasa a negro mientras sale el edificio.
+      tl.fromTo("#fondo-cierre", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.inOut" }, 10.85);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
