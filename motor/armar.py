@@ -17,6 +17,8 @@ Plan (rutas relativas a la carpeta del plan):
   "fuentes": "../fuentes",                  (carpeta con .ttf/.otf para los subtítulos, opcional)
   "escenas": [
     {"src": "img/foto1.jpg", "dur": 3.0, "mov": "acercar", "foco": [0.5, 0.4]},
+    {"src": "escenas/{formato}/hook.mp4", "dur": 5.4},  ({formato} -> 9x16 / 4x5: un clip compuesto para cada
+                                                         formato, p. ej. de motor/escenas/escenas.mjs)
     {"src": "clips/toma.mp4", "dur": 2.5, "desde": 1.0},
     {"color": "#111111", "dur": 1.5}
   ],
@@ -24,7 +26,8 @@ Plan (rutas relativas a la carpeta del plan):
                               también por escena: {"src": ..., "transicion": "zoom"} = cómo ENTRA la siguiente)
   "transicion_dur": 0.35,    (segundos; los tiempos de las escenas y los subtítulos no cambian)
   "cierre": true      -> logo, fondo, CTA y fuente salen de marca/marca.json
-  (o un objeto para pisar algo: {"dur": 3, "cta": "Otro CTA", "logo": "otro.png", "fondo": "#hex"})
+  (o un objeto para pisar algo: {"dur": 3, "cta": "Otro CTA", "logo": "otro.png", "fondo": "#hex",
+   "nota": "Fuente: ..." -> texto chico debajo del CTA, por arriba del 75 % del alto; puede ser una lista de párrafos})
 }
   "encuadre": "entera",  (opcional, también por escena: la toma entra COMPLETA, centrada, sobre una copia
                           desenfocada de sí misma; sirve para usar un video horizontal en un reel sin recortarlo)
@@ -50,6 +53,10 @@ from comun import RAIZ, archivo_marca, cargar_marca, correr, duracion, g  # noqa
 EXT_VIDEO = {".mp4", ".mov", ".m4v", ".webm", ".mkv"}
 ENC = ["-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "veryfast"]
 FORMATOS = {"9x16": (1080, 1920), "4x5": (1080, 1350), "1x1": (1080, 1080)}
+FORMATO_DE = {}  # (ancho, alto) de render -> nombre del formato (también a mitad de resolución, para el borrador)
+for _f, (_w, _h) in FORMATOS.items():
+    FORMATO_DE[(_w, _h)] = _f
+    FORMATO_DE[((_w // 2 + 1) // 2 * 2, (_h // 2 + 1) // 2 * 2)] = _f
 
 
 def cubrir(w, h, foco=None):
@@ -114,22 +121,47 @@ def escena_color(color, dur, w, h, fps, out):
 
 
 def imagen_cierre(c, base, w, h, ruta):
-    """Cuadro del cierre (logo + CTA) como PNG transparente, compuesto para ESTE formato."""
+    """Cuadro del cierre (logo + CTA + nota opcional) como PNG transparente, compuesto para ESTE formato.
+    El bloque va centrado, pero nunca termina por debajo del 74 % del alto (zona segura del reel)."""
     from PIL import Image, ImageDraw
     from placa import cargar_fuente, pildora
     lienzo = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lienzo)
     logo = Image.open(base / c["logo"]).convert("RGBA")
     ancho_logo = round(w * c.get("ancho_logo", 0.55))
     logo = logo.resize((ancho_logo, max(1, round(logo.height * ancho_logo / logo.width))), Image.LANCZOS)
     cta = c.get("cta")
     alto_cta = round(w * 0.11) if cta else 0
     sep = round(w * 0.06) if cta else 0
-    y0 = (h - (logo.height + sep + alto_cta)) // 2
+    renglones, f_nota, alto_r, sep_nota = [], None, 0, 0
+    nota = c.get("nota")
+    if nota:  # texto chico (p. ej. la fuente de los datos) debajo del CTA
+        f_nota = cargar_fuente(c.get("fuente_nota") and str(base / c["fuente_nota"]), round(w * 0.024))
+        margen = round(w * 0.1)
+        for parrafo in (nota if isinstance(nota, list) else [nota]):
+            actual = ""
+            for palabra in parrafo.split():
+                prueba = (actual + " " + palabra).strip()
+                if actual and d.textlength(prueba, font=f_nota) > w - 2 * margen:
+                    renglones.append(actual)
+                    actual = palabra
+                else:
+                    actual = prueba
+            renglones.append(actual)
+        alto_r = round(f_nota.size * 1.45)
+        sep_nota = round(w * 0.06)
+    bloque = logo.height + sep + alto_cta + sep_nota + alto_r * len(renglones)
+    y0 = min((h - bloque) // 2, round(h * 0.74) - bloque)
     lienzo.alpha_composite(logo, ((w - logo.width) // 2, y0))
+    y = y0 + logo.height + sep
     if cta:
         fuente = cargar_fuente(c.get("fuente_cta") and str(base / c["fuente_cta"]), round(w * 0.045), negrita=True)
-        pildora(ImageDraw.Draw(lienzo), lienzo, cta, fuente, w // 2, y0 + logo.height + sep + alto_cta // 2,
-                c.get("color_cta", "#FFFFFF"), c.get("estilo_cta", "contorno"), centrada=True)
+        pildora(d, lienzo, cta, fuente, w // 2, y + alto_cta // 2, c.get("color_cta", "#FFFFFF"),
+                c.get("estilo_cta", "contorno"), centrada=True, color_texto_rellena=c.get("color_texto_cta"))
+    y += alto_cta + sep_nota
+    for r in renglones:
+        d.text((w // 2, y), r, font=f_nota, fill=(255, 255, 255, 175), anchor="mt")
+        y += alto_r
     lienzo.save(ruta)
 
 
@@ -155,7 +187,10 @@ def cierre_con_marca(c):
         c["cta"] = g(m, "cta", "texto")
     c.setdefault("color_cta", g(m, "cta", "color") or g(m, "colores", "acento") or "#FFFFFF")
     c.setdefault("estilo_cta", g(m, "cta", "estilo", defecto="contorno"))
+    if c["estilo_cta"] == "rellena" and "color_texto_cta" not in c:  # botón relleno: texto en el color de fondo
+        c["color_texto_cta"] = c["fondo"]
     c.setdefault("fuente_cta", archivo_marca(m, g(m, "fuentes", "principal")))
+    c.setdefault("fuente_nota", archivo_marca(m, g(m, "fuentes", "secundaria")))
     return c
 
 
@@ -192,7 +227,7 @@ def render(plan, base, w, h, fps, salida, borrador, tmp):
         if "color" in e:
             escena_color(e["color"], dur, w, h, fps, out)
         else:
-            src = base / e["src"]
+            src = base / e["src"].replace("{formato}", f"{FORMATO_DE.get((w, h), '9x16')}")
             if not src.exists():
                 sys.exit(f"No existe {src}")
             foco = e.get("foco")

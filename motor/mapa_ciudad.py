@@ -55,6 +55,20 @@ def anillos(geom):
     return []
 
 
+def area(r):
+    return sum(r[i - 1][0] * r[i][1] - r[i][0] * r[i - 1][1] for i in range(len(r))) / 2
+
+
+def centroide(r, x0, y0):
+    """Centroide del polígono (fórmula del área), en px de la imagen."""
+    r = [(x - x0, y - y0) for x, y in r]  # coordenadas locales: más precisión
+    x0 = y0 = 0
+    a = area(r) or 1e-9
+    cx = sum((r[i - 1][0] + r[i][0]) * (r[i - 1][0] * r[i][1] - r[i][0] * r[i - 1][1]) for i in range(len(r))) / (6 * a)
+    cy = sum((r[i - 1][1] + r[i][1]) * (r[i - 1][0] * r[i][1] - r[i][0] * r[i - 1][1]) for i in range(len(r))) / (6 * a)
+    return cx - x0, cy - y0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--salida", required=True)
@@ -101,9 +115,7 @@ def main():
             continue
         bx0, bx1 = min(p[0] for p in px_all), max(p[0] for p in px_all)
         by0, by1 = min(p[1] for p in px_all), max(p[1] for p in px_all)
-        # centro del rótulo: promedio de los vértices (alcanza para barrios de forma regular)
-        cx = sum(p[0] for p in px_all) / len(px_all)
-        cy = sum(p[1] for p in px_all) / len(px_all)
+        cx, cy = centroide(max(an, key=lambda r: abs(area(r))), x0, y0)  # centro del rótulo: el del anillo mayor
         barrios[clave(nombre)] = {"nombre": nombre, "d": "".join(trazos), "centro": [round(cx, 1), round(cy, 1)],
                                   "caja": [bx0, by0, bx1, by1]}
 

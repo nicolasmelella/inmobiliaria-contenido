@@ -63,6 +63,9 @@ motor/
   placa.py         frase -> placas 1:1, 4:5 y 9:16 (foto, cuadro de un clip o color)
   carrusel.py      plan -> carrusel de varias placas (PNG + JPG + PDF para LinkedIn + vista previa)
   hoja.py          video -> hoja de cuadros para revisar de un vistazo
+  escenas/         escenas animadas de datos (números, barras, mapa de la Ciudad con barrios, comparaciones)
+                   grabadas cuadro a cuadro con Playwright -> clips por formato para armar.py (ver escenas/LEEME.md)
+  mapa_ciudad.py   mapa base USIG de toda la Ciudad + límites oficiales de barrios (GCBA) para las escenas de mapa
 .claude/agents/    productor y auditor
 .claude/commands/  /configurar-marca, /video, /placa, /carrusel, /configurar-marca-explainer, /explainer
 explainer/         explainer animado con SU marca (explainer/marca/, explainer/fuentes/)
@@ -89,6 +92,9 @@ python3 motor/armar.py trabajo/plan.json                # final
 - **Carrusel:** `python3 motor/carrusel.py trabajo/carrusel.json [--formato 1x1] [--marca explainer/marca/marca.json]`.
   Tipos de placa: `portada`, `texto`, `lista`, `dato`, `imagen`, `cita`, `cierre` (modelo en `ejemplo/carrusel.json`).
   Sale en `salida/carruseles/<nombre>/`: `01.png`…, `carrusel.pdf` (LinkedIn) y `vista.jpg`.
+- **Reel de datos sin fotos (motion gráfico):** `node motor/escenas/escenas.mjs piezas/<pieza>/escenas.json` y en el
+  plan `{"src": "../../trabajo/<nombre>/escenas/{formato}/<id>.mp4", "dur": ...}` (`{formato}` = 9x16 / 4x5).
+  Ejemplo: `piezas/obra-nueva-norte-sur/`. El cierre acepta `"nota"` (fuente chica debajo del CTA).
 - **Placa desde un video:** `--video <clip original> --t 3.2`, nunca el video final (trae subtítulos quemados).
 
 ## 6. Subirlo a tu GitHub (opcional, recomendado)

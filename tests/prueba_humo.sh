@@ -121,11 +121,39 @@ if command -v node >/dev/null && [ -d node_modules/lucide-static ]; then
   node motor/recorrido/recorrido.mjs "$F/rec.json" "$T/recorrido" --sin-reel >/dev/null
   [ -f "$T/recorrido/index.html" ] && [ "$(ls "$T/recorrido/fotos" | wc -l)" -eq 2 ] || { echo "FALLA recorrido"; exit 1; }
   echo "recorrido OK (página)"
+  # Escenas animadas de datos (motor/escenas) -> clips por formato -> armar.py con {formato} y cierre con nota
+  X="$T/escenas"; mkdir -p "$X"
+  cat > "$X/escenas.json" <<'EOF'
+{"nombre": "humo", "fps": 15, "cola": 0.3, "etiqueta": "PRUEBA",
+ "escenas": [
+  {"id": "n", "tipo": "numero", "dur": 1.0, "numero": "9", "de": "de cada 10", "texto": "dato de *prueba*",
+   "iconos": {"total": 10, "destacados": 9, "t": 0.1, "t_cambio": 0.4, "paso_cambio": 0.02}, "nota": "Fuente: prueba"},
+  {"id": "c", "tipo": "comparar", "dur": 1.0, "titulo": "¿Por qué?", "tarjeta": {"texto": "costo *parecido*", "t": 0.1},
+   "columnas": [{"nombre": "A", "valor": 3900, "prefijo": "USD ", "unidad": "/m²", "t": 0.2, "paso": 100},
+                {"nombre": "B", "valor": 2000, "prefijo": "USD ", "unidad": "/m²", "t": 0.4, "paso": 100}]},
+  {"id": "p", "tipo": "pregunta", "dur": 1.0, "titulo": "¿Vale más *como terreno*?",
+   "ilustracion": {"t_casa": 0, "t_envolvente": 0.3}, "pildora": {"texto": "Tasala", "t": 0.3}}
+ ]}
+EOF
+  node motor/escenas/escenas.mjs "$X/escenas.json" --salida "$X/clips" --borrador >/dev/null
+  [ "$(dim "$X/clips/9x16/n.mp4")" = "540,960" ] && [ "$(dim "$X/clips/4x5/p.mp4")" = "540,676" ] || { echo "FALLA escenas"; exit 1; }
+  printf '{"salida": "out/v.mp4", "fps": 15, "transicion": "fundido", "transicion_dur": 0.2, "escenas": [{"src": "clips/{formato}/n.mp4", "dur": 1.0}, {"src": "clips/{formato}/c.mp4", "dur": 1.0}, {"src": "clips/{formato}/p.mp4", "dur": 1.0}], "cierre": {"dur": 1.0, "cta": "Pedí tu tasación", "nota": "Fuente: prueba de humo"}}' > "$X/plan.json"
+  python3 motor/armar.py "$X/plan.json" --borrador >/dev/null
+  [ "$(dim "$X/out/v_9x16_borrador.mp4")" = "540,960" ] && [ "$(dim "$X/out/v_4x5_borrador.mp4")" = "540,676" ] || { echo "FALLA escenas+armar"; exit 1; }
+  echo "escenas OK (numero, comparar, pregunta -> armar 9:16 y 4:5)"
   # Mapa de la zona (necesita la red de USIG, salvo que las teselas ya estén en trabajo/cache-mapas)
   printf '{"zona":{"centro":{"lat":-34.591197,"lon":-58.406625},"items":[{"nombre":"x","lat":-34.588556,"lon":-58.410667},{"nombre":"sin ubicar"}]}}' > "$F/mapa.json"
   if python3 motor/mapa.py "$F/mapa.json" --salida "$T/mapa" >/dev/null 2>&1; then
     python3 -c "import json,sys; m=json.load(open(sys.argv[1])); assert m['items'][1] is None and 0<m['items'][0][0]<100, m" "$T/mapa/mapa.json" || { echo "FALLA mapa"; exit 1; }
     echo "mapa OK"
+    # Mapa de la Ciudad con barrios (mismo servicio + datos abiertos GCBA, con caché) y escena de tipo "mapa"
+    python3 motor/mapa_ciudad.py --salida "$T/mapa-ciudad" --zoom 11 >/dev/null
+    python3 -c "import json,sys; m=json.load(open(sys.argv[1])); assert len(m['barrios'])==48 and m['barrios']['nunez']['d'].startswith('M'), len(m['barrios'])" "$T/mapa-ciudad/mapa-ciudad.json" || { echo "FALLA mapa_ciudad"; exit 1; }
+    mkdir -p "$T/escenas/mapa-esc" && cp -r "$T/mapa-ciudad" "$T/escenas/mapa-esc/mapa"
+    printf '{"nombre":"m","fps":10,"escenas":[{"id":"m","tipo":"mapa","dur":0.5,"grupos":[{"nombre":"Norte","barrios":["Núñez","Belgrano"],"barras":[{"etiqueta":"m²","valor":48.5}]}]},{"id":"f","tipo":"mapa","dur":0.5,"encuadre":{"desde":"ciudad","hasta":["Coghlan"],"dur":0.3,"cubrir_desde":true},"grupos":[{"color":"celeste","barrios":["Coghlan"]}],"rotulos":["Coghlan"],"dato":{"texto":"1 de cada 20","iconos":{"total":20,"destacados":1}}}]}' > "$T/escenas/mapa.json"
+    node motor/escenas/escenas.mjs "$T/escenas/mapa.json" --salida "$T/escenas/mapa-esc" --borrador --formatos 9x16 >/dev/null
+    [ "$(dim "$T/escenas/mapa-esc/9x16/f.mp4")" = "540,960" ] || { echo "FALLA escena mapa"; exit 1; }
+    echo "mapa de la Ciudad + escena de mapa OK"
   elif curl -s -m 10 -o /dev/null https://servicios.usig.buenosaires.gob.ar/; then echo "FALLA mapa"; exit 1
   else echo "mapa SALTEADO (sin acceso a USIG)"; fi
 else

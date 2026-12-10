@@ -1,0 +1,125 @@
+/* Escenas animadas de datos (motion gráfico) — Proyecto Dos Realty.
+   Misma estética que motor/recorrido/estilos.css: fondo azul muy oscuro con brillo, azul #27529E y celeste
+   #3DAAD2, Poppins, etiqueta-píldora con degradado, logo horizontal blanco.
+   Escenario en px CSS de 540 de ancho (se graba con deviceScaleFactor 2 -> 1080). Alto: 960 (9:16) o 675 (4:5).
+   Zonas: cabecera arriba; contenido entre --c0 y --c1; los subtítulos (motor/subtitulos.py, centro al 62 %) y
+   la nota/fuente (--nota) quedan libres; nada legible por debajo del 75 % del alto. */
+@font-face { font-family: Poppins; font-weight: 400; src: url(fuentes/Poppins-Regular.ttf); }
+@font-face { font-family: Poppins; font-weight: 500; src: url(fuentes/Poppins-Medium.ttf); }
+@font-face { font-family: Poppins; font-weight: 600; src: url(fuentes/Poppins-SemiBold.ttf); }
+@font-face { font-family: Poppins; font-weight: 700; src: url(fuentes/Poppins-Bold.ttf); }
+
+:root {
+  --blanco: #FFFFFF; --azul: #27529E; --celeste: #3DAAD2; --naranja: #E89064; --violeta: #7664CA; --arena: #DDC5A2;
+  --fondo: #0A1220; --suave: rgba(255,255,255,.66); --linea: rgba(255,255,255,.14);
+  --W: 540px; --H: 960px; --m: 28px;
+  --cab: 6.2%; --c0: 13%; --c1: 55%; --nota: 71.5%;
+}
+.f4x5 { --H: 675px; --cab: 4.6%; --c0: 13.5%; --c1: 55.5%; --nota: 71%; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: var(--W); height: var(--H); overflow: hidden; background: var(--fondo); }
+body { color: var(--blanco); font-family: Poppins, sans-serif; -webkit-font-smoothing: antialiased; }
+em { font-style: normal; color: var(--celeste); }
+.ico svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; display: block; }
+
+#escenario { position: absolute; inset: 0; overflow: hidden; }
+#brillo { position: absolute; inset: 0; background: #08101d; overflow: hidden; }
+#brillo i { position: absolute; border-radius: 50%; }
+#brillo .b1 { width: 160%; height: 62%; left: -30%; top: -24%; background: radial-gradient(closest-side, rgba(61,170,210,.20), transparent 70%); }
+#brillo .b2 { width: 140%; height: 60%; left: -20%; bottom: -26%; background: radial-gradient(closest-side, rgba(39,82,158,.42), transparent 70%); }
+
+/* Cabecera: logo a la izquierda, etiqueta a la derecha */
+.cab { position: absolute; left: var(--m); right: var(--m); top: var(--cab); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.cab img { width: 118px; }
+.eyebrow { display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap;
+  padding: 6px 12px; border-radius: 999px; background: linear-gradient(90deg, #5CD6E6 -35%, #1450B8); text-shadow: 0 1px 2px rgba(0,0,0,.25); }
+
+.contenido { position: absolute; left: var(--m); right: var(--m); top: var(--c0); bottom: calc(100% - var(--c1)); display: flex; flex-direction: column; }
+.nota { position: absolute; left: var(--m); right: var(--m); top: var(--nota); font-size: 10px; line-height: 1.45; color: rgba(255,255,255,.58); text-align: center; }
+.f4x5 .nota { font-size: 9px; }
+
+/* ---------- numero ---------- */
+.numero { display: flex; flex-direction: column; justify-content: center; height: 100%; gap: 14px; }
+.numero .grande { display: flex; align-items: baseline; gap: 14px; line-height: .9; }
+.numero .n { font-size: 176px; font-weight: 700; color: var(--celeste); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.numero .de { font-size: 38px; font-weight: 700; }
+.numero .texto { font-size: 29px; font-weight: 700; line-height: 1.18; max-width: 470px; text-wrap: balance; }
+.f4x5 .numero { gap: 8px; }
+.f4x5 .numero .n { font-size: 118px; }
+.f4x5 .numero .de { font-size: 30px; }
+.f4x5 .numero .texto { font-size: 23px; }
+
+/* fila de íconos (casas que pasan a ser edificios) */
+.iconos { display: grid; gap: 6px; }
+.iconos .slot { position: relative; aspect-ratio: 1; }
+.iconos .slot .ico { position: absolute; inset: 0; }
+.iconos .slot .a { color: rgba(255,255,255,.38); }
+.iconos .slot .b { color: var(--celeste); }
+
+/* ---------- mapa ---------- */
+.mapa-esc { display: flex; flex-direction: column; height: 100%; gap: 10px; }
+.mapa-esc .titulo { font-size: 24px; font-weight: 700; line-height: 1.15; }
+.mapa-esc .cuerpo { flex: 1; display: flex; gap: 14px; min-height: 0; }
+.mapa-caja { position: relative; flex: none; overflow: hidden; border-radius: 16px; border: 1px solid rgba(255,255,255,.22); background: #0b1526; }
+.mapa-mundo { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.mapa-mundo img, .mapa-mundo svg { position: absolute; left: 0; top: 0; }
+.mapa-mundo img { filter: brightness(.9) saturate(.9); }
+.rotulos { position: absolute; inset: 0; pointer-events: none; }
+.rotulo { position: absolute; transform: translate(-50%, -50%); font-size: 10.5px; font-weight: 600; white-space: nowrap; padding: 3px 8px;
+  border-radius: 999px; background: rgba(10,18,32,.82); border: 1px solid rgba(255,255,255,.5); }
+.atribucion { position: absolute; right: 6px; bottom: 4px; font-size: 7px; color: rgba(255,255,255,.55); }
+
+.barras { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+.grupo .nombre { display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 700; line-height: 1.2; }
+.grupo .nombre i { width: 11px; height: 11px; border-radius: 3px; flex: none; }
+.grupo .detalle { font-size: 9px; line-height: 1.35; color: var(--suave); margin: 3px 0 0 18px; }
+.fila { display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: 6px; margin-top: 7px; }
+.fila .et { font-size: 10px; color: var(--suave); line-height: 1.15; }
+.fila .pista { display: flex; align-items: center; gap: 6px; }
+.fila .barra { height: 14px; border-radius: 4px; flex: none; }
+.fila .barra.tenue { background: rgba(255,255,255,.34) !important; }
+.fila .val { font-size: 17px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.f4x5 .mapa-esc .titulo { font-size: 19px; }
+.f4x5 .barras { gap: 10px; }
+.f4x5 .fila { margin-top: 4px; }
+.f4x5 .fila .val { font-size: 15px; }
+
+/* dato debajo del mapa (barrios foco) */
+.mapa-esc.con-dato .cuerpo { flex-direction: column; }
+.dato { display: flex; flex-direction: column; gap: 8px; }
+.dato .texto { font-size: 22px; font-weight: 700; line-height: 1.2; text-wrap: balance; }
+.f4x5 .mapa-esc.con-dato .cuerpo { flex-direction: row; }
+.f4x5 .dato { flex: 1; justify-content: center; }
+.f4x5 .dato .texto { font-size: 19px; }
+
+/* ---------- comparar ---------- */
+.comparar { display: flex; flex-direction: column; height: 100%; gap: 12px; }
+.comparar .titulo { font-size: 40px; font-weight: 700; line-height: 1; }
+.tarjeta { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 14px; border: 1px solid rgba(255,255,255,.5); background: rgba(39,82,158,.18); }
+.tarjeta .ico { width: 30px; height: 30px; color: var(--celeste); flex: none; }
+.tarjeta div { font-size: 15px; line-height: 1.3; }
+.tarjeta b { font-weight: 700; }
+.columnas { flex: 1; display: flex; gap: 18px; align-items: flex-end; min-height: 0; }
+.col { flex: 1; display: flex; flex-direction: column; align-items: stretch; height: 100%; justify-content: flex-end; }
+.col .valor { font-size: 30px; font-weight: 700; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.col .valor small { font-size: 15px; font-weight: 500; }
+.col .hueco { margin-top: 8px; display: flex; align-items: flex-end; border: 1.5px dashed transparent; border-radius: 12px 12px 4px 4px; }
+.col .pilar { width: 100%; border-radius: 11px 11px 3px 3px; }
+.col .nombre { margin-top: 8px; font-size: 15px; font-weight: 700; }
+.col .sub { font-size: 10.5px; color: var(--suave); }
+.f4x5 .comparar { gap: 8px; }
+.f4x5 .comparar .titulo { font-size: 30px; }
+.f4x5 .tarjeta { padding: 7px 12px; }
+.f4x5 .tarjeta div { font-size: 13px; }
+.f4x5 .col .valor { font-size: 24px; }
+
+/* ---------- pregunta ---------- */
+.pregunta { display: flex; flex-direction: column; height: 100%; gap: 14px; }
+.pregunta .titulo { font-size: 34px; font-weight: 700; line-height: 1.14; text-wrap: balance; }
+.pregunta .ilus { flex: 1; min-height: 0; position: relative; }
+.pregunta .ilus svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pildora { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 999px; background: var(--blanco);
+  color: var(--azul); font-size: 14px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+.f4x5 .pregunta { gap: 8px; }
+.f4x5 .pregunta .titulo { font-size: 27px; }
+.f4x5 .pildora { padding: 8px 16px; font-size: 12px; }

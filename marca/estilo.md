@@ -129,12 +129,19 @@ con observaciones de Mele, a confirmar cuáles). Se produce con `node motor/apro
   (agregar ambientes, vistas o terminaciones que no tiene). Pedir OK antes de cada generación.
 
 ## Pronunciación (para la voz)
-- (a completar)
+- «PH» → «pe hache» (en `locucion.txt`; el subtítulo dice «PH»). Agregada 2026-12-10.
+- Montos y unidades se escriben como se dicen: «USD 3.900/m²» → «tres mil novecientos dólares el metro». Los
+  números chicos en letras («nueve de cada diez»). El subtítulo usa la grafía normal.
 
 ## Reglas aprendidas
 <!-- El productor anota acá cada corrección tuya, con fecha. Las viejas se tachan, no se borran. -->
 - 2026-11-16: repo creado a partir de motor-contenido. Mismo motor, branding nuevo (no reutilizar Psico Studios).
 - 2026-12-07: dirección vigente Luis María Campos 559. Stock con licencia permitido. Solo fotos de propiedades
   autorizadas y nunca como eje. Se suma el formato de carrusel aprobado del diseñador (`motor/aprobado/`).
+- 2026-12-10: voz de los videos: Mauricio (ElevenLabs, `voz.voice_id` en `marca.json`, eleven_multilingual_v2).
+  En el reel de obra nueva se usó velocidad 1.15 (a 1.0 duraba 48 s; a 1.15, 40 s, y se entiende bien).
+  Regla de pronunciación «PH → pe hache». Reels de datos sin fotos: motion gráfico sobre el mapa real de la Ciudad
+  (`motor/escenas/`), con la fuente chica en cada escena con datos y en el cierre; decir «puede valer más», nunca
+  prometer un valor.
 - 2026-11-16: marca Proyecto Dos cargada desde el manual. Formato de placa ajustado a 2 posteos reales del usuario
   (Poppins, etiqueta con degradado, logo horizontal arriba a la izquierda, botón blanco). Falta que apruebe las pruebas.
