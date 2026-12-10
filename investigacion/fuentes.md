@@ -99,6 +99,7 @@ Web:
 | Marcela Genta (agente en Buenos Aires) | análisis de mercado y tips para compradores y vendedores en IG y TikTok; mucha audiencia | usuario exacto a verificar |
 | Sol Pardo | contenido educativo de real estate | usuario exacto a verificar |
 | Santiago Magnin (YouTube / podcast) | formación para inmobiliarios: captación, ventas | referente del rubro, no del público final |
+| @ataraxia.digital.ar (https://www.instagram.com/ataraxia.digital.ar/) | agencia de marketing digital (no inmobiliaria): **referente de formato, no de datos** | Hace bien: carrusel de ideas en tarjetas tipo carpeta (grilla, dos colores), propuesta de reels con miniatura vertical + una frase de qué se explicaría, y gancho del copy que contrapone lo técnico con lo emocional («no se vende el m², se vende el "quiero vivir ahí"»). Sus imágenes parecen IA/stock: no copiar. Procesado: carrusel del 26/11/2026 → `hallazgos/2026-12-10-ideas-ataraxia-digital.md` |
 | (más, a completar por el usuario) | | |
 
 ## Competencia en los barrios foco — completar
