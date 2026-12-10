@@ -138,6 +138,11 @@ con observaciones de Mele, a confirmar cuáles). Se produce con `node motor/apro
 - 2026-11-16: repo creado a partir de motor-contenido. Mismo motor, branding nuevo (no reutilizar Psico Studios).
 - 2026-12-07: dirección vigente Luis María Campos 559. Stock con licencia permitido. Solo fotos de propiedades
   autorizadas y nunca como eje. Se suma el formato de carrusel aprobado del diseñador (`motor/aprobado/`).
+- 2026-12-10 (auditor): subtítulos todo en Poppins (renglón 2 en Poppins Medium Italic, `fuentes/Poppins-MediumItalic.ttf`,
+  OFL, de google/fonts): `marca.json` → `fuentes.acento` pasa de ~~Montserrat-MediumItalic~~ a Poppins-MediumItalic.
+  Notas de fuente legibles (≈25 px a 1080, color #A9B3C2) y siempre por arriba del 75 % del alto. En 4:5 los
+  subtítulos van más abajo (`subtitulos_pos` 0,745) para no dejar vacío el tercio inferior. El texto en pantalla
+  repite la redacción del guion (nada de sinónimos: «se levantaron», «terreno»).
 - 2026-12-10: voz de los videos: Mauricio (ElevenLabs, `voz.voice_id` en `marca.json`, eleven_multilingual_v2).
   En el reel de obra nueva se usó velocidad 1.15 (a 1.0 duraba 48 s; a 1.15, 40 s, y se entiende bien).
   Regla de pronunciación «PH → pe hache». Reels de datos sin fotos: motion gráfico sobre el mapa real de la Ciudad
