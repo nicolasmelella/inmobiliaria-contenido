@@ -79,7 +79,16 @@ def archivo_marca(m, ruta):
 
 
 def familia_fuente(ruta):
-    """Nombre de familia de un .ttf/.otf (lo que necesita libass para los subtítulos)."""
+    """Nombre de familia de un .ttf/.otf (lo que necesita libass para los subtítulos).
+    Usa el nombre más específico que da fontconfig: para Poppins-MediumItalic.ttf es «Poppins Medium» (con
+    «Poppins» a secas libass elige Poppins Regular y le sintetiza la itálica: sale fina)."""
+    try:
+        import subprocess
+        r = subprocess.run(["fc-query", "-f", "%{family}", str(ruta)], capture_output=True, text=True, timeout=10)
+        if r.returncode == 0 and r.stdout.strip():
+            return r.stdout.strip().split(",")[-1].strip()
+    except Exception:
+        pass
     try:
         from PIL import ImageFont
         return ImageFont.truetype(ruta, 10).getname()[0]

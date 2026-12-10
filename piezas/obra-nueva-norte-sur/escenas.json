@@ -73,7 +73,7 @@
           "color": "naranja",
           "t": 1.8,
           "t_nombre": 1.8,
-          "detalle": "La Boca, Barracas, Parque Patricios, Nueva Pompeya, Villa Soldati, Villa Lugano, Mataderos, Liniers, entre otros",
+          "detalle": "La Boca, Barracas, Parque Patricios, Nueva Pompeya, Villa Soldati, Villa Lugano, Mataderos, Liniers y otros",
           "barrios": [
             "La Boca",
             "Barracas",
@@ -101,7 +101,13 @@
           ]
         }
       ],
-      "nota": "Sur: solo se pintan los barrios que nombra el relevamiento (hay otros).\nFuente: relevamiento Terres, vía Informe Construcción."
+      "nota": "Sur: solo se pintan los barrios que nombra el relevamiento (hay otros).\nFuente: relevamiento Terres, vía Informe Construcción.",
+      "zona": {
+        "9x16": {
+          "c0": "11.5%",
+          "c1": "60.5%"
+        }
+      }
     },
     {
       "id": "foco",
@@ -196,7 +202,7 @@
           "unidad": "/m²",
           "color": "celeste",
           "t": 3.15,
-          "t_nombre": 3.1,
+          "t_nombre": 1.4,
           "paso": 100,
           "dur": 0.5
         },
@@ -208,7 +214,7 @@
           "unidad": "/m²",
           "color": "naranja",
           "t": 7.4,
-          "t_nombre": 7.3,
+          "t_nombre": 1.4,
           "paso": 100,
           "dur": 0.5
         }

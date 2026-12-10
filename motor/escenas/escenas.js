@@ -45,6 +45,9 @@
     <section class="contenido"></section>
     ${E.nota ? `<div class="nota">${rico(E.nota)}</div>` : ''}`;
   const C = raiz.querySelector('.contenido');
+  if (E.zona?.[F]) {  // zona de contenido propia de esta escena: {"9x16": {"c0": "11.5%", "c1": "60.5%"}}
+    for (const [k, v] of Object.entries(E.zona[F])) document.body.style.setProperty('--' + k, v);
+  }
   const b1 = raiz.querySelector('.b1'), b2 = raiz.querySelector('.b2');
   cada(t => {  // el brillo deriva con el tiempo del VIDEO (continuo entre escenas)
     const T = (E.inicio || 0) + t;
@@ -161,7 +164,9 @@
     else if (barrasEl && F === '9x16' && E.leyenda !== 'costado') {  // mapa a todo el ancho, leyenda debajo
       cuerpo.style.flexDirection = 'column';
       barrasEl.classList.add('abajo');
-      w = cw; h = ch - barrasEl.offsetHeight - 14;
+      const disp = ch - barrasEl.offsetHeight - 14;  // la caja toma la silueta de la Ciudad, lo más grande posible
+      w = Math.min(cw, Math.round(disp * asp)); h = Math.round(w / asp);
+      caja.style.alignSelf = 'center';
     }
     else {  // la caja toma la proporción de la Ciudad (sin franjas vacías)
       h = ch; w = Math.round(h * asp);
@@ -216,6 +221,11 @@
       cam = { s, cx: A.cx + (B.cx - A.cx) * p, cy: A.cy + (B.cy - A.cy) * p };
     }, 'inout');
     cada(() => {
+      if (E.encuadre) {  // con cámara: el mapa base siempre cubre toda la caja (sin franjas fuera de la imagen)
+        const s = Math.max(cam.s, w / M.ancho, h / M.alto);
+        const mx = w / (2 * s), my = h / (2 * s);
+        cam = { s, cx: Math.max(mx, Math.min(M.ancho - mx, cam.cx)), cy: Math.max(my, Math.min(M.alto - my, cam.cy)) };
+      }
       const tx = w / 2 - cam.cx * cam.s, ty = h / 2 - cam.cy * cam.s;
       mundo.style.transform = `translate(${tx}px, ${ty}px) scale(${cam.s})`;
       for (const r of rotulos) {  // el rótulo sigue al barrio (centrado en su centro), sin salirse de la caja
@@ -245,7 +255,13 @@
       entra(el.querySelector('.sub'), c.t_nombre ?? tc - .4, { dy: 6 });
       const hueco = el.querySelector('.hueco');  // lugar de la columna (punteado) hasta que crece
       hueco.style.height = alto * c.valor / max + 'px';
-      tw(c.t_nombre ?? tc - .4, .5, p => { hueco.style.borderColor = `rgba(255,255,255,${.3 * p})`; });
+      const tn = c.t_nombre ?? tc - .4;
+      cada(t => {  // estado de carga: borde punteado + brillo que recorre el lugar hasta que crece la columna
+        const p = EASE.out(clamp((t - tn) / .5)), fin = 1 - clamp((t - tc) / .4);
+        hueco.style.borderColor = `rgba(255,255,255,${.3 * p})`;
+        const x = ((t - tn) * 70) % 160 - 30, a = .05 * p * fin, b = .16 * p * fin;
+        hueco.style.background = `linear-gradient(170deg, rgba(255,255,255,${a}) ${x - 25}%, rgba(255,255,255,${b}) ${x}%, rgba(255,255,255,${a}) ${x + 25}%)`;
+      });
       const dc = c.dur ?? .8;
       tw(tc, dc, p => { pilar.style.height = Math.max(3, alto * c.valor / max * p) + 'px'; pilar.style.opacity = p > 0 ? 1 : 0; });
       const suf = c.unidad ? `<small>${esc(c.unidad)}</small>` : '';
