@@ -1,6 +1,6 @@
 # @ladrillo.info
 
-- **Link:** https://www.instagram.com/ladrillo.info/ · **Marca en las piezas:** «Ladrillo.info»
+- **Link:** https://www.instagram.com/ladrillo.info/ · **Web:** https://ladrillo.info/ · **Marca en las piezas:** «Ladrillo.info»
 - **Tipo:** medio / divulgación de datos del mercado inmobiliario (no es inmobiliaria: no compite por captación).
 - **Por qué la seguimos:** convierte informes (Zonaprop Index) en carruseles claros con un dato por barrio.
   Es referencia de **formato** y una vía rápida para enterarnos de qué datos salieron.

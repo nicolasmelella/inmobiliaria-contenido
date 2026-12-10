@@ -90,6 +90,8 @@ Web:
 | Reporte Inmobiliario – nota compartida | https://www.reporteinmobiliario.com/article2512 | procesar con `/material` |
 | Blog de Zonaprop | https://www.zonaprop.com.ar/blog/ | Zonaprop Index mensual y notas de mercado |
 | Ámbito – Mercado inmobiliario | https://www.ambito.com/mercado-inmobiliario-a5130115 | noticias del sector |
+| Informe Construcción (web de @informe_construccion) | https://www.informeconstruccion.com/ | noticias de construcción, mercado inmobiliario y arquitectura. Medio secundario: rastrear el dato hasta la fuente original (CAC, INDEC, Estadística Ciudad, Zonaprop) antes de usarlo. Agregado 2026-12-10, accesible desde la nube |
+| Ladrillo.info (web de @ladrillo.info) | https://ladrillo.info/ | real estate, alquileres y proptech: datos de mercado y análisis. Medio secundario (suele citar el Zonaprop Index): rastrear la fuente original. Ficha: `cuentas/ladrillo-info.md`. Agregado 2026-12-10, accesible desde la nube |
 
 ## Instagram (otras cuentas de referencia)
 | Cuenta | Por qué | Notas |
