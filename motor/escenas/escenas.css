@@ -13,9 +13,10 @@
   --blanco: #FFFFFF; --azul: #27529E; --celeste: #3DAAD2; --naranja: #E89064; --violeta: #7664CA; --arena: #DDC5A2;
   --fondo: #0A1220; --suave: rgba(255,255,255,.66); --linea: rgba(255,255,255,.14);
   --W: 540px; --H: 960px; --m: 28px;
-  --cab: 6.2%; --c0: 13%; --c1: 55%; --nota: 71.5%;
+  --cab: 6.2%; --c0: 13%; --c1: 59.5%; --nota: 70.3%;
 }
-.f4x5 { --H: 675px; --cab: 4.6%; --c0: 13.5%; --c1: 55.5%; --nota: 71%; }
+/* 4:5 (feed): sin interfaz de reels abajo -> contenido más alto; subtítulos al 74,5 % (plan: subtitulos_pos) */
+.f4x5 { --H: 675px; --cab: 4.6%; --c0: 13.5%; --c1: 65%; --nota: 82%; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: var(--W); height: var(--H); overflow: hidden; background: var(--fondo); }
 body { color: var(--blanco); font-family: Poppins, sans-serif; -webkit-font-smoothing: antialiased; }
@@ -35,8 +36,7 @@ em { font-style: normal; color: var(--celeste); }
   padding: 6px 12px; border-radius: 999px; background: linear-gradient(90deg, #5CD6E6 -35%, #1450B8); text-shadow: 0 1px 2px rgba(0,0,0,.25); }
 
 .contenido { position: absolute; left: var(--m); right: var(--m); top: var(--c0); bottom: calc(100% - var(--c1)); display: flex; flex-direction: column; }
-.nota { position: absolute; left: var(--m); right: var(--m); top: var(--nota); font-size: 10px; line-height: 1.45; color: rgba(255,255,255,.58); text-align: center; }
-.f4x5 .nota { font-size: 9px; }
+.nota { position: absolute; left: var(--m); right: var(--m); top: var(--nota); font-size: 12.5px; line-height: 1.4; color: #A9B3C2; text-align: center; text-wrap: balance; }
 
 /* ---------- numero ---------- */
 .numero { display: flex; flex-direction: column; justify-content: center; height: 100%; gap: 14px; }
@@ -45,9 +45,9 @@ em { font-style: normal; color: var(--celeste); }
 .numero .de { font-size: 38px; font-weight: 700; }
 .numero .texto { font-size: 29px; font-weight: 700; line-height: 1.18; max-width: 470px; text-wrap: balance; }
 .f4x5 .numero { gap: 8px; }
-.f4x5 .numero .n { font-size: 118px; }
-.f4x5 .numero .de { font-size: 30px; }
-.f4x5 .numero .texto { font-size: 23px; }
+.f4x5 .numero .n { font-size: 140px; }
+.f4x5 .numero .de { font-size: 32px; }
+.f4x5 .numero .texto { font-size: 25px; }
 
 /* fila de íconos (casas que pasan a ser edificios) */
 .iconos { display: grid; gap: 6px; }
@@ -78,7 +78,17 @@ em { font-style: normal; color: var(--celeste); }
 .fila .pista { display: flex; align-items: center; gap: 6px; }
 .fila .barra { height: 14px; border-radius: 4px; flex: none; }
 .fila .barra.tenue { background: rgba(255,255,255,.34) !important; }
-.fila .val { font-size: 17px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fila .val { min-height: 1.3em; font-size: 17px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* 9:16: mapa a todo el ancho y la leyenda debajo, en dos columnas */
+.barras.abajo { flex: none; flex-direction: row; gap: 18px; justify-content: space-between; }
+.barras.abajo .grupo { flex: 1; }
+.f9x16 .grupo .nombre { font-size: 16px; }
+.f9x16 .grupo .detalle { font-size: 11.5px; }
+.f9x16 .fila { grid-template-columns: 72px 1fr; }
+.f9x16 .fila .et { font-size: 12px; }
+.f9x16 .fila .val { font-size: 19px; }
+.f4x5 .grupo .detalle { font-size: 10.5px; }
+.f4x5 .fila .et { font-size: 11px; }
 .f4x5 .mapa-esc .titulo { font-size: 19px; }
 .f4x5 .barras { gap: 10px; }
 .f4x5 .fila { margin-top: 4px; }

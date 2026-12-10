@@ -14,6 +14,7 @@ Plan (rutas relativas a la carpeta del plan):
   "voz": "trabajo/voz.mp3",                 (opcional)
   "musica": "musica.mp3", "musica_db": -22,   (opcional)
   "subtitulos": "trabajo/subs.ass",         (opcional; se arma para 9:16 y se adapta solo al 4:5)
+  "subtitulos_pos": {"4x5": 0.745},         (opcional: altura del centro de los subtítulos en ese formato, 0 a 1)
   "fuentes": "../fuentes",                  (carpeta con .ttf/.otf para los subtítulos, opcional)
   "escenas": [
     {"src": "img/foto1.jpg", "dur": 3.0, "mov": "acercar", "foco": [0.5, 0.4]},
@@ -194,16 +195,18 @@ def cierre_con_marca(c):
     return c
 
 
-def ass_para_formato(texto, alto_nuevo):
-    """Adapta un .ass hecho para 9:16 a otro alto: mantiene tamaños y escala la posición vertical."""
+def ass_para_formato(texto, alto_nuevo, pos=None):
+    """Adapta un .ass hecho para 9:16 a otro alto: mantiene tamaños y escala la posición vertical.
+    pos (0 a 1): pone el centro de los subtítulos a esa altura en vez de escalar la del 9:16."""
     m = re.search(r"PlayResY:\s*(\d+)", texto)
     alto_viejo = int(m.group(1)) if m else 1920
-    if alto_viejo == alto_nuevo:
+    if alto_viejo == alto_nuevo and pos is None:
         return texto
     k = alto_nuevo / alto_viejo
     texto = re.sub(r"PlayResY:\s*\d+", f"PlayResY: {alto_nuevo}", texto)
     return re.sub(r"\\pos\(([\d.]+),([\d.]+)\)",
-                  lambda mm: f"\\pos({mm.group(1)},{round(float(mm.group(2)) * k)})", texto)
+                  lambda mm: f"\\pos({mm.group(1)},{round(alto_nuevo * pos if pos is not None else float(mm.group(2)) * k)})",
+                  texto)
 
 
 XFADE = {"fundido": "fade", "deslizar": "slideleft", "barrido": "smoothleft", "zoom": "zoomin",
@@ -293,7 +296,8 @@ def render(plan, base, w, h, fps, salida, borrador, tmp):
     if plan.get("subtitulos"):
         alto_real = h * 2 if borrador else h
         ass = tmp / f"subs_{alto_real}.ass"
-        ass.write_text(ass_para_formato((base / plan["subtitulos"]).read_text(encoding="utf-8"), alto_real),
+        pos = (plan.get("subtitulos_pos") or {}).get(FORMATO_DE.get((w, h)))
+        ass.write_text(ass_para_formato((base / plan["subtitulos"]).read_text(encoding="utf-8"), alto_real, pos),
                        encoding="utf-8")
         vf = f"subtitles='{str(ass).replace(':', chr(92) + ':')}'"
         carpeta_fuentes = (base / plan["fuentes"]) if plan.get("fuentes") else RAIZ / "fuentes"

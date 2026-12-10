@@ -158,6 +158,11 @@
     let w, h;
     if (conDato && F === '9x16') { w = cw; h = Math.round(ch * (E.alto_mapa ?? .62)); }
     else if (conDato) { h = ch; w = Math.round(cw * .5); }
+    else if (barrasEl && F === '9x16' && E.leyenda !== 'costado') {  // mapa a todo el ancho, leyenda debajo
+      cuerpo.style.flexDirection = 'column';
+      barrasEl.classList.add('abajo');
+      w = cw; h = ch - barrasEl.offsetHeight - 14;
+    }
     else {  // la caja toma la proporción de la Ciudad (sin franjas vacías)
       h = ch; w = Math.round(h * asp);
       const tope = Math.round(cw * (E.ancho_mapa ?? (F === '9x16' ? .58 : .5)));

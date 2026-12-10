@@ -1,17 +1,38 @@
 {
   "salida": "../../salida/obra-nueva-norte-sur/video.mp4",
-  "formatos": ["9x16", "4x5"],
+  "formatos": [
+    "9x16",
+    "4x5"
+  ],
   "fps": 30,
   "voz": "../../trabajo/obra-nueva-norte-sur/voz.mp3",
   "subtitulos": "../../trabajo/obra-nueva-norte-sur/subs.ass",
+  "subtitulos_pos": {
+    "4x5": 0.745
+  },
   "transicion": "fundido",
   "transicion_dur": 0.3,
   "escenas": [
-    {"src": "../../trabajo/obra-nueva-norte-sur/escenas/{formato}/hook.mp4", "dur": 5.45},
-    {"src": "../../trabajo/obra-nueva-norte-sur/escenas/{formato}/mapa.mp4", "dur": 7.65},
-    {"src": "../../trabajo/obra-nueva-norte-sur/escenas/{formato}/foco.mp4", "dur": 7.1},
-    {"src": "../../trabajo/obra-nueva-norte-sur/escenas/{formato}/porque.mp4", "dur": 10.0},
-    {"src": "../../trabajo/obra-nueva-norte-sur/escenas/{formato}/giro.mp4", "dur": 7.2}
+    {
+      "src": "../../trabajo/obra-nueva-norte-sur/escenas/{formato}/hook.mp4",
+      "dur": 5.45
+    },
+    {
+      "src": "../../trabajo/obra-nueva-norte-sur/escenas/{formato}/mapa.mp4",
+      "dur": 7.65
+    },
+    {
+      "src": "../../trabajo/obra-nueva-norte-sur/escenas/{formato}/foco.mp4",
+      "dur": 7.1
+    },
+    {
+      "src": "../../trabajo/obra-nueva-norte-sur/escenas/{formato}/porque.mp4",
+      "dur": 10.0
+    },
+    {
+      "src": "../../trabajo/obra-nueva-norte-sur/escenas/{formato}/giro.mp4",
+      "dur": 7.2
+    }
   ],
   "cierre": {
     "dur": 3.4,

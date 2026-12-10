@@ -15,7 +15,7 @@
     "principal": "fuentes/Poppins-Bold.ttf",
     "secundaria": "fuentes/Poppins-Regular.ttf",
     "etiqueta": "fuentes/Poppins-Medium.ttf",
-    "acento": "fuentes/Montserrat-MediumItalic.ttf"
+    "acento": "fuentes/Poppins-MediumItalic.ttf"
   },
   "logo": "marca/logo-horizontal-blanco.png",
   "cta": {

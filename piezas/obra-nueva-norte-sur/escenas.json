@@ -15,7 +15,7 @@
       "dur": 5.45,
       "numero": "9",
       "de": "de cada 10",
-      "texto": "edificios nuevos se hicieron donde había una *casa baja*",
+      "texto": "edificios nuevos se levantaron donde antes había una *casa baja*",
       "t_texto": 0.3,
       "iconos": {
         "total": 10,
@@ -26,7 +26,7 @@
         "t_cambio": 2.9,
         "paso_cambio": 0.12
       },
-      "nota": "Edificios nuevos levantados sobre terrenos con casas o locales de hasta 2 pisos (permisos de obra 2016–2025).\nFuente: relevamiento Terres, vía Informe Construcción.",
+      "nota": "Sobre lotes con casas o locales de hasta 2 pisos (permisos 2016–2025).\nFuente: relevamiento Terres, vía Informe Construcción.",
       "t_etiqueta": -1,
       "t_de": -1
     },
@@ -101,7 +101,7 @@
           ]
         }
       ],
-      "nota": "En el mapa, el sur muestra solo los barrios que nombra el relevamiento (hay otros).\nFuente: relevamiento Terres, permisos de obra 2016–2025, vía Informe Construcción."
+      "nota": "Sur: solo se pintan los barrios que nombra el relevamiento (hay otros).\nFuente: relevamiento Terres, vía Informe Construcción."
     },
     {
       "id": "foco",
@@ -174,7 +174,7 @@
           }
         }
       },
-      "nota": "Sobre las casas bajas que había en 2017.\nFuente: relevamiento Terres (permisos de obra), vía Informe Construcción."
+      "nota": "Sobre las casas bajas que había en 2017.\nFuente: relevamiento Terres, vía Informe Construcción."
     },
     {
       "id": "porque",
@@ -195,8 +195,8 @@
           "prefijo": "~USD ",
           "unidad": "/m²",
           "color": "celeste",
-          "t": 4.2,
-          "t_nombre": 2.0,
+          "t": 3.3,
+          "t_nombre": 3.2,
           "paso": 100,
           "dur": 0.7
         },
@@ -208,7 +208,7 @@
           "unidad": "/m²",
           "color": "naranja",
           "t": 7.4,
-          "t_nombre": 2.0,
+          "t_nombre": 7.3,
           "paso": 100,
           "dur": 0.7
         }
@@ -230,7 +230,7 @@
         "texto": "lo que permite|el Código"
       },
       "pildora": {
-        "texto": "Tasala también como lote",
+        "texto": "Tasala también como terreno",
         "t": 3.0
       }
     }
