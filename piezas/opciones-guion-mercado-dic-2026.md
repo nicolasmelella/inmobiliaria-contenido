@@ -115,3 +115,28 @@ Fuentes en pantalla: «Zonaprop Index CABA nov. 2026 (deptos con baja de precio 
 deinmobiliarios (diferencia publicación-cierre, ago. 2026)».
 Lectura nuestra (con matiz al producir): «te deja afuera de las búsquedas». Los datos dicen que 1 de cada 4 bajó y
 que lo vendido se negocia poco; el porqué es interpretación.
+
+---
+
+## Opción 2c: vendedor, con más números y sin nombrar a deinmobiliarios (2026-12-11) ← VIGENTE
+Pedido del usuario: no mencionar a deinmobiliarios y sumar datos. Todo sale de fuentes públicas cargadas en
+`investigacion/datos/mercado.csv` (Zonaprop, Índice M² Real de RE/MAX-UCEMA-Reporte Inmobiliario, Zipcode,
+Colegio de Escribanos). Las fuentes van en pantalla; en la voz, solo cuando suma.
+
+| Tiempo | Voz en off | Pantalla | Fuente |
+|---|---|---|---|
+| 0–3 s | Publicaste tu depto hace dos meses y no te llamó nadie. | «¿Publicaste y no te llama nadie?» | — |
+| 3–10 s | En la Ciudad hay más de ciento trece mil propiedades en venta, y se escrituran unas seis mil ochocientas por mes. | **113.000** en venta · **6.776** escrituras/mes | Zipcode (may. 2026) · Colegio de Escribanos (oct. 2026) |
+| 10–16 s | Uno de cada cuatro deptos tuvo que bajar su precio en los últimos seis meses. | **1 de cada 4** bajó · −5,8 % | Zonaprop, nov. 2026 |
+| 16–23 s | Pero los que sí se venden cierran, en promedio, apenas un 4,75 % debajo de lo que pedían. | Vendidos: **−4,75 %** | Índice M² Real, sept. 2026 |
+| 23–30 s | Los que salen mal publicados, según analistas del mercado, terminan negociando un diez o quince por ciento. | Mal publicados: **−10 a −15 %** | Zipcode (D. Bryn), may. 2026 |
+| 30–37 s | Y el número que importa es el de cierre: un dos ambientes usado se vende a 2.857 dólares el metro en Palermo y a 2.676 en Belgrano. | Cierre 2 amb: Palermo **2.857** · Belgrano **2.676** USD/m² | Índice M² Real, 2026 |
+| 37–44 s | Publicar caro no te da margen: te cuesta meses, y después negociás más. Antes de publicar, pedí una tasación con precios de cierre. | «Caro ≠ margen» → CTA **PEDÍ TU TASACIÓN** | — |
+
+Cuidados:
+- 113.000 (mayo) y 6.776 (octubre) son de meses distintos y de todo tipo de propiedad: no decir «16 por cada venta»
+  como dato; si se usa, es cuenta nuestra aproximada.
+- El 10-15 % es **opinión** de un analista («puede superar»), no un promedio medido: decirlo como «según analistas».
+- Los precios de cierre por barrio son de 2 ambientes usados y la nota no da el mes exacto: «en 2026».
+- «Te cuesta meses» es lectura nuestra: no tenemos un dato público de tiempo de venta. Si Proyecto Dos tiene el suyo,
+  reemplazar por ese número.
