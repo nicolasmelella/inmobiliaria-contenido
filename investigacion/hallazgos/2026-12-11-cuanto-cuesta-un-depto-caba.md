@@ -8,6 +8,7 @@ Zonaprop Index CABA nov. 2026 (PDF). Son **precios publicados**, no de cierre.
 - Unidad media: **mono 40 m² → USD 111.000** · **2 amb 50 m² → USD 132.000** · **3 amb 70 m² → USD 181.000**.
 - Por m²: mono 2.655 · 2 amb 2.529 · 3 amb 2.473 → **el más chico es el más caro por m²**.
 - Barrios: Puerto Madero 6.139 · Palermo 3.495 · Núñez 3.447 … Nueva Pompeya 1.482 · Lugano 1.062 (**~5,8 veces**).
+- Barrios foco: Palermo 3.495 y Núñez 3.447 (≈ +40 % sobre CABA); Corredor Norte 3.232. Belgrano, Recoleta y Colegiales no tienen cifra propia legible en este Index.
 - **1 de cada 4** deptos publicados bajó su precio en los últimos 6 meses, con un **5,8 %** de descuento promedio.
 - Renta bruta 5,69 % anual (17,6 años para recuperar). Lugano y Nueva Pompeya, los mejores para renta según Zonaprop.
 
