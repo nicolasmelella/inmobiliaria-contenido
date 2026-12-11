@@ -94,3 +94,24 @@ pero es el depto modelo de la serie: no cambiarlo por otro barrio. No decir «es
 
 Pendientes antes de producir: OK del usuario a la opción y al CTA; confirmar la fuente de EE.UU. (opción 3);
 datos propios de Proyecto Dos (tiempos de venta, publicación vs. cierre) para sumar una línea «lo que vemos nosotros».
+
+---
+
+## Opción 2b: «Publicaste y no te llama nadie» (SOLO vendedor · reescritura de la 2, 2026-12-11)
+Motivo: la 2 le hablaba a dos públicos y quedaba tibia. El objetivo es captar propietarios: la pieza le habla a **una
+persona** (el dueño que publicó o está por publicar) y su **decisión** (a qué precio salir). Los datos son la prueba,
+no el protagonista.
+
+| Tiempo | Voz en off | Pantalla |
+|---|---|---|
+| 0–3 s | Publicaste tu depto hace dos meses y no te llamó nadie. | «¿Publicaste y no te llama nadie?» |
+| 3–9 s | No sos el único: según Zonaprop, uno de cada cuatro deptos en venta tuvo que bajar el precio en los últimos seis meses. | **1 de cada 4** bajó el precio |
+| 9–17 s | Y los que sí se venden, según deinmobiliarios, cierran apenas un cinco por ciento debajo de lo que pedían. | Vendidos: **−4,8 %** del precio publicado |
+| 17–24 s | O sea: los que se venden no son los que más negocian. Son los que salieron con el precio correcto desde el primer día. | «Se vende el que sale bien publicado» |
+| 24–32 s | Publicar arriba «para tener margen» no te deja margen: te deja afuera de las búsquedas, y terminás bajando igual, con meses perdidos. | ✗ «margen» → meses publicados → baja de precio |
+| 32–38 s | Antes de publicar, o si ya publicaste y no pasa nada, pedí una tasación con datos de cierre, no de avisos. | CTA **PEDÍ TU TASACIÓN** |
+
+Fuentes en pantalla: «Zonaprop Index CABA nov. 2026 (deptos con baja de precio en 6 meses, −5,8 % prom.) ·
+deinmobiliarios (diferencia publicación-cierre, ago. 2026)».
+Lectura nuestra (con matiz al producir): «te deja afuera de las búsquedas». Los datos dicen que 1 de cada 4 bajó y
+que lo vendido se negocia poco; el porqué es interpretación.
