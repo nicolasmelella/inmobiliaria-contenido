@@ -146,6 +146,7 @@ se decide dónde se construye en CABA». Bloques 1 a 11 tal cual, con:
 - [ ] ¿Hay **matiz** (lo que no se sabe, «puede», «según»)? Nada de promesas de valor ni de renta.
 - [ ] ¿El cierre **vuelve al gancho**?
 - [ ] ¿El cierre dice **qué significa para el público** (vendedor, comprador o inversor) y lleva su CTA?
+- [ ] ¿El tono es **informativo y positivo**? Sin miedo, culpa ni dramatismo (`marca/estilo.md` → «Tono»).
 - [ ] ¿Está elegido **el molde** (A historia, B razones, C transformación)? Si es B, ¿se anuncia la cantidad?
 - [ ] ¿Hay **un número fabricado** (cociente o proporción) con su cuenta anotada y fuentes de los dos datos?
 - [ ] ¿Se **descarta la explicación obvia** o se concede la objeción del espectador?

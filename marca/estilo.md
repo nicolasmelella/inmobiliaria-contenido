@@ -109,6 +109,14 @@ con observaciones de Mele, a confirmar cuáles). Se produce con `node motor/apro
 - Palabras que usamos: tasación con datos, acompañamiento, tu propiedad, tu próximo hogar, barrio (por su nombre).
 - Palabras que NO usamos: «imperdible», «oportunidad única», «no te lo pierdas», «espectacular», «divino».
   Nada de urgencia falsa («últimas unidades» si no es cierto).
+- **Enfoque siempre informativo, nunca agresivo ni negativo** (pedido del usuario, 2026-12-11). Explicamos cómo
+  funciona el mercado y qué puede hacer cada uno; no asustamos, no retamos ni señalamos al que lo hizo «mal».
+  - Ganchos con **curiosidad o dato**, no con miedo ni culpa. Sí: «¿Cuánto tarda en reservarse un depto que se
+    vende?». No: «Si el tuyo lleva ocho meses publicado, ya sabés por qué».
+  - Hablar de **lo que funciona**, no de lo que falla. Sí: «Los que se venden suelen salir con un precio cerca del
+    de cierre». No: «Publicar caro te deja afuera», «te cuesta meses», «96 de cada 100 siguen esperando».
+  - Los números se presentan como contexto, no como amenaza; sin dramatizar («una locura», «demencial»).
+  - El CTA es una ayuda, no un rescate: «Si querés saber cuánto vale tu propiedad hoy, te ayudamos con la tasación».
 
 ## Imágenes (actualizado 2026-12-07)
 - **Propias** (`mis-imagenes/`) **o stock con licencia comercial** (`mis-imagenes/stock/`, anotando banco y
