@@ -1,0 +1,41 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Poppins", sans-serif; color: #fff; overflow: hidden; }
+
+    #extras-fondo { position: absolute; inset: 0;
+      background: radial-gradient(120% 70% at 85% 10%, rgba(61,170,210,0.35), rgba(61,170,210,0) 60%), linear-gradient(165deg, #27529e 0%, #122a57 100%); }
+    #extras-tag { position: absolute; left: 132px; top: 560px; padding: 10px 26px; border-radius: 999px; background: #fff; color: #606060;
+      font-size: 28px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+    #extras-titulo { position: absolute; left: 132px; top: 640px; font-size: 104px; font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; }
+    #extras-bajada { position: absolute; left: 132px; top: 770px; font-size: 42px; color: rgba(255,255,255,0.9); }
+    #extras-linea { position: absolute; left: 132px; top: 880px; width: 560px; height: 2px; background: rgba(255,255,255,0.3); transform-origin: 0 50%; }
+    #extras-airbnb { position: absolute; left: 132px; top: 940px; padding: 12px 30px; border-radius: 999px; background: #ddc5a2; color: #122a57;
+      font-size: 34px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+    #extras-texto { position: absolute; left: 132px; top: 1030px; width: 640px; font-size: 42px; line-height: 1.35; color: rgba(255,255,255,0.9); }
+    #extras-texto b { color: #fff; }
+  </style>
+  <div id="root" data-composition-id="extras" data-width="1080" data-height="1920">
+    <div id="extras-contenido" class="clip" data-start="0" data-duration="3.6" data-track-index="0">
+      <div id="extras-fondo"></div>
+      <div id="extras-mueve">
+        <div id="extras-tag">08 · Extras</div>
+        <div id="extras-titulo">Cochera fija</div>
+        <div id="extras-bajada">amplia y de fácil acceso</div>
+        <div id="extras-linea"></div>
+        <div id="extras-airbnb">Apto Airbnb</div>
+        <div id="extras-texto">Para vivir o para invertir<br />en <b>alquiler temporario</b></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#extras-mueve", { x: 380, filter: "blur(18px)" }, { x: 0, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }, 0);
+    tl.fromTo("#extras-tag", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.1);
+    tl.fromTo("#extras-bajada", { opacity: 0, color: "#7f93b8" }, { opacity: 1, color: "rgba(255,255,255,0.9)", duration: 0.3, ease: "power2.out" }, 0.45);
+    tl.fromTo("#extras-linea", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "expo.out" }, 0.6);
+    tl.fromTo("#extras-airbnb", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 0.8);
+    tl.fromTo("#extras-texto", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 1.0);
+    tl.to("#extras-mueve", { opacity: 0, filter: "blur(10px)", scale: 0.96, duration: 0.28, ease: "power2.in" }, 3.30);
+    window.__timelines["extras"] = tl;
+  </script>
+</template>

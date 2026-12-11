@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* Proyecto Dos Realty: paleta del manual (marca/estilo.md) */
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #122a57; }
+      #root { position: relative; width: 100%; height: 100%; font-family: "Poppins", sans-serif; color: #fff; }
+      #marco { position: absolute; inset: 44px; border: 2px solid rgba(255, 255, 255, 0.35); border-radius: 36px; z-index: 20; }
+      #logo-fijo { position: absolute; left: 118px; top: 300px; width: 250px; height: auto; z-index: 21; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="31.2" data-width="1080" data-height="1920">
+      <div id="titulo" data-composition-id="titulo" data-composition-src="compositions/titulo.html" data-start="0.0" data-duration="4.8"
+        data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="living" data-composition-id="living" data-composition-src="compositions/living.html" data-start="4.8" data-duration="2.4"
+        data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="balcon" data-composition-id="balcon" data-composition-src="compositions/balcon.html" data-start="7.2" data-duration="2.4"
+        data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="cocina" data-composition-id="cocina" data-composition-src="compositions/cocina.html" data-start="9.6" data-duration="2.4"
+        data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="dormitorio" data-composition-id="dormitorio" data-composition-src="compositions/dormitorio.html" data-start="12.0" data-duration="2.4"
+        data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="vestidor" data-composition-id="vestidor" data-composition-src="compositions/vestidor.html" data-start="14.4" data-duration="2.4"
+        data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="toilette" data-composition-id="toilette" data-composition-src="compositions/toilette.html" data-start="16.8" data-duration="2.4"
+        data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="pileta" data-composition-id="pileta" data-composition-src="compositions/pileta.html" data-start="19.2" data-duration="3.6"
+        data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="extras" data-composition-id="extras" data-composition-src="compositions/extras.html" data-start="22.8" data-duration="3.6"
+        data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="cierre" data-composition-id="cierre" data-composition-src="compositions/cierre.html" data-start="26.4" data-duration="4.8"
+        data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <img id="logo-fijo" class="clip" src="assets/logo-horizontal-blanco.png" alt="Proyecto Dos Realty"
+        data-start="0" data-duration="26.4" data-track-index="2" />
+      <div id="marco" data-layout-ignore></div>
+      <audio id="musica" class="clip" src="assets/audio/musica.m4a" data-start="0" data-duration="31.2"
+        data-track-index="3" data-volume="0.9" data-fade-out="1.2"></audio>
+      <audio id="whoosh-1" class="clip" src="assets/audio/whoosh.m4a" data-start="4.50" data-duration="0.45" data-track-index="4" data-volume="0.35"></audio>
+      <audio id="whoosh-2" class="clip" src="assets/audio/whoosh.m4a" data-start="6.90" data-duration="0.45" data-track-index="4" data-volume="0.35"></audio>
+      <audio id="whoosh-3" class="clip" src="assets/audio/whoosh.m4a" data-start="9.30" data-duration="0.45" data-track-index="4" data-volume="0.35"></audio>
+      <audio id="whoosh-4" class="clip" src="assets/audio/whoosh.m4a" data-start="11.70" data-duration="0.45" data-track-index="4" data-volume="0.35"></audio>
+      <audio id="whoosh-5" class="clip" src="assets/audio/whoosh.m4a" data-start="14.10" data-duration="0.45" data-track-index="4" data-volume="0.35"></audio>
+      <audio id="whoosh-6" class="clip" src="assets/audio/whoosh.m4a" data-start="16.50" data-duration="0.45" data-track-index="4" data-volume="0.35"></audio>
+      <audio id="whoosh-7" class="clip" src="assets/audio/whoosh.m4a" data-start="18.90" data-duration="0.45" data-track-index="4" data-volume="0.35"></audio>
+      <audio id="whoosh-8" class="clip" src="assets/audio/whoosh.m4a" data-start="22.50" data-duration="0.45" data-track-index="4" data-volume="0.35"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
