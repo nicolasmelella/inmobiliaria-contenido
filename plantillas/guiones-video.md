@@ -1,6 +1,7 @@
 # Plantillas de video (reels, 9:16, 15–45 s)
 
 > Se producen con `/video` (agente `productor`). La estructura base es: gancho en 2 s → problema → dato con fuente → qué hacer → CTA según público. Los CTAs están en `marca/estilo.md` → «Objetivo y estrategia». Estas plantillas son formatos y ganchos de apoyo.
+> Para reels de datos o videos que explican un mercado, seguir además `plantillas/estructura-analisis.md` (esqueleto gancho-contradicción → mecanismo → giro → cierre circular).
 
 Reglas comunes:
 - **Hook en el primer segundo:** texto en pantalla + imagen fuerte.
