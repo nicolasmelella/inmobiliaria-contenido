@@ -1,0 +1,36 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Poppins", sans-serif; color: #fff; overflow: hidden; }
+
+    #cocina-foto { position: absolute; inset: 0; }
+    #cocina-cam { position: absolute; left: 0; top: -96px; height: 2112px; width: 3170px; }
+    #cocina-zoom { position: absolute; inset: 0; }
+    #cocina-img { display: block; height: 2112px; width: auto; }
+    #cocina-velo { position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(8,18,42,0.94) 0%, rgba(18,42,87,0.70) 30%, rgba(18,42,87,0) 55%),
+                  linear-gradient(to bottom, rgba(8,18,42,0.55) 0%, rgba(8,18,42,0) 22%); }
+    #cocina-tag { position: absolute; left: 132px; top: 975px; padding: 10px 26px; border-radius: 999px;
+      background: #fff; color: #606060; font-size: 28px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+    #cocina-texto { position: absolute; left: 132px; top: 1050px; width: 640px; font-size: 60px; font-weight: 700;
+      line-height: 1.15; letter-spacing: -0.01em; text-shadow: 0 2px 18px rgba(0,0,0,0.35); }
+  </style>
+  <div id="root" data-composition-id="cocina" data-width="1080" data-height="1920" data-composition-variables='[{"id": "cocina-tag", "type": "string", "label": "Etiqueta", "default": "03 · Cocina"}, {"id": "cocina-texto", "type": "string", "label": "Texto", "default": "Cocina separada, con ventana al verde"}]'>
+    <div id="cocina-foto" class="clip" data-start="0" data-duration="2.4" data-track-index="0">
+      <div id="cocina-cam"><div id="cocina-zoom"><img id="cocina-img" src="assets/fotos/cocina.jpg" alt="" /></div></div>
+      <div id="cocina-velo"></div>
+      <div id="cocina-tag" data-var-text="cocina-tag">03 · Cocina</div>
+      <div id="cocina-texto">Cocina separada,<br />con ventana al verde</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#cocina-cam", { x: 4, filter: "blur(18px)" }, { x: -376, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }, 0);
+    tl.fromTo("#cocina-cam", { x: -376 }, { x: -752, duration: 1.75, ease: "none", immediateRender: false }, 0.4);
+    tl.fromTo("#cocina-zoom", { scale: 1.05 }, { scale: 1.0, duration: 2.40, ease: "none", transformOrigin: "50% 50%" }, 0);
+    tl.fromTo("#cocina-tag", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 0.25);
+    tl.fromTo("#cocina-texto", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.3);
+    tl.to("#cocina-cam", { x: -1132, filter: "blur(18px)", duration: 0.25, ease: "power3.in" }, 2.15);
+    tl.to(["#cocina-tag", "#cocina-texto"], { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power2.in", stagger: 0.03 }, 2.10);
+    window.__timelines["cocina"] = tl;
+  </script>
+</template>

@@ -1,95 +1,25 @@
 <template>
   <style>
-    #root {
-      position: absolute;
-      inset: 0;
-      font-family: "Poppins", sans-serif;
-      color: #fff;
-    }
-    #cierre-contenido {
-      position: absolute;
-      inset: 0;
-    }
-    #cierre-pregunta {
-      position: absolute;
-      left: 132px;
-      top: 370px;
-      font-size: 60px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-    #cierre-pregunta .w {
-      display: inline-block;
-    }
-    #cierre-precio {
-      position: absolute;
-      left: 128px;
-      top: 480px;
-      font-size: 104px;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: #ddc5a2;
-    }
-    #cierre-expensas {
-      position: absolute;
-      left: 132px;
-      top: 640px;
-      font-size: 40px;
-      color: rgba(255, 255, 255, 0.8);
-    }
-    #cierre-cta {
-      position: absolute;
-      left: 132px;
-      top: 760px;
-      padding: 20px 40px;
-      border-radius: 999px;
-      background: #fff;
-      color: #27529e;
-      font-size: 32px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-    #cierre-whatsapp {
-      position: absolute;
-      left: 132px;
-      top: 890px;
-      font-size: 38px;
-      font-weight: 600;
-    }
-    #cierre-email {
-      position: absolute;
-      left: 132px;
-      top: 950px;
-      font-size: 34px;
-      color: rgba(255, 255, 255, 0.8);
-    }
-    #cierre-logo {
-      position: absolute;
-      left: 118px;
-      top: 1070px;
-      width: 380px;
-      height: auto;
-    }
-    #cierre-pie {
-      position: absolute;
-      left: 132px;
-      top: 1180px;
-      font-size: 28px;
-      color: rgba(255, 255, 255, 0.65);
-    }
+    #root { position: absolute; inset: 0; font-family: "Poppins", sans-serif; color: #fff; overflow: hidden; }
+
+    #cierre-fondo { position: absolute; inset: 0; }
+    #cierre-img { position: absolute; left: 50%; top: 0; height: 1920px; width: auto; margin-left: -1455px; }
+    #cierre-tinte { position: absolute; inset: 0; background: linear-gradient(170deg, rgba(18,42,87,0.80) 0%, rgba(8,8,8,0.92) 70%); }
+    #cierre-pregunta { position: absolute; left: 132px; top: 430px; width: 740px; font-size: 76px; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
+    #cierre-pregunta .w { display: inline-block; }
+    #cierre-pregunta .acento { color: #ddc5a2; }
+    #cierre-cta { position: absolute; left: 132px; top: 820px; padding: 20px 40px; border-radius: 999px; background: #fff; color: #27529e;
+      font-size: 32px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+    #cierre-whatsapp { position: absolute; left: 132px; top: 950px; font-size: 38px; font-weight: 600; }
+    #cierre-email { position: absolute; left: 132px; top: 1010px; font-size: 34px; color: rgba(255,255,255,0.8); }
+    #cierre-logo { position: absolute; left: 118px; top: 1095px; width: 360px; height: auto; }
+    #cierre-pie { position: absolute; left: 132px; top: 1195px; font-size: 28px; color: rgba(255,255,255,0.65); }
   </style>
-  <div
-    id="root"
-    data-composition-id="cierre"
-    data-width="1080"
-    data-height="1920"
-    data-composition-variables='[{"id":"cierre-precio","type":"string","label":"Precio","default":"USD 159.000"},{"id":"cierre-expensas","type":"string","label":"Expensas","default":"Expensas $ 400.000"},{"id":"cierre-cta","type":"string","label":"Botón","default":"Coordinamos tu visita"},{"id":"cierre-whatsapp","type":"string","label":"WhatsApp","default":"WhatsApp +54 9 11 4041-5356"},{"id":"cierre-email","type":"string","label":"Email","default":"info@proyectodos.com.ar"}]'
-  >
-    <div id="cierre-contenido" class="clip" data-start="0" data-duration="3.9" data-track-index="0">
-      <div id="cierre-pregunta"><span class="w">¿Querés</span> <span class="w">conocerlo?</span></div>
-      <div id="cierre-precio" data-var-text="cierre-precio">USD 159.000</div>
-      <div id="cierre-expensas" data-var-text="cierre-expensas">Expensas $ 400.000</div>
+  <div id="root" data-composition-id="cierre" data-width="1080" data-height="1920" data-composition-variables='[{"id": "cierre-cta", "type": "string", "label": "Botón", "default": "Coordinamos tu visita"}, {"id": "cierre-whatsapp", "type": "string", "label": "WhatsApp", "default": "WhatsApp +54 9 11 4041-5356"}, {"id": "cierre-email", "type": "string", "label": "Email", "default": "info@proyectodos.com.ar"}]'>
+    <div id="cierre-contenido" class="clip" data-start="0" data-duration="4.8" data-track-index="0">
+      <div id="cierre-fondo"><img id="cierre-img" src="assets/fotos/balcon-2-fondo.jpg" alt="" /></div>
+      <div id="cierre-tinte"></div>
+      <div id="cierre-pregunta"><span class="w">¿Te</span> <span class="w">gustaría</span> <span class="w">conocer</span> <span class="w">más</span> <span class="w">de</span> <span class="w acento">esta</span> <span class="w acento">propiedad?</span></div>
       <div id="cierre-cta" data-var-text="cierre-cta">Coordinamos tu visita</div>
       <div id="cierre-whatsapp" data-var-text="cierre-whatsapp">WhatsApp +54 9 11 4041-5356</div>
       <div id="cierre-email" data-var-text="cierre-email">info@proyectodos.com.ar</div>
@@ -99,42 +29,11 @@
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo(
-      "#cierre-pregunta .w",
-      { opacity: 0, filter: "blur(6px)" },
-      { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power4.out", stagger: 0.07 },
-      0.1,
-    );
-    tl.fromTo(
-      "#cierre-precio",
-      { opacity: 0, y: 30, filter: "blur(10px)" },
-      { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "expo.out" },
-      0.35,
-    );
-    tl.fromTo(
-      "#cierre-expensas",
-      { opacity: 0 },
-      { opacity: 1, duration: 0.3, ease: "power2.out" },
-      0.7,
-    );
-    tl.fromTo(
-      "#cierre-cta",
-      { opacity: 0, scale: 0.85, transformOrigin: "0% 50%" },
-      { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.4)" },
-      0.95,
-    );
-    tl.fromTo(
-      ["#cierre-whatsapp", "#cierre-email"],
-      { opacity: 0, x: -20 },
-      { opacity: 1, x: 0, duration: 0.4, ease: "expo.out", stagger: 0.08 },
-      1.15,
-    );
-    tl.fromTo(
-      ["#cierre-logo", "#cierre-pie"],
-      { opacity: 0 },
-      { opacity: 1, duration: 0.4, ease: "power2.out", stagger: 0.08 },
-      1.4,
-    );
+    tl.fromTo("#cierre-fondo", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.inOut" }, 0);
+    tl.fromTo("#cierre-pregunta .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power4.out", stagger: 0.08 }, 0.3);
+    tl.fromTo("#cierre-cta", { opacity: 0, scale: 0.85, transformOrigin: "0% 50%" }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.4)" }, 1.05);
+    tl.fromTo(["#cierre-whatsapp", "#cierre-email"], { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out", stagger: 0.08 }, 1.3);
+    tl.fromTo(["#cierre-logo", "#cierre-pie"], { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out", stagger: 0.08 }, 1.55);
     window.__timelines["cierre"] = tl;
   </script>
 </template>
