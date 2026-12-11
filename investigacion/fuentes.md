@@ -35,6 +35,13 @@ pdftotext). Los CSV del CDN (`cdn.buenosaires.gob.ar/datosabiertos/...`) traen l
 `Last-Modified` (`curl -I`). Ojo con iProfesional: muestra la fecha del día en notas viejas (por ejemplo, una de
 2021 aparece con fecha 2026). Hay que confirmar la fecha real dentro de la nota.
 
+**Actualización 2026-12-11 («rotación por barrio»):** no hay **ventas, reservas ni escrituras por barrio** en fuentes
+públicas (Colegio de Escribanos y Estadística Ciudad: solo total CABA). Para **oferta por barrio**: Mudafy, informe
+mensual en PDF (`mudafy.com.ar/prensa/precio-m2-caba-<mes>-<año>.pdf`, cantidad de deptos publicados por barrio, CC BY
+4.0, se baja por curl) y Estadística Ciudad (mapa por rangos). **Demanda por aviso:** Roomix (solo vía notas; sus
+informes mensuales en roomix.ai/roomix-index/informes traen precios, no búsquedas). Falló: blog de Mercado Libre
+(403 con WebFetch). El texto del Informe M² Real de UCEMA (PDF de Illustrator) no trae datos por barrio.
+
 ## ⭐ Precio de CIERRE (lo que de verdad se paga) — la mejor fuente es gratis
 - **Índice M² Real** (RE/MAX Argentina + UCEMA + Reporte Inmobiliario): mensual y público. Precio efectivo de cierre de
   deptos de 1 a 3 ambientes en CABA y brecha con el precio publicado. Clave para vendedores («cuánto se negocia»)
