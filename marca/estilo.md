@@ -160,5 +160,10 @@ con observaciones de Mele, a confirmar cuáles). Se produce con `node motor/apro
   63 s a 1.2 (el máximo de ElevenLabs); se usó 1.2 sin tocar el texto aprobado. Para reels de ~55 s, el guion tiene
   que rondar las 150 palabras (≈2,7 palabras/s a 1.2), no 200. A y B como ejemplo ilustrativo: sello «Ejemplo
   ilustrativo» en pantalla mientras se los muestra y en la nota del cierre.
+- 2026-12-12 (auditor + usuario, v2 del reel «Dos deptos iguales»): recorte de texto aprobado por el usuario; voz a
+  velocidad 1.1 (más natural que 1.2). Sello «Ejemplo ilustrativo» desde que aparecen A y B; el cuadro 0 ya muestra
+  la escena; cierre de marca ~2,5 s y nunca en silencio (música debajo). Música y efectos discretos (whoosh,
+  conteo, clic, acento en el CTA) sincronizados con lo que pasa en pantalla: `motor/sonido.py`, `motor/sonidos.md`.
+  El título en pantalla no repite textual el subtítulo al mismo tiempo: se resalta solo la palabra clave.
 - 2026-11-16: marca Proyecto Dos cargada desde el manual. Formato de placa ajustado a 2 posteos reales del usuario
   (Poppins, etiqueta con degradado, logo horizontal arriba a la izquierda, botón blanco). Falta que apruebe las pruebas.

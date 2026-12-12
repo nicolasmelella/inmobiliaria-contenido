@@ -329,7 +329,7 @@
           <text class="letra" x="${x + vw / 2}" y="${y + vh / 2 + 6}" text-anchor="middle" font-size="17" font-weight="700" fill="#fff" opacity="0">${esc(u.letra)}</text>` : ''}</g>`;
       }
     }
-    const svg = `<svg viewBox="0 0 220 300" preserveAspectRatio="xMidYMid meet">
+    const svg = `<svg viewBox="0 26 220 268" preserveAspectRatio="xMidYMid meet">
       <line x1="4" y1="${suelo}" x2="216" y2="${suelo}" stroke="rgba(255,255,255,.5)" stroke-width="2"/>
       <g class="cuerpo-edif"><rect x="${x0}" y="${techo}" width="${ancho}" height="${suelo - techo}" rx="4" fill="rgba(39,82,158,.22)" stroke="#fff" stroke-width="2.2"/>
         <rect x="${x0 - 6}" y="${techo - 8}" width="${ancho + 12}" height="10" rx="3" fill="rgba(255,255,255,.08)" stroke="#fff" stroke-width="2"/>
@@ -364,6 +364,10 @@
         const tp = u.t_precio ?? -1;
         tw(tp, .2, p => { pr.style.opacity = p; });
         contar(pr, tp, u.dur_precio ?? .6, u.precio, { pre: esc(u.prefijo ?? 'USD '), paso: u.paso, desde: u.desde ?? 0 });
+        if (u.t_resalte != null) {  // el precio late una vez (p. ej. cuando la voz dice «precio de salida»)
+          pr.style.transformOrigin = '0 60%';
+          tw(u.t_resalte, .7, p => { const k = Math.sin(Math.PI * p); pr.style.transform = `scale(${1 + .14 * k})`; pr.style.color = k > .05 ? color(u.color) : ''; }, 'lineal');
+        }
       }
     });
   };

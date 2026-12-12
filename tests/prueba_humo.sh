@@ -149,9 +149,22 @@ EOF
   [ "$(dim "$X/clips/9x16/n.mp4")" = "540,960" ] && [ "$(dim "$X/clips/4x5/p.mp4")" = "540,676" ] || { echo "FALLA escenas"; exit 1; }
   for c in e l k t f; do [ "$(dim "$X/clips/4x5/$c.mp4")" = "540,676" ] || { echo "FALLA escena $c"; exit 1; }; done
   printf '{"salida": "out/v.mp4", "fps": 15, "transicion": "fundido", "transicion_dur": 0.2, "escenas": [{"src": "clips/{formato}/n.mp4", "dur": 1.0}, {"src": "clips/{formato}/c.mp4", "dur": 1.0}, {"src": "clips/{formato}/p.mp4", "dur": 1.0}], "cierre": {"dur": 1.0, "cta": "Pedí tu tasación", "nota": "Fuente: prueba de humo"}}' > "$X/plan.json"
+  # música y efectos: respaldo sintético (sin API) + mezcla con ducking y efectos por tiempo
+  printf '{"musica": {"prompt": "calm", "segundos": 8, "local": "musica"}, "efectos": {"w": {"prompt": "whoosh", "segundos": 1, "local": "whoosh"}, "c": {"prompt": "tic", "segundos": 0.8, "local": "conteo"}, "k": {"prompt": "clic", "segundos": 0.5, "local": "clic"}, "a": {"prompt": "chime", "segundos": 1.5, "local": "acento"}}}' > "$X/sonidos.json"
+  python3 motor/sonido.py catalogo "$X/sonidos.json" --carpeta "$X/sonidos" --local >/dev/null
+  [ -f "$X/sonidos/musica.mp3" ] && [ -f "$X/sonidos/a.mp3" ] || { echo "FALLA sonido.py"; exit 1; }
+  python3 - "$X/plan.json" <<'PY'
+import json, sys
+p = sys.argv[1]; d = json.load(open(p))
+d.update({"voz": "../voz.mp3", "musica": "sonidos/musica.mp3", "musica_db": -14, "musica_ducking": True,
+          "efectos": [{"archivo": "sonidos/w.mp3", "t": 0.0, "db": -3}, {"archivo": "sonidos/c.mp3", "t": 1.2, "db": -12},
+                      {"archivo": "sonidos/k.mp3", "t": 2.1}, {"archivo": "sonidos/a.mp3", "t": 3.0, "db": -5}]})
+json.dump(d, open(p, "w"))
+PY
   python3 motor/armar.py "$X/plan.json" --borrador >/dev/null
   [ "$(dim "$X/out/v_9x16_borrador.mp4")" = "540,960" ] && [ "$(dim "$X/out/v_4x5_borrador.mp4")" = "540,676" ] || { echo "FALLA escenas+armar"; exit 1; }
-  echo "escenas OK (numero, comparar, pregunta, edificio, linea, cifras, tarjetas, frase -> armar 9:16 y 4:5)"
+  ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 "$X/out/v_4x5_borrador.mp4" | grep -q aac || { echo "FALLA música+efectos"; exit 1; }
+  echo "escenas OK (numero, comparar, pregunta, edificio, linea, cifras, tarjetas, frase -> armar 9:16 y 4:5, con música, ducking y efectos)"
   # Mapa de la zona (necesita la red de USIG, salvo que las teselas ya estén en trabajo/cache-mapas)
   printf '{"zona":{"centro":{"lat":-34.591197,"lon":-58.406625},"items":[{"nombre":"x","lat":-34.588556,"lon":-58.410667},{"nombre":"sin ubicar"}]}}' > "$F/mapa.json"
   if python3 motor/mapa.py "$F/mapa.json" --salida "$T/mapa" >/dev/null 2>&1; then

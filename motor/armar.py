@@ -12,7 +12,10 @@ Plan (rutas relativas a la carpeta del plan):
   "formatos": ["9x16", "4x5"],              (opcional; default los dos)
   "fps": 30,
   "voz": "trabajo/voz.mp3",                 (opcional)
-  "musica": "musica.mp3", "musica_db": -22,   (opcional)
+  "musica": "musica.mp3", "musica_db": -22,   (opcional; la música se repite en bucle y cubre también el cierre)
+  "musica_ducking": true,                   (opcional: la música baja sola cuando habla la voz; sidechain)
+  "efectos": [{"archivo": "sonidos/whoosh.mp3", "t": 3.1, "db": -12}, ...]
+                                            (opcional: efectos de sonido en ese segundo del video; ver motor/sonido.py)
   "subtitulos": "trabajo/subs.ass",         (opcional; se arma para 9:16 y se adapta solo al 4:5)
   "subtitulos_pos": {"4x5": 0.745},         (opcional: altura del centro de los subtítulos en ese formato, 0 a 1)
   "fuentes": "../fuentes",                  (carpeta con .ttf/.otf para los subtítulos, opcional)
@@ -123,7 +126,7 @@ def escena_color(color, dur, w, h, fps, out):
 
 def imagen_cierre(c, base, w, h, ruta):
     """Cuadro del cierre (logo + CTA + nota opcional) como PNG transparente, compuesto para ESTE formato.
-    El bloque va centrado, pero nunca termina por debajo del 74 % del alto (zona segura del reel)."""
+    El bloque va centrado; en 9:16 nunca termina por debajo del 74 % del alto (zona segura del reel)."""
     from PIL import Image, ImageDraw
     from placa import cargar_fuente, pildora
     lienzo = Image.new("RGBA", (w, h), (0, 0, 0, 0))
@@ -152,7 +155,8 @@ def imagen_cierre(c, base, w, h, ruta):
         alto_r = round(f_nota.size * 1.45)
         sep_nota = round(w * 0.06)
     bloque = logo.height + sep + alto_cta + sep_nota + alto_r * len(renglones)
-    y0 = min((h - bloque) // 2, round(h * 0.74) - bloque)
+    # reel (9:16): nunca por debajo del 74 % (interfaz de Instagram); feed (4:5, 1:1): centrado
+    y0 = min((h - bloque) // 2, round(h * 0.74) - bloque) if h / w > 1.5 else (h - bloque) // 2
     lienzo.alpha_composite(logo, ((w - logo.width) // 2, y0))
     y = y0 + logo.height + sep
     if cta:
@@ -280,16 +284,29 @@ def render(plan, base, w, h, fps, salida, borrador, tmp):
     entradas = ["-i", str(video_base)]
     filtros, mezcla = [], []
     n = 1
+    ducking = bool(plan.get("voz") and plan.get("musica") and plan.get("musica_ducking"))
     if plan.get("voz"):
         entradas += ["-i", str(base / plan["voz"])]
-        filtros.append(f"[{n}:a]loudnorm=I=-16:TP=-1.5:LRA=11,apad[voz]")
+        filtros.append(f"[{n}:a]loudnorm=I=-16:TP=-1.5:LRA=11,apad" + (",asplit=2[voz][vozsc]" if ducking else "[voz]"))
         mezcla.append("[voz]")
         n += 1
     if plan.get("musica"):
         entradas += ["-stream_loop", "-1", "-i", str(base / plan["musica"])]
-        filtros.append(f"[{n}:a]volume={plan.get('musica_db', -22)}dB,"
-                       f"afade=t=in:d=0.8,afade=t=out:st={max(total - 1.2, 0):.2f}:d=1.2[mus]")
+        filtros.append(f"[{n}:a]aformat=sample_rates=44100:channel_layouts=stereo,volume={plan.get('musica_db', -22)}dB,"
+                       f"afade=t=in:d=0.8,afade=t=out:st={max(total - 1.2, 0):.2f}:d=1.2" + ("[mus0]" if ducking else "[mus]"))
+        if ducking:  # la voz comprime la música (baja unos dB mientras se habla y vuelve en las pausas y el cierre)
+            filtros.append("[vozsc]aformat=sample_rates=44100:channel_layouts=stereo[sc];"
+                           "[mus0][sc]sidechaincompress=threshold=0.03:ratio=4:attack=30:release=600:makeup=1[mus]")
         mezcla.append("[mus]")
+        n += 1
+    for k, ef in enumerate(plan.get("efectos") or []):  # efectos de sonido puntuales
+        if float(ef["t"]) >= total:
+            continue
+        entradas += ["-i", str(base / ef["archivo"])]
+        ms = max(0, round(float(ef["t"]) * 1000))
+        filtros.append(f"[{n}:a]aformat=sample_rates=44100:channel_layouts=stereo,volume={ef.get('db', -12)}dB,"
+                       f"adelay={ms}|{ms},apad[ef{k}]")
+        mezcla.append(f"[ef{k}]")
         n += 1
 
     vf = "null"

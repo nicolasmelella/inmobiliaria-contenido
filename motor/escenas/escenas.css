@@ -16,7 +16,7 @@
   --cab: 6.2%; --c0: 13%; --c1: 59.5%; --nota: 70.3%;
 }
 /* 4:5 (feed): sin interfaz de reels abajo -> contenido más alto; subtítulos al 74,5 % (plan: subtitulos_pos) */
-.f4x5 { --H: 675px; --cab: 4.6%; --c0: 13.5%; --c1: 65%; --nota: 82%; }
+.f4x5 { --H: 675px; --cab: 4.6%; --c0: 13.5%; --c1: 65%; --nota: 85.5%; }  /* nota debajo de los subtítulos de 2 renglones */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: var(--W); height: var(--H); overflow: hidden; background: var(--fondo); }
 body { color: var(--blanco); font-family: Poppins, sans-serif; -webkit-font-smoothing: antialiased; }
@@ -238,12 +238,10 @@ em { font-style: normal; color: var(--celeste); }
 .aviso .cmp { width: 16px; height: 16px; flex: none; padding: 2px; border-radius: 4px; border: 1.5px solid var(--celeste); color: transparent; }
 .aviso .cmp svg { stroke-width: 3.2; }
 .comparador .cap { font-size: 26px; font-weight: 700; line-height: 1.15; max-width: 210px; }
-.f4x5 .tarjetas-esc { flex-direction: row; flex-wrap: wrap; gap: 12px; }
-.f4x5 .tarjetas-esc .lista { flex: 1.2; justify-content: center; }
-.f4x5 .tarjetas-esc .tarjeta div { font-size: 16px; }
-.f4x5 .comparador { flex: 1; flex-direction: column; gap: 8px; height: 100%; }
-.f4x5 .cel { height: auto; flex: 1; max-height: none; }
-.f4x5 .comparador .cap { font-size: 17px; text-align: center; }
+.f4x5 .tarjetas-esc { gap: 10px; }
+.f4x5 .tarjetas-esc .tarjeta div { font-size: 17px; white-space: nowrap; }
+.f4x5 .comparador { gap: 22px; }
+.f4x5 .comparador .cap { font-size: 22px; }
 
 /* ---------- frase ---------- */
 .frase { display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100%; gap: 18px; text-align: center; }
@@ -259,3 +257,12 @@ em { font-style: normal; color: var(--celeste); }
 .f4x5 .frase { gap: 12px; }
 .f4x5 .frase .parte { font-size: 36px; }
 .f4x5 .frase .item { font-size: 16px; padding: 8px 14px; }
+
+/* 9:16: edificio y tarjetas con más presencia (el bloque llena la zona de contenido) */
+.f9x16 .edif .cuerpo { gap: 16px; }
+.f9x16 .unidad-t { padding: 14px 16px; gap: 10px; }
+.f9x16 .unidad-t .letra-u { width: 46px; height: 46px; font-size: 25px; }
+.f9x16 .unidad-t .estado { font-size: 16.5px; }
+.f9x16 .unidad-t .precio { font-size: 32px; }
+.f9x16 .unidad-t .sub { font-size: 14px; }
+.f9x16 .edif .titulo { font-size: 34px; }

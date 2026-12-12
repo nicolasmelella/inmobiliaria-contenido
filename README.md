@@ -57,6 +57,7 @@ mis-imagenes/      tus fotos y videos
 fuentes/           .ttf/.otf de tu marca
 motor/
   voz.py           texto -> voz (ElevenLabs)
+  sonido.py        música de fondo y efectos (ElevenLabs; respaldo sintético con ffmpeg) -> ver sonidos.md
   transcribir.py   voz -> palabras con tiempos (faster-whisper, local y gratis)
   subtitulos.py    guion + tiempos -> subtítulos por frase (renglón 1 MAYÚSCULAS, renglón 2 itálica)
   armar.py         plan.json -> video 9:16 y 4:5 (fotos animadas, clips, cierre con logo y CTA, voz, música)
@@ -95,6 +96,10 @@ python3 motor/armar.py trabajo/plan.json                # final
 - **Reel de datos sin fotos (motion gráfico):** `node motor/escenas/escenas.mjs piezas/<pieza>/escenas.json` y en el
   plan `{"src": "../../trabajo/<nombre>/escenas/{formato}/<id>.mp4", "dur": ...}` (`{formato}` = 9x16 / 4x5).
   Ejemplo: `piezas/obra-nueva-norte-sur/`. El cierre acepta `"nota"` (fuente chica debajo del CTA).
+- **Música y efectos:** `python3 motor/sonido.py catalogo piezas/<pieza>/sonidos.json --carpeta trabajo/<pieza>/sonidos`
+  y en el plan `"musica"`, `"musica_db"`, `"musica_ducking": true` (la música baja sola bajo la voz) y
+  `"efectos": [{"archivo": ..., "t": 3.1, "db": -12}]` (whoosh, conteo, clic, acento en el segundo exacto).
+  Prompts y niveles probados en `motor/sonidos.md`; ejemplo: `piezas/dos-deptos-mismo-edificio/`.
 - **Placa desde un video:** `--video <clip original> --t 3.2`, nunca el video final (trae subtítulos quemados).
 
 ## 6. Subirlo a tu GitHub (opcional, recomendado)
