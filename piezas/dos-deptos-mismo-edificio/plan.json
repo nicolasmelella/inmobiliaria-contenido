@@ -34,7 +34,8 @@
     },
     {
       "src": "../../trabajo/dos-deptos-mismo-edificio/escenas/{formato}/nosotros.mp4",
-      "dur": 6.65
+      "dur": 6.65,
+      "transicion": "corte"
     },
     {
       "src": "../../trabajo/dos-deptos-mismo-edificio/escenas/{formato}/vuelta.mp4",

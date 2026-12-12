@@ -95,7 +95,7 @@
           "prefijo": "~",
           "unidad": " meses",
           "color": "naranja",
-          "t": 10.69,
+          "t": 11.9,
           "t_nombre": 8.81,
           "dur": 0.7,
           "paso": 1
@@ -121,7 +121,7 @@
         "busqueda": "Comparar avisos",
         "filas": 3,
         "marcados": 2,
-        "texto": "El que compra *compara*"
+        "texto": "*Compara*"
       },
       "nota": "Oferta: Estadística Ciudad, 2.º trim. 2026.",
       "stock": {
@@ -143,7 +143,7 @@
           "t": 0.1
         },
         {
-          "texto": "*ventas reales de la zona*",
+          "texto": "*ventas reales*",
           "t": 2.28
         }
       ],
@@ -164,7 +164,7 @@
       "items": [
         {
           "icono": "chart-column",
-          "texto": "Tasación con datos de cierre",
+          "texto": "*Datos de cierre*",
           "t": 1.33
         },
         {
