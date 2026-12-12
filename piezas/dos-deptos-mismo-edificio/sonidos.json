@@ -14,5 +14,5 @@
       "local": "acento"
     }
   },
-  "_nota": "v3: sin música (decisión del usuario). Solo whoosh en los cambios de bloque y campanita al cierre. La API de efectos de ElevenLabs da 401: se usan los sintéticos del motor (campo local)."
+  "_nota": "v4: sin música (decisión del usuario). Whoosh en los cambios de bloque (no antes del cierre) y campanita grave al cierre (audio_cierre a -13 dB). La API de efectos de ElevenLabs da 401: se usan los sintéticos v4 del motor (campo local)."
 }

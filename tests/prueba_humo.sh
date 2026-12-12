@@ -48,6 +48,21 @@ cat > "$T/plan.json" <<'EOF'
 }
 EOF
 
+# Pausas: voz de mentira con 2 silencios internos de 0,7 s -> quedan en 0,3 s (-0,8 s) y se reajustan palabras y plan
+ffmpeg -loglevel error -y -f lavfi -i "aevalsrc='0.3*sin(2*PI*220*t)*lt(mod(t\,1.5)\,0.8)':d=4.2" -ac 1 "$T/voz_pausas.mp3"
+python3 motor/pausas.py acortar "$T/voz_pausas.mp3" "$T/voz_pausas_corta.mp3" | tail -1
+printf '[{"palabra":"a","inicio":0.1,"fin":0.7},{"palabra":"b","inicio":1.6,"fin":2.2},{"palabra":"c","inicio":3.1,"fin":3.7}]' > "$T/pal_pausas.json"
+printf '{"escenas":[{"src":"x","dur":1.5},{"src":"y","dur":2.7}],"efectos":[{"archivo":"w","t":3.0}]}' > "$T/plan_pausas.json"
+python3 motor/pausas.py remapear "$T/voz_pausas_corta.cortes.json" --palabras "$T/pal_pausas.json" --plan "$T/plan_pausas.json" >/dev/null
+python3 - "$T" <<'PY'
+import json, subprocess, sys
+t = sys.argv[1]
+d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f"{t}/voz_pausas_corta.mp3"], capture_output=True, text=True).stdout)
+assert 3.3 < d < 3.5, d
+p = json.load(open(f"{t}/pal_pausas.json")); assert abs(p[2]["inicio"] - 2.3) < 0.05, p
+q = json.load(open(f"{t}/plan_pausas.json")); assert abs(q["escenas"][0]["dur"] - 1.1) < 0.05 and abs(q["efectos"][0]["t"] - 2.2) < 0.05, q
+print(f"pausas OK ({d:.2f} s)")
+PY
 python3 motor/subtitulos.py --guion "$T/guion.txt" --palabras "$T/palabras.json" --salida "$T/subs.ass" --hasta 7.0
 python3 motor/armar.py "$T/plan.json" --borrador --sin-musica
 python3 motor/armar.py "$T/plan.json"

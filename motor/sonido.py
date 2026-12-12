@@ -110,6 +110,32 @@ def _svf_pasabanda(x, fc, q):
     return y
 
 
+def _pasabajos(x, fc, orden=2):
+    """Pasabajos sin fase (por FFT) con la respuesta de un Butterworth de ese orden. x: (n,) o (n, canales)."""
+    import numpy as np
+    n = x.shape[0]
+    f = np.fft.rfftfreq(n, 1 / SR)
+    h = 1 / np.sqrt(1 + (f / fc) ** (2 * orden))
+    return np.fft.irfft(np.fft.rfft(x, axis=0) * (h[:, None] if x.ndim > 1 else h), n=n, axis=0)
+
+
+def _reverb(st, dur=0.45, mezcla=0.18, semilla=5):
+    """Reverb corta (sala chica): convolución con ruido que decae (-60 dB en "dur" s), distinto por canal."""
+    import numpy as np
+    r = np.random.default_rng(semilla)
+    m = int(SR * dur)
+    tt = np.arange(m) / SR
+    caida = np.exp(-6.9 * tt / dur) * np.minimum(1, tt / 0.004)
+    out = np.empty_like(st)
+    for c in range(st.shape[1]):
+        ir = _pasabajos(r.standard_normal(m) * caida, 5000, 1)
+        ir /= np.sqrt((ir ** 2).sum())
+        k = st.shape[0] + m - 1
+        mojado = np.fft.irfft(np.fft.rfft(st[:, c], k) * np.fft.rfft(ir, k), k)[: st.shape[0]]
+        out[:, c] = st[:, c] + mezcla * mojado
+    return out
+
+
 def _eco(st, taps):
     """Reflexiones tempranas (sala chica): taps = [(ms, ganancia), ...]; el canal derecho va levemente corrido."""
     import numpy as np
@@ -172,10 +198,11 @@ def local(tipo, segundos, salida):
     t = np.arange(n) / SR
     rng = np.random.default_rng(7)
     if tipo == "whoosh":  # aire que pasa: ruido con pasabanda que barre de grave a agudo, paneo izq. -> der.
-        pico = 0.58  # el máximo cae al 58 % (se siente que "llega" y se va)
+        pico = 0.72  # asimétrico: sube lento hasta el 72 % y cae rápido (se siente que "llega" y se corta)
         u = t / d
         fc = 260 * (3200 / 260) ** np.clip(u / pico, 0, 1) * np.where(u > pico, 1 - 0.35 * (u - pico) / (1 - pico), 1)
-        env = np.where(u < pico, (u / pico) ** 2.2, np.exp(-(u - pico) / 0.12))
+        sube = np.clip(u / pico, 0, 1)
+        env = np.where(u < pico, sube ** 2.6 * (3 - 2 * sube), np.exp(-(u - pico) / 0.055))
         capas = []
         for c, sem in ((0, 11), (1, 12)):  # ruido distinto por canal = ancho estéreo
             x = np.random.default_rng(sem).standard_normal(n)
@@ -186,7 +213,8 @@ def local(tipo, segundos, salida):
         pan = np.clip(0.15 + 0.7 * u, 0, 1)
         izq = (capas[0] * 0.8 + cuerpo) * env * np.cos(pan * np.pi / 2)
         der = (capas[1] * 0.8 + cuerpo) * env * np.sin(pan * np.pi / 2)
-        _guardar_np(np.stack([izq, der], 1), salida, [(23, 0.22), (41, 0.14)])
+        st = _pasabajos(np.stack([izq, der], 1), 9000, 2)  # sin el siseo de arriba de 9 kHz
+        _guardar_np(st, salida, [(23, 0.22), (41, 0.14)])
     elif tipo in ("clic", "tick"):
         x = _tick(d, 1500, 950, 0.8) if tipo == "clic" else _tick(d, 2300, 1600, 1.1)
         x2 = np.concatenate([np.zeros(int(SR * 0.0007)), x])[:n] * 0.92  # leve desfase: no suena "al medio" seco
@@ -200,7 +228,7 @@ def local(tipo, segundos, salida):
             x[ini:fin] += tk[:fin - ini] * (0.55 + 0.45 * np.exp(-k / 6)) * (1 - 0.6 * ini / n)
             k += 1
         _guardar_np(np.stack([x, np.roll(x, 30) * 0.9], 1), salida, [(19, 0.18)])
-    elif tipo == "acento":  # campanita: dos golpes (do6 y sol6), parciales de campana con su propio decaimiento
+    elif tipo == "acento":  # campanita: dos golpes (do5 y sol5: grave, no suena a notificación), parciales de campana con su propio decaimiento
         def campana(f0, amp, retardo, semilla):
             r = np.random.default_rng(semilla)
             tt = np.maximum(t - retardo, 0)
@@ -213,15 +241,16 @@ def local(tipo, segundos, salida):
                 s += a * np.sin(2 * np.pi * f * tt + r.uniform(0, 6.28)) * np.exp(-tt / tau)
             s += 0.25 * np.sin(2 * np.pi * f0 * 0.5 * tt) * np.exp(-tt / 0.6)  # calidez (octava abajo)
             ataque = np.minimum(1, tt / 0.003)
-            golpe = np.diff(r.standard_normal(n + 1)) * np.exp(-tt / 0.003) * 0.25  # el "toc" del badajo
+            golpe = np.diff(r.standard_normal(n + 1)) * np.exp(-tt / 0.003) * 0.08  # el "toc" del badajo
             return (s * ataque + golpe) * on * amp
-        a1 = campana(1046.5, 1.0, 0.0, 1)
-        a2 = campana(1568.0, 0.8, 0.11, 2)
+        a1 = campana(523.25, 1.0, 0.0, 1)
+        a2 = campana(784.0, 0.8, 0.11, 2)
         izq = a1 * 0.95 + a2 * 0.65
         der = a1 * 0.75 + a2 * 0.95
         fade = np.minimum(1, (d - t) / (0.25 * d))
-        _guardar_np(np.stack([izq * fade, der * fade], 1), salida,
-                    [(47, 0.30), (79, 0.22), (113, 0.16), (167, 0.11), (229, 0.07)])
+        st = _pasabajos(np.stack([izq, der], 1), 7000, 2)  # sin el brillo de "notificación"
+        st = _reverb(st, 0.5, 0.22) * fade[:, None]  # sala corta: cola natural, no eco
+        _guardar_np(st, salida, [(47, 0.20), (79, 0.14), (113, 0.10)])
     elif tipo == "musica":  # cama ambiental: Cmaj9 - Am9 - Fmaj9 - G6, 8 s cada uno, en bucle
         acordes = [[130.81, 196.00, 246.94, 293.66], [110.00, 164.81, 196.00, 246.94],
                    [87.31, 130.81, 164.81, 196.00], [98.00, 146.83, 196.00, 246.94]]
@@ -235,7 +264,7 @@ def local(tipo, segundos, salida):
         return "sintético (ffmpeg)"
     else:
         sys.exit(f"tipo sintético desconocido: {tipo}")
-    return "sintético (numpy v3)"
+    return "sintético (numpy v4)"
 
 
 def main():

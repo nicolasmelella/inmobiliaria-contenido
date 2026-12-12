@@ -29,9 +29,30 @@ ffmpeg -nostats -i video.mp4 -af ebur128=peak=true -f null - 2>&1 | tail -12    
 La prueba de humo (`bash tests/prueba_humo.sh`) verifica 48 kHz, 2 canales y −15,5 a −12,5 LUFS con pico ≤ −1 dBTP.
 
 ## Efectos sintéticos (`motor/sonido.py local ...`)
-Hechos en numpy (sin servicios ni licencias): `whoosh` (ruido con pasabanda que barre 260 Hz → 3,2 kHz, envolvente
-que sube y cae rápido, paneo izq. → der.), `tick` y `clic` (transitorio de ruido + cuerpo con caída de tono),
-`conteo` (ráfaga de ticks), `acento` (campanita de dos golpes con parciales inarmónicos y reflexiones cortas).
+Hechos en numpy (sin servicios ni licencias): `whoosh` (ruido con pasabanda que barre 260 Hz → 3,2 kHz, pasabajos a 9 kHz, envolvente
+asimétrica: sube lento hasta el 72 % y cae rápido, paneo izq. → der.), `tick` y `clic` (transitorio de ruido + cuerpo con caída de tono),
+`conteo` (ráfaga de ticks), `acento` (campanita grave de dos golpes, do5 y sol5, con parciales inarmónicos, pasabajos a 7 kHz y reverb corta: no suena a notificación).
 ```bash
 python3 motor/sonido.py local whoosh --segundos 0.8 --salida trabajo/x/whoosh.mp3
 ```
+
+## Pausas de la voz (`motor/pausas.py`)
+ElevenLabs deja pausas de 0,4–0,6 s entre frases; en un reel suman 2–4 s. Para acortarlas sin regrabar:
+```bash
+python3 motor/voz.py --texto trabajo/locucion.txt --salida trabajo/voz.mp3 --acortar-pausas      # al generar
+python3 motor/pausas.py acortar trabajo/voz_original.mp3 trabajo/voz.mp3 [--max 0.35] [--pausa 0.3]  # una toma ya hecha
+```
+Cada silencio interno de más de `--max` s queda en `--pausa` s (se conserva la mitad al principio y la mitad al
+final, unidas con un fundido cruzado de 15 ms; el principio y el final del audio no se tocan). Silencio = 22 dB por
+debajo del nivel de la voz (percentil 95 del RMS en ventanas de 10 ms; `--umbral` para cambiarlo). Deja
+`<salida>.cortes.json` con cada corte.
+
+**Va antes de Whisper:** después se corre `transcribir.py` sobre la voz corta y los subtítulos salen alineados solos.
+Si el plan o las escenas ya estaban alineados a la voz vieja, `remapear` los corre con los mismos cortes (duración de
+cada escena, `t` de los efectos y todos los `t`/`t_*` de las escenas; los `-1` no se tocan):
+```bash
+python3 motor/pausas.py remapear trabajo/voz.cortes.json --plan piezas/x/plan.json --escenas piezas/x/escenas.json
+```
+Revisá después los efectos que van pegados a un cambio de escena (si el cambio caía dentro de una pausa, se corre
+con ella). Probado en `piezas/dos-deptos-mismo-edificio` (v4): 25 pausas, −3,4 s (55,5 → 52,1 s de voz); los tiempos
+remapeados coinciden con un Whisper nuevo en 14 ms de promedio.

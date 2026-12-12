@@ -3,6 +3,10 @@
 
 Uso:
   python3 motor/voz.py --texto locucion.txt --salida trabajo/voz.mp3 [--voz VOICE_ID] [--modelo eleven_multilingual_v2]
+         [--acortar-pausas [--pausa-max 0.35] [--pausa 0.3]]
+
+--acortar-pausas: deja cada pausa de más de --pausa-max s en --pausa s (motor/pausas.py), ANTES de pasar por Whisper;
+la toma sin tocar queda en <salida>_original.mp3 y los cortes en <salida>.cortes.json.
 
 Necesita ELEVENLABS_API_KEY (y opcionalmente ELEVENLABS_VOICE_ID) en .env.
 El texto de la voz puede diferir del guion en la grafía (ej. siglas escritas como se pronuncian);
@@ -29,6 +33,9 @@ def main():
     ap.add_argument("--estabilidad", type=float, default=0.5)
     ap.add_argument("--similitud", type=float, default=0.75)
     ap.add_argument("--velocidad", type=float, default=g(cargar_marca(), "voz", "velocidad", defecto=1.0))
+    ap.add_argument("--acortar-pausas", action="store_true", help="acorta las pausas largas (ver motor/pausas.py)")
+    ap.add_argument("--pausa-max", type=float, default=0.35)
+    ap.add_argument("--pausa", type=float, default=0.3)
     a = ap.parse_args()
 
     clave = os.environ.get("ELEVENLABS_API_KEY")
@@ -53,6 +60,13 @@ def main():
     Path(a.salida).parent.mkdir(parents=True, exist_ok=True)
     Path(a.salida).write_bytes(audio)
     print(f"OK voz -> {a.salida} ({len(audio)//1024} KB)")
+    if a.acortar_pausas:
+        from pausas import acortar
+        salida = Path(a.salida)
+        original = salida.with_name(salida.stem + "_original" + salida.suffix)
+        original.write_bytes(audio)
+        cortes, ahorro, info = acortar(original, salida, a.pausa_max, a.pausa)
+        print(f"OK pausas: {len(cortes)} acortadas, -{ahorro:.2f} s ({info['duracion_antes']:.2f} -> {info['duracion_despues']:.2f} s)")
 
 
 if __name__ == "__main__":

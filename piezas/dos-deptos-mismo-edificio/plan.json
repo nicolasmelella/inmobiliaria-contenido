@@ -16,28 +16,29 @@
   "escenas": [
     {
       "src": "../../trabajo/dos-deptos-mismo-edificio/escenas/{formato}/edificio.mp4",
-      "dur": 18.85
+      "dur": 17.91
     },
     {
       "src": "../../trabajo/dos-deptos-mismo-edificio/escenas/{formato}/cifras.mp4",
-      "dur": 14.0
+      "dur": 12.91
     },
     {
       "src": "../../trabajo/dos-deptos-mismo-edificio/escenas/{formato}/contexto.mp4",
-      "dur": 4.9,
+      "dur": 4.64,
       "transicion": "corte"
     },
     {
       "src": "../../trabajo/dos-deptos-mismo-edificio/escenas/{formato}/valor.mp4",
-      "dur": 5.65
+      "dur": 5.2,
+      "transicion": "corte"
     },
     {
       "src": "../../trabajo/dos-deptos-mismo-edificio/escenas/{formato}/nosotros.mp4",
-      "dur": 7.1
+      "dur": 6.65
     },
     {
       "src": "../../trabajo/dos-deptos-mismo-edificio/escenas/{formato}/vuelta.mp4",
-      "dur": 4.9
+      "dur": 4.68
     }
   ],
   "cierre": {
@@ -47,38 +48,33 @@
     "ancho_logo": 0.42,
     "nota": [
       "Ejemplo ilustrativo.",
-      "Cierre y brecha: Índice M² Real (RE/MAX, UCEMA, Reporte Inmobiliario), sept. 2026 · Días hasta la reserva: relevamiento de operaciones en CABA, 2026 · Días publicado: Zipcode, oct. 2026 · Oferta: Estadística Ciudad, 2.º trim. 2026."
+      "Cierre y brecha: Índice M² Real (RE/MAX, UCEMA, Reporte Inmobiliario), sept. 2026 · Días hasta la reserva: estimación de operadores del mercado inmobiliario, CABA, nov. 2026 · Días publicado: Zipcode, oct. 2026 · Oferta: Estadística Ciudad, 2.º trim. 2026."
     ]
   },
   "efectos": [
     {
       "archivo": "../../trabajo/dos-deptos-mismo-edificio/sonidos/whoosh.mp3",
-      "t": 18.54,
+      "t": 17.5,
       "db": -9
     },
     {
       "archivo": "../../trabajo/dos-deptos-mismo-edificio/sonidos/whoosh.mp3",
-      "t": 32.54,
+      "t": 30.41,
       "db": -9
     },
     {
       "archivo": "../../trabajo/dos-deptos-mismo-edificio/sonidos/whoosh.mp3",
-      "t": 37.29,
+      "t": 34.91,
       "db": -9
     },
     {
       "archivo": "../../trabajo/dos-deptos-mismo-edificio/sonidos/whoosh.mp3",
-      "t": 43.09,
+      "t": 40.11,
       "db": -9
     },
     {
       "archivo": "../../trabajo/dos-deptos-mismo-edificio/sonidos/whoosh.mp3",
-      "t": 50.19,
-      "db": -9
-    },
-    {
-      "archivo": "../../trabajo/dos-deptos-mismo-edificio/sonidos/whoosh.mp3",
-      "t": 55.09,
+      "t": 46.9,
       "db": -9
     }
   ],
@@ -89,7 +85,7 @@
   },
   "audio_cierre": {
     "efecto": "../../trabajo/dos-deptos-mismo-edificio/sonidos/acento.mp3",
-    "db": -9,
+    "db": -13,
     "antes": 0.1,
     "fundido": 0.5
   }

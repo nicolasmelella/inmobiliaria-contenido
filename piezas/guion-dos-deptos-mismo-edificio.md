@@ -17,9 +17,10 @@
 | 43–50 s | En Proyecto Dos tasamos con datos de cierre y armamos la estrategia de venta desde el primer día. | «Tasación con datos de cierre · Estrategia de venta» |
 | 50–55 s | La diferencia fue el precio de salida. ¿Querés saber cuánto vale el tuyo hoy? | Vuelve el edificio A/B, los precios laten → CTA **PEDÍ TU TASACIÓN** (~2 s, con campanita) |
 
-**Placa de fuentes:** «Ejemplo ilustrativo. Cierre y brecha: Índice M² Real (RE/MAX, UCEMA, Reporte Inmobiliario),
-sept. 2026 · Días hasta la reserva: relevamiento de operaciones en CABA, 2026 · Días publicado: Zipcode, oct. 2026 ·
-Oferta: Estadística Ciudad, 2.º trim. 2026».
+**Placa de fuentes (v4):** «Ejemplo ilustrativo. Cierre y brecha: Índice M² Real (RE/MAX, UCEMA, Reporte
+Inmobiliario), sept. 2026 · Días hasta la reserva: estimación de operadores del mercado inmobiliario, CABA, nov. 2026 ·
+Días publicado: Zipcode, oct. 2026 · Oferta: Estadística Ciudad, 2.º trim. 2026» (~~«relevamiento de operaciones en
+CABA, 2026»~~: es una estimación dicha al pasar, sin metodología, y el operador no se nombra en los reels).
 
 ## Cambios v2 (2026-12-12, aprobados por el usuario)
 Sale «No es un caso aislado», «y cerró apenas un poco debajo de lo que pedía», la frase de precios estables (y su
@@ -41,6 +42,18 @@ Proyecto Dos. Objetivo: ~150–165 palabras, ~48–52 s de voz.
   stock que sube en «récord desde 2015»; «Valor =» en t=0,3; sin título «Precio de salida» en la vuelta;
   MERCADO EN CABA → TASACIÓN en corte seco; en 9:16, edificio + tarjetas ~12 % más grandes y más abajo
   (subtítulos al 65 % del alto).
+
+## Cambios v4 (2026-12-12, correcciones del auditor; el texto hablado NO cambia)
+- Voz: la misma toma v3 con las pausas de más de 0,35 s acortadas a 0,3 s (`motor/pausas.py`): 25 pausas,
+  −3,4 s (55,5 → 52,1 s). Whisper de nuevo sobre la voz corta; escenas, plan y efectos remapeados con los cortes.
+  Total: **54,0 s** (52 s de voz + 2 s de cierre).
+- Sonido: campanita una octava más grave (do5/sol5), golpe más suave, pasabajos 7 kHz y reverb corta, a −13 dB
+  (antes −9); whoosh con pasabajos 9 kHz y envolvente asimétrica; sale el whoosh que quedaba pegado a la campanita.
+- Pantalla: «Reservado» → «Vendido», «En venta» → «Publicado»; los dos precios ya se ven en el cuadro 0 y laten
+  cuando la voz los dice; sin «En la Ciudad» en cifras (el texto del −4,75 % entra con la frase); «*Proyecto Dos*»
+  sin «En»; «Valor =» en t = 0,1; corte seco de «Valor = …» a «Proyecto Dos» (no se enciman); la columna de stock
+  se corre antes de que entre el celular; en 9:16 el edificio y las tarjetas suben (~94 px hasta los subtítulos).
+- Fuente de los ~3 meses: «estimación de operadores del mercado inmobiliario, CABA, nov. 2026» (sin nombre).
 
 ## Cuidados
 - B «sigue esperando una oferta»: no decir «especula», «se equivocó» ni «perdió plata» (tono).

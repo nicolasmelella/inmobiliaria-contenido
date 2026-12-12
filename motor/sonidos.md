@@ -25,12 +25,15 @@ python3 motor/sonido.py efecto --prompt "..." --segundos 1 --salida x.mp3
 ## Respaldo sintético (`"local"`)
 Hecho en el motor (numpy + ffmpeg), sin servicios ni licencias. Desde la v3 (2026-12-12) ya no son senoidales puras:
 - `whoosh`: ruido blanco por dos pasabandas en cascada (filtro de estado variable) cuya frecuencia barre de
-  260 Hz a 3,2 kHz; envolvente que sube despacio hasta el 58 % y cae rápido; capa grave de aire; paneo
-  izquierda → derecha y ruido distinto por canal (ancho estéreo); reflexiones cortas.
+  260 Hz a 3,2 kHz; envolvente asimétrica que sube despacio hasta el 72 % y cae rápido (v4; antes 58 %); capa
+  grave de aire; pasabajos a 9 kHz (v4: sin siseo); paneo izquierda → derecha y ruido distinto por canal (ancho
+  estéreo); reflexiones cortas.
 - `tick` / `clic`: transitorio de ruido pasaaltos de 1–2 ms + cuerpo senoidal con caída de tono (~10 ms) + sub.
 - `conteo`: ráfaga de ticks cada 55 ms que se van apagando, con variación de tono.
-- `acento`: campanita de dos golpes (do6 y sol6) con parciales inarmónicos de campana (1, 2, 2,76, 4,07, 5,4,
-  8,93), cada uno con su propio decaimiento, golpe de badajo, octava grave de calidez y reflexiones de sala chica.
+- `acento`: campanita de dos golpes con parciales inarmónicos de campana (1, 2, 2,76, 4,07, 5,4, 8,93), cada uno
+  con su propio decaimiento, golpe de badajo, octava grave de calidez y reflexiones de sala chica. v4: una octava
+  más grave (do5 523,25 Hz y sol5 784 Hz; antes do6/sol6, sonaba a notificación), golpe 0,08 (antes 0,25),
+  pasabajos a 7 kHz y reverb corta (0,5 s, 22 % de mezcla).
 - `musica`: cama ambiental Cmaj9–Am9–Fmaj9–G6 (ffmpeg). No se usa: suena a relleno.
 Todos salen a 48 kHz estéreo con pico −1 dBFS. Uno suelto: `python3 motor/sonido.py local whoosh --segundos 0.8 --salida x.mp3`.
 
@@ -44,6 +47,13 @@ Todos salen a 48 kHz estéreo con pico −1 dBFS. Uno suelto: `python3 motor/son
 | acento | 2.0 | Gentle warm positive chime accent for a call to action, soft bell and light shimmer, elegant, not loud, short tail |
 
 ## Niveles que funcionaron
+### v4 (2026-12-12, sin música; efectos sintéticos v4; voz con pausas acortadas)
+- `whoosh` 0,8 s a **−9 dB**: su máximo cae a los 0,58 s, así que arranca 0,41 s antes de un fundido (el máximo
+  queda en el medio del fundido de 0,3 s) o 0,55 s antes de un corte seco. **Ningún whoosh antes del cierre**:
+  quedaba pegado a la campanita.
+- `acento` con `"audio_cierre": {"db": -13, "antes": 0.1, "fundido": 0.5}` (antes −9: tapaba). Medido en el
+  reel: momentáneo máx. −19,5 LUFS contra −13,9 LUFS integrados de la voz (≈ 5,6 LU por debajo).
+
 ### v3 (2026-12-12, sin música; efectos sintéticos v3; mezcla normalizada a −14 LUFS)
 - **Sin música** (decisión del usuario): `"sin_musica": true`. Solo whoosh en los cambios de bloque y campanita al cierre.
 - `whoosh` 0,8 s a **−9 dB**, arrancando ~0,31 s antes del cambio de escena (el pico cae en el fundido, en la

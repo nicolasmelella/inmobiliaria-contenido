@@ -56,7 +56,8 @@ marca/estilo.md    tono, qué mostrar, reglas aprendidas
 mis-imagenes/      tus fotos y videos
 fuentes/           .ttf/.otf de tu marca
 motor/
-  voz.py           texto -> voz (ElevenLabs)
+  voz.py           texto -> voz (ElevenLabs); --acortar-pausas deja las pausas de más de 0,35 s en 0,3 s
+  pausas.py        acorta pausas de una voz ya grabada y reajusta palabras/plan/escenas a la voz nueva
   sonido.py        música de fondo y efectos (ElevenLabs; respaldo sintético del motor) -> ver sonidos.md
   transcribir.py   voz -> palabras con tiempos (faster-whisper, local y gratis)
   subtitulos.py    guion + tiempos -> subtítulos por frase (renglón 1 MAYÚSCULAS, renglón 2 itálica)
@@ -80,7 +81,7 @@ trabajo/ salida/   intermedios y entregables (no se suben al repo)
 ```bash
 source .venv/bin/activate
 python3 motor/placa.py --texto "¿Cuánto vale *tu propiedad*? | Tasamos con datos" --imagen mis-imagenes/foto.jpg --salida salida/placas/p1
-python3 motor/voz.py --texto trabajo/locucion.txt --salida trabajo/voz.mp3
+python3 motor/voz.py --texto trabajo/locucion.txt --salida trabajo/voz.mp3 [--acortar-pausas]   # pausas > 0,35 s -> 0,3 s
 python3 motor/transcribir.py trabajo/voz.mp3 trabajo/palabras.json
 python3 motor/subtitulos.py --guion trabajo/guion.txt --palabras trabajo/palabras.json --salida trabajo/subs.ass
 python3 motor/armar.py trabajo/plan.json --borrador     # revisar

@@ -170,5 +170,11 @@ con observaciones de Mele, a confirmar cuáles). Se produce con `node motor/apro
   saturar. Voz a 1.0–1.05 (152 palabras = ~55 s a 1.05). Audio entregado en estéreo 48 kHz, −14 LUFS, pico real
   ≤ −1,5 dBTP (`motor/README.md`). Placa final ~2 s después de la voz, con el acento para que no quede muda.
   Cambio de etiqueta de bloque (p. ej. MERCADO EN CABA → TASACIÓN) en corte seco; nada de centro vacío en pantalla.
+- 2026-12-12 (usuario + auditor, v4 del reel «Dos deptos iguales»): un dato que un operador del mercado dijo al
+  pasar, sin metodología, va en pantalla como «estimación de operadores del mercado inmobiliario, CABA, <mes año>»
+  y **nunca con el nombre del operador** (~~«relevamiento de operaciones en CABA, 2026»~~). Rótulos en pantalla con
+  las palabras del guion («Vendido» / «Publicado», no «Reservado» / «En venta»). Sin whoosh pegado a la campanita
+  del cierre; campanita a −13 dB. Pausas de la voz de más de 0,35 s → 0,3 s (`motor/pausas.py`). En 9:16, ≥ 60 px
+  entre el contenido y los subtítulos.
 - 2026-11-16: marca Proyecto Dos cargada desde el manual. Formato de placa ajustado a 2 posteos reales del usuario
   (Poppins, etiqueta con degradado, logo horizontal arriba a la izquierda, botón blanco). Falta que apruebe las pruebas.

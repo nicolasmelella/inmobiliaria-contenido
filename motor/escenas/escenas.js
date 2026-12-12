@@ -366,7 +366,7 @@
         contar(pr, tp, u.dur_precio ?? .6, u.precio, { pre: esc(u.prefijo ?? 'USD '), paso: u.paso, desde: u.desde ?? 0 });
         if (u.t_resalte != null) {  // el precio late una vez (p. ej. cuando la voz dice «precio de salida»)
           pr.style.transformOrigin = '0 60%';
-          tw(u.t_resalte, .7, p => { const k = Math.sin(Math.PI * p); pr.style.transform = `scale(${1 + .14 * k})`; pr.style.color = k > .05 ? color(u.color) : ''; }, 'lineal');
+          tw(u.t_resalte, .7, p => { const k = Math.sin(Math.PI * p); pr.style.transform = `scale(${1 + (u.escala_resalte ?? .14) * k})`; pr.style.color = k > .05 ? color(u.color) : ''; }, 'lineal');
         }
       }
     });
@@ -448,10 +448,10 @@
         barra.style.height = alto * tope * q + 'px'; fl.style.bottom = alto * tope * q + 4 + 'px';
         fl.style.opacity = p > 0 ? 1 : 0;
       }, 'lineal');
-      if (K) {  // mientras no está el celular, la columna va centrada; cuando entra, se corre a su lugar
+      if (K) {  // mientras no está el celular, la columna va centrada; se corre a su lugar ANTES de que entre (no se pisan)
         const cmp = C.querySelector('.comparador').getBoundingClientRect(), r = st.getBoundingClientRect();
-        const dx = cmp.left + cmp.width / 2 - (r.left + r.width / 2), tk = K.t ?? 1;
-        cada(t => { const q = 1 - EASE.inout(clamp((t - tk + .15) / .55)); st.style.translate = `${dx * q}px 0`; st.style.scale = 1 + .22 * q; });
+        const dx = cmp.left + cmp.width / 2 - (r.left + r.width / 2), tm = S.t_mover ?? (K.t ?? 1) - .6;
+        cada(t => { const q = 1 - EASE.inout(clamp((t - tm) / .55)); st.style.translate = `${dx * q}px 0`; st.style.scale = 1 + .22 * q; });
       }
       if (S.t_brillo != null) tw(S.t_brillo, .7, p => { const k = Math.sin(Math.PI * p); barra.style.boxShadow = `0 0 ${26 * k}px rgba(61,170,210,${.8 * k})`; }, 'lineal');
     }
