@@ -14,8 +14,9 @@ Uso:
   <carpeta>/origen.json con qué se hizo cada uno. Los prompts quedan en el repo (el JSON) para poder regenerarlos;
   los .mp3 no se commitean. Catálogo de prompts: motor/sonidos.md.
 - Si la clave de ElevenLabs no tiene permiso (401: music_generation / sound_generation), el catálogo usa el sonido
-  SINTÉTICO de respaldo del campo "local" (whoosh, conteo, clic, acento, musica), hecho con ffmpeg: discreto,
-  sin licencias de por medio. --local fuerza el respaldo sin llamar a la API.
+  SINTÉTICO de respaldo del campo "local" (whoosh, tick, clic, conteo, acento, musica), hecho en el motor
+  (numpy + ffmpeg): sin licencias de por medio. También: python3 motor/sonido.py local whoosh --segundos 0.9 --salida x.mp3.
+  En el catálogo, --local fuerza el respaldo sin llamar a la API.
 
 Necesita ELEVENLABS_API_KEY (en .env o en el entorno; en la nube la inyecta el proxy).
 """
@@ -72,7 +73,14 @@ def musica(prompt, segundos, salida):
         return "sound-generation (loop)"  # si esto también da 401, el catálogo cae al respaldo sintético
 
 
-# ---------- respaldo sintético (ffmpeg, sin API) ----------
+# ---------- respaldo sintético (numpy + ffmpeg, sin API) ----------
+# Efectos diseñados (no senoidales puras): whoosh de ruido con filtro pasabanda que barre y paneo; tick/clic con
+# transitorio de ruido + cuerpo con caída de tono; conteo = ráfaga de ticks; campanita con parciales inarmónicos
+# de campana, cada uno con su decaimiento, y una reverb corta. Salen a 48 kHz estéreo, pico −1 dBFS: el nivel en
+# el video lo pone "db" en el plan de armar.py. "musica" sigue siendo una cama de acordes con ffmpeg.
+SR = 48000
+
+
 def _ff(filtro, salida, d):
     import subprocess
     Path(salida).parent.mkdir(parents=True, exist_ok=True)
@@ -87,34 +95,147 @@ def _acorde(freqs, d):
     return f"({voces})*min(1,t/1.6)*min(1,({d}-t)/1.6)"
 
 
+def _svf_pasabanda(x, fc, q):
+    """Filtro de estado variable (Chamberlin) con frecuencia de corte que cambia muestra a muestra."""
+    import numpy as np
+    f = 2 * np.sin(np.pi * np.clip(fc, 20, SR / 6) / SR)
+    amort = 1.0 / q
+    y = np.empty_like(x)
+    lp = bp = 0.0
+    for i in range(len(x)):
+        hp = x[i] - lp - amort * bp
+        bp += f[i] * hp
+        lp += f[i] * bp
+        y[i] = bp
+    return y
+
+
+def _eco(st, taps):
+    """Reflexiones tempranas (sala chica): taps = [(ms, ganancia), ...]; el canal derecho va levemente corrido."""
+    import numpy as np
+    out = st.copy()
+    for ms, g in taps:
+        for c, extra in ((0, 0), (1, 0.37)):
+            k = int(SR * (ms + extra * ms * 0.1) / 1000)
+            out[k:, c] += st[:-k or None, 1 - c] * g if k else 0
+    return out
+
+
+def _guardar_np(st, salida, reverb=None):
+    """st: array (n, 2) float. Aplica las reflexiones (reverb = taps de _eco), normaliza a −1 dBFS de pico
+    y guarda mp3 48 kHz estéreo."""
+    import subprocess
+    import tempfile
+    import wave
+    import numpy as np
+    if reverb:
+        st = _eco(st, reverb)
+    st = st / max(np.abs(st).max(), 1e-9) * 10 ** (-1 / 20)
+    Path(salida).parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory() as td:
+        wav = Path(td) / "x.wav"
+        with wave.open(str(wav), "wb") as w:
+            w.setnchannels(2)
+            w.setsampwidth(2)
+            w.setframerate(SR)
+            w.writeframes((st * 32767).astype("<i2").tobytes())
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(wav), "-ar", str(SR), "-ac", "2",
+                        "-c:a", "libmp3lame", "-b:a", "256k", str(salida)], check=True)
+    print(f"OK (sintético) -> {salida}")
+
+
+def _env(n, ataque, caida):
+    """Envolvente exponencial: subida en "ataque" s y caída con constante "caida" s."""
+    import numpy as np
+    t = np.arange(n) / SR
+    return np.minimum(1, t / max(ataque, 1e-4)) * np.exp(-np.maximum(t - ataque, 0) / caida)
+
+
+def _tick(d, f0=1700, f1=1100, brillo=1.0, semilla=1):
+    """Tick/clic corto: transitorio de ruido pasaaltos (1–2 ms) + cuerpo senoidal con caída de tono (~10 ms)."""
+    import numpy as np
+    rng = np.random.default_rng(semilla)
+    n = int(SR * d)
+    t = np.arange(n) / SR
+    ruido = np.diff(rng.standard_normal(n + 1))  # pasaaltos simple
+    trans = ruido * _env(n, 0.0004, 0.0016) * 0.35 * brillo
+    fase = 2 * np.pi * np.cumsum(f1 + (f0 - f1) * np.exp(-t / 0.006)) / SR
+    cuerpo = np.sin(fase) * _env(n, 0.0008, 0.011)
+    sub = np.sin(2 * np.pi * f1 / 2 * t) * _env(n, 0.001, 0.02) * 0.25
+    return trans + cuerpo + sub
+
+
 def local(tipo, segundos, salida):
+    import numpy as np
     d = float(segundos or 1)
-    if tipo == "whoosh":  # ruido rosa filtrado con envolvente: aire que pasa
-        _ff(f"anoisesrc=c=pink:d={d}:a=0.5,highpass=f=350,lowpass=f=3200,"
-            f"afade=t=in:d={d * .45:.2f}:curve=qsin,afade=t=out:st={d * .45:.2f}:d={d * .55:.2f}:curve=qsin,volume=0.7",
-            salida, d)
-    elif tipo == "conteo":  # tics rápidos y apagados
-        _ff(f"aevalsrc='0.35*sin(2*PI*2100*t)*exp(-70*mod(t,0.065))':d={d},lowpass=f=5000,"
-            f"afade=t=out:st={d * .6:.2f}:d={d * .4:.2f}", salida, d)
-    elif tipo == "clic":
-        _ff(f"aevalsrc='0.55*sin(2*PI*1400*t)*exp(-80*t)+0.25*sin(2*PI*2800*t)*exp(-120*t)':d={d}", salida, d)
-    elif tipo == "acento":  # campanita cálida (la mayor) con cola
-        _ff(f"aevalsrc='0.26*sin(2*PI*880*t)*exp(-2.4*t)+0.18*sin(2*PI*1108.7*t)*exp(-2.8*t)+"
-            f"0.14*sin(2*PI*1318.5*t)*exp(-3.2*t)+0.06*sin(2*PI*1760*t)*exp(-4*t)':d={d},"
-            f"aecho=0.8:0.6:60|120:0.25|0.15,afade=t=out:st={d * .7:.2f}:d={d * .3:.2f}", salida, d)
+    n = int(SR * d)
+    t = np.arange(n) / SR
+    rng = np.random.default_rng(7)
+    if tipo == "whoosh":  # aire que pasa: ruido con pasabanda que barre de grave a agudo, paneo izq. -> der.
+        pico = 0.58  # el máximo cae al 58 % (se siente que "llega" y se va)
+        u = t / d
+        fc = 260 * (3200 / 260) ** np.clip(u / pico, 0, 1) * np.where(u > pico, 1 - 0.35 * (u - pico) / (1 - pico), 1)
+        env = np.where(u < pico, (u / pico) ** 2.2, np.exp(-(u - pico) / 0.12))
+        capas = []
+        for c, sem in ((0, 11), (1, 12)):  # ruido distinto por canal = ancho estéreo
+            x = np.random.default_rng(sem).standard_normal(n)
+            capas.append(_svf_pasabanda(_svf_pasabanda(x, fc * (1 + 0.04 * c), 1.4), fc * (1 + 0.04 * c), 1.4))
+        cuerpo = _svf_pasabanda(_svf_pasabanda(rng.standard_normal(n), fc * 0.45, 0.9), fc * 0.45, 0.9)  # aire grave
+        capas = [x / np.abs(x).max() for x in capas]
+        cuerpo = cuerpo / np.abs(cuerpo).max() * 0.55
+        pan = np.clip(0.15 + 0.7 * u, 0, 1)
+        izq = (capas[0] * 0.8 + cuerpo) * env * np.cos(pan * np.pi / 2)
+        der = (capas[1] * 0.8 + cuerpo) * env * np.sin(pan * np.pi / 2)
+        _guardar_np(np.stack([izq, der], 1), salida, [(23, 0.22), (41, 0.14)])
+    elif tipo in ("clic", "tick"):
+        x = _tick(d, 1500, 950, 0.8) if tipo == "clic" else _tick(d, 2300, 1600, 1.1)
+        x2 = np.concatenate([np.zeros(int(SR * 0.0007)), x])[:n] * 0.92  # leve desfase: no suena "al medio" seco
+        _guardar_np(np.stack([x, x2], 1), salida, [(17, 0.18)])
+    elif tipo == "conteo":  # contador que gira: ticks cada ~55 ms que se apagan, con variación de tono
+        x = np.zeros(n)
+        k = 0
+        while (ini := int(SR * k * 0.055)) < n - int(SR * 0.03):
+            tk = _tick(0.04, 2200 + 120 * (k % 3), 1500, 1.0, semilla=k + 3)
+            fin = min(n, ini + len(tk))
+            x[ini:fin] += tk[:fin - ini] * (0.55 + 0.45 * np.exp(-k / 6)) * (1 - 0.6 * ini / n)
+            k += 1
+        _guardar_np(np.stack([x, np.roll(x, 30) * 0.9], 1), salida, [(19, 0.18)])
+    elif tipo == "acento":  # campanita: dos golpes (do6 y sol6), parciales de campana con su propio decaimiento
+        def campana(f0, amp, retardo, semilla):
+            r = np.random.default_rng(semilla)
+            tt = np.maximum(t - retardo, 0)
+            on = (t >= retardo)
+            parciales = [(1.0, 1.0, 1.25), (2.0, 0.45, 0.8), (2.76, 0.32, 0.55), (4.07, 0.18, 0.32),
+                         (5.40, 0.10, 0.22), (8.93, 0.05, 0.12)]
+            s = np.zeros(n)
+            for ratio, a, tau in parciales:
+                f = f0 * ratio * (1 + r.uniform(-0.002, 0.002))
+                s += a * np.sin(2 * np.pi * f * tt + r.uniform(0, 6.28)) * np.exp(-tt / tau)
+            s += 0.25 * np.sin(2 * np.pi * f0 * 0.5 * tt) * np.exp(-tt / 0.6)  # calidez (octava abajo)
+            ataque = np.minimum(1, tt / 0.003)
+            golpe = np.diff(r.standard_normal(n + 1)) * np.exp(-tt / 0.003) * 0.25  # el "toc" del badajo
+            return (s * ataque + golpe) * on * amp
+        a1 = campana(1046.5, 1.0, 0.0, 1)
+        a2 = campana(1568.0, 0.8, 0.11, 2)
+        izq = a1 * 0.95 + a2 * 0.65
+        der = a1 * 0.75 + a2 * 0.95
+        fade = np.minimum(1, (d - t) / (0.25 * d))
+        _guardar_np(np.stack([izq * fade, der * fade], 1), salida,
+                    [(47, 0.30), (79, 0.22), (113, 0.16), (167, 0.11), (229, 0.07)])
     elif tipo == "musica":  # cama ambiental: Cmaj9 - Am9 - Fmaj9 - G6, 8 s cada uno, en bucle
         acordes = [[130.81, 196.00, 246.94, 293.66], [110.00, 164.81, 196.00, 246.94],
                    [87.31, 130.81, 164.81, 196.00], [98.00, 146.83, 196.00, 246.94]]
-        n = max(1, round(d / 8))
-        partes = [f"aevalsrc='{_acorde(acordes[i % 4], 8.6)}':d=8.6[c{i}]" for i in range(n)]
+        m = max(1, round(d / 8))
+        partes = [f"aevalsrc='{_acorde(acordes[i % 4], 8.6)}':d=8.6[c{i}]" for i in range(m)]
         cadena, prev = [], "[c0]"
-        for i in range(1, n):  # cada acorde se funde con el siguiente
+        for i in range(1, m):  # cada acorde se funde con el siguiente
             cadena.append(f"{prev}[c{i}]acrossfade=d=0.6[x{i}]")
             prev = f"[x{i}]"
         _ff(";".join(partes + cadena + [f"{prev}lowpass=f=1800,aecho=0.8:0.7:180|360:0.3|0.2,volume=1.4"]), salida, d)
+        return "sintético (ffmpeg)"
     else:
         sys.exit(f"tipo sintético desconocido: {tipo}")
-    return "sintético (ffmpeg)"
+    return "sintético (numpy v3)"
 
 
 def main():
@@ -130,6 +251,10 @@ def main():
     e.add_argument("--segundos", type=float)
     e.add_argument("--influencia", type=float, default=0.5)
     e.add_argument("--salida", required=True)
+    lo = sub.add_parser("local", help="un efecto sintético sin API")
+    lo.add_argument("tipo", choices=["whoosh", "tick", "clic", "conteo", "acento", "musica"])
+    lo.add_argument("--segundos", type=float, default=1.0)
+    lo.add_argument("--salida", required=True)
     c = sub.add_parser("catalogo")
     c.add_argument("json")
     c.add_argument("--carpeta", required=True)
@@ -139,6 +264,8 @@ def main():
 
     if a.modo == "musica":
         print("endpoint:", musica(a.prompt, a.segundos, a.salida))
+    elif a.modo == "local":
+        print("origen:", local(a.tipo, a.segundos, a.salida))
     elif a.modo == "efecto":
         print("endpoint:", efecto(a.prompt, a.segundos, a.salida, a.influencia))
     else:

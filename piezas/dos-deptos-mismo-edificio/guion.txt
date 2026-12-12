@@ -1,22 +1,19 @@
-# Subtítulos (grafía normal). La voz dice locucion.txt (grafía para pronunciar). Guion aprobado (v2): piezas/guion-dos-deptos-mismo-edificio.md
+# Subtítulos (grafía normal). La voz dice locucion.txt (grafía para pronunciar). Guion aprobado (v3): piezas/guion-dos-deptos-mismo-edificio.md
 Dos departamentos iguales, | en el mismo edificio.
 Uno se vendió. | El otro sigue publicado.
 ¿Qué los diferencia?
-Un ejemplo. El dueño de A | lo publicó a USD 138.000,
+El dueño de A | lo publicó a USD 138.000,
 cerca de lo que se paga | hoy en la zona.
 El de B, a USD 165.000: | el valor que imaginaba.
-A se reservó | a los 3 meses.
-B sigue esperando | una oferta.
 En la Ciudad, lo que se vende | cierra en promedio
 menos de un 5 % debajo | del precio publicado,
 y se reserva | en unos 3 meses.
 El aviso promedio, en cambio, | queda publicado unos 8.
-Hoy hay más departamentos en venta | que nunca desde 2015,
+Hay más oferta | que nunca desde 2015,
 y el que compra | compara.
-Por eso el valor de una propiedad | no lo define lo que uno espera:
-lo definen las ventas reales | de su zona.
+Por eso el valor lo definen | las ventas reales de la zona,
+no lo que uno espera.
 En Proyecto Dos tasamos | con datos de cierre
 y armamos la estrategia de venta | desde el primer día.
-Dos departamentos iguales.
 La diferencia fue | el precio de salida.
 ¿Querés saber cuánto vale | el tuyo hoy?

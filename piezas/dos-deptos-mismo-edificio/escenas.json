@@ -7,22 +7,22 @@
   ],
   "cola": 0.4,
   "etiqueta": "SI PENSÁS VENDER",
-  "_datos": "A y B son un EJEMPLO ILUSTRATIVO (no clientes ni operaciones reales); sus precios se apoyan en el cierre de un 2 amb usado en Belgrano (Índice M² Real 2026: 2.676 USD/m², mercado.csv fila del 2026-12-11). Datos de mercado: investigacion/datos/mercado.csv (filas del 2026-12-11: brecha 4,75 % sept. 2026; 90 días hasta la reserva; 240 días publicado, Zipcode; stock récord desde 2015, Estadística Ciudad). Tiempos (t) en segundos desde el inicio de cada escena, alineados a trabajo/dos-deptos-mismo-edificio/palabras.json (v2: voz a 1.1).",
+  "_datos": "A y B son un EJEMPLO ILUSTRATIVO (no clientes ni operaciones reales); sus precios se apoyan en el cierre de un 2 amb usado en Belgrano (Índice M² Real 2026: 2.676 USD/m², mercado.csv fila del 2026-12-11). Datos de mercado: investigacion/datos/mercado.csv (filas del 2026-12-11: brecha 4,75 % sept. 2026; 90 días hasta la reserva; 240 días publicado, Zipcode; stock récord desde 2015, Estadística Ciudad). Tiempos (t) en segundos desde el inicio de cada escena, alineados a trabajo/dos-deptos-mismo-edificio/palabras.json (v3: voz a 1.05, guion recortado; la línea de tiempo se integró al edificio: el estado Reservado/En venta de las tarjetas).",
   "escenas": [
     {
       "id": "edificio",
       "tipo": "edificio",
-      "dur": 18.8,
+      "dur": 18.85,
       "t_etiqueta": -1,
       "zona": {
         "9x16": {
-          "c0": "11%",
-          "c1": "57%"
+          "c0": "9%",
+          "c1": "60.4%"
         }
       },
       "sello": {
         "texto": "Ejemplo ilustrativo",
-        "t": 0
+        "t": -1
       },
       "edificio": {
         "t": -1,
@@ -37,73 +37,37 @@
           "estado": "Reservado",
           "check": true,
           "t": -1,
-          "t_estado": 1.9,
+          "t_estado": 3.1,
           "precio": 138000,
           "prefijo": "USD ",
           "desde": 100000,
           "paso": 1000,
-          "t_precio": 9.3,
+          "t_precio": 8.7,
           "dur_precio": 0.6,
           "sub": "cerca de lo que se paga hoy en la zona",
-          "t_sub": 11.9
+          "t_sub": 11.5
         },
         {
           "letra": "B",
           "color": "naranja",
           "estado": "En venta",
           "t": -1,
-          "t_estado": 2.3,
+          "t_estado": 4.4,
           "precio": 165000,
           "prefijo": "USD ",
           "desde": 100000,
           "paso": 1000,
-          "t_precio": 14.8,
+          "t_precio": 14.5,
           "dur_precio": 0.6,
           "sub": "el valor que imaginaba",
-          "t_sub": 17.0
-        }
-      ]
-    },
-    {
-      "id": "linea",
-      "tipo": "linea",
-      "dur": 4.4,
-      "t_etiqueta": -1,
-      "sello": {
-        "texto": "Ejemplo ilustrativo",
-        "t": -1
-      },
-      "meses": 6,
-      "eje": "meses publicado",
-      "filas": [
-        {
-          "letra": "A",
-          "color": "celeste",
-          "hasta": 3,
-          "t": 0.1,
-          "dur": 1.05,
-          "estado": {
-            "texto": "Reservado · mes 3",
-            "check": true,
-            "t": 1.2
-          }
-        },
-        {
-          "letra": "B",
-          "color": "naranja",
-          "t": 0.1,
-          "dur": 2.1,
-          "estado": {
-            "texto": "sigue esperando una oferta",
-            "t": 2.2
-          }
+          "t_sub": 17.1
         }
       ]
     },
     {
       "id": "cifras",
       "tipo": "cifras",
-      "dur": 12.7,
+      "dur": 14.0,
       "etiqueta": "MERCADO EN CABA",
       "titulo": "En la Ciudad",
       "t_titulo": 0.2,
@@ -112,7 +76,7 @@
         "dec": 2,
         "prefijo": "−",
         "unidad": " %",
-        "t": 2.9,
+        "t": 3.0,
         "dur": 0.6,
         "t_texto": 1.5,
         "texto": "lo que se vende cierra, en promedio, *debajo del precio publicado*"
@@ -124,8 +88,8 @@
           "prefijo": "~",
           "unidad": " meses",
           "color": "celeste",
-          "t": 7.3,
-          "t_nombre": 6.8,
+          "t": 7.9,
+          "t_nombre": 7.3,
           "dur": 0.6,
           "paso": 1
         },
@@ -135,8 +99,8 @@
           "prefijo": "~",
           "unidad": " meses",
           "color": "naranja",
-          "t": 11.2,
-          "t_nombre": 9.2,
+          "t": 11.5,
+          "t_nombre": 9.45,
           "dur": 0.7,
           "paso": 1
         }
@@ -146,45 +110,52 @@
     {
       "id": "contexto",
       "tipo": "tarjetas",
-      "dur": 5.5,
+      "dur": 4.9,
       "etiqueta": "MERCADO EN CABA",
       "tarjetas": [
         {
           "icono": "edificio",
           "texto": "Oferta: *récord desde 2015*",
-          "t": 0.2
+          "t": 0.1
         }
       ],
       "celular": {
-        "t": 3.9,
-        "t_texto": 4.3,
+        "t": 2.55,
+        "t_texto": 3.45,
         "busqueda": "Comparar avisos",
         "filas": 3,
         "marcados": 2,
         "texto": "El que compra *compara*"
       },
-      "nota": "Oferta: Estadística Ciudad, 2.º trim. 2026."
+      "nota": "Oferta: Estadística Ciudad, 2.º trim. 2026.",
+      "stock": {
+        "t": 0.5,
+        "dur": 1.5,
+        "t_brillo": 1.85,
+        "texto": "Departamentos\nen venta"
+      }
     },
     {
       "id": "valor",
       "tipo": "frase",
-      "dur": 6.9,
+      "dur": 5.65,
       "etiqueta": "TASACIÓN",
       "partes": [
         {
           "texto": "Valor =",
-          "t": 1.0
+          "t": 0.3
         },
         {
-          "texto": "*ventas reales de tu zona*",
-          "t": 4.7
+          "texto": "*ventas reales de la zona*",
+          "t": 2.5
         }
-      ]
+      ],
+      "t_etiqueta": -1
     },
     {
       "id": "nosotros",
       "tipo": "frase",
-      "dur": 5.5,
+      "dur": 7.1,
       "etiqueta": "",
       "partes": [
         {
@@ -202,27 +173,25 @@
         {
           "icono": "route",
           "texto": "Estrategia de venta",
-          "t": 3.6
+          "t": 3.5
         }
       ]
     },
     {
       "id": "vuelta",
       "tipo": "edificio",
-      "dur": 6.8,
+      "dur": 4.9,
       "t_etiqueta": -1,
       "zona": {
         "9x16": {
-          "c0": "11%",
-          "c1": "57%"
+          "c0": "9%",
+          "c1": "60.4%"
         }
       },
       "sello": {
         "texto": "Ejemplo ilustrativo",
         "t": -1
       },
-      "titulo": "*Precio de salida*",
-      "t_titulo": 3.1,
       "edificio": {
         "t": -1,
         "t_unidades": -1,
@@ -238,7 +207,7 @@
           "t": -1,
           "precio": 138000,
           "prefijo": "USD ",
-          "t_resalte": 3.3
+          "t_resalte": 1.3
         },
         {
           "letra": "B",
@@ -247,7 +216,7 @@
           "t": -1,
           "precio": 165000,
           "prefijo": "USD ",
-          "t_resalte": 3.45
+          "t_resalte": 1.45
         }
       ]
     }

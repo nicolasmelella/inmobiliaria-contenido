@@ -57,7 +57,7 @@ mis-imagenes/      tus fotos y videos
 fuentes/           .ttf/.otf de tu marca
 motor/
   voz.py           texto -> voz (ElevenLabs)
-  sonido.py        música de fondo y efectos (ElevenLabs; respaldo sintético con ffmpeg) -> ver sonidos.md
+  sonido.py        música de fondo y efectos (ElevenLabs; respaldo sintético del motor) -> ver sonidos.md
   transcribir.py   voz -> palabras con tiempos (faster-whisper, local y gratis)
   subtitulos.py    guion + tiempos -> subtítulos por frase (renglón 1 MAYÚSCULAS, renglón 2 itálica)
   armar.py         plan.json -> video 9:16 y 4:5 (fotos animadas, clips, cierre con logo y CTA, voz, música)
@@ -99,7 +99,11 @@ python3 motor/armar.py trabajo/plan.json                # final
 - **Música y efectos:** `python3 motor/sonido.py catalogo piezas/<pieza>/sonidos.json --carpeta trabajo/<pieza>/sonidos`
   y en el plan `"musica"`, `"musica_db"`, `"musica_ducking": true` (la música baja sola bajo la voz) y
   `"efectos": [{"archivo": ..., "t": 3.1, "db": -12}]` (whoosh, conteo, clic, acento en el segundo exacto).
-  Prompts y niveles probados en `motor/sonidos.md`; ejemplo: `piezas/dos-deptos-mismo-edificio/`.
+  **Sin música:** `"sin_musica": true` en el plan o `--sin-musica` (queda voz + efectos). **Cierre:**
+  `"audio_cierre": {"efecto": ..., "db": -9, "antes": 0.1, "fundido": 0.5}` (acento que cubre la placa final y
+  fundido de toda la mezcla). El audio sale siempre **AAC estéreo 48 kHz**, normalizado a **−14 LUFS / −1,5 dBTP**
+  (`"loudness"`). Detalle en `motor/README.md`; prompts y niveles en `motor/sonidos.md`; ejemplo:
+  `piezas/dos-deptos-mismo-edificio/`.
 - **Placa desde un video:** `--video <clip original> --t 3.2`, nunca el video final (trae subtítulos quemados).
 
 ## 6. Subirlo a tu GitHub (opcional, recomendado)

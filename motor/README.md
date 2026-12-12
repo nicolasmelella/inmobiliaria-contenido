@@ -1,0 +1,37 @@
+# Motor — notas técnicas
+
+El panorama general (qué hace cada script y el flujo completo) está en el `README.md` de la raíz. Acá van los
+detalles que no entran ahí.
+
+## Audio de `armar.py`
+
+La mezcla se hace aparte (`mezclar_audio`) y después se le pega al video:
+
+1. **Voz** (`"voz"`): loudnorm a −16 LUFS, pasada a estéreo 48 kHz.
+2. **Música** (opcional, `"musica"`, `"musica_db"`, `"musica_ducking"`, `"musica_cierre"`). Para armar **sin
+   música** (voz + efectos): `"sin_musica": true` en el plan, `"musica": null`, o `python3 motor/armar.py plan.json --sin-musica`.
+3. **Efectos** (`"efectos": [{"archivo", "t", "db"}]`): cada uno en su segundo, con su ganancia. Los sintéticos de
+   `motor/sonido.py` salen con pico −1 dBFS, así que `db` es directamente cuánto por debajo del fondo de escala
+   quedan antes de la normalización final (niveles probados en `motor/sonidos.md`).
+4. **Cierre** (`"audio_cierre"`, opcional): `{"efecto": "sonidos/acento.mp3", "db": -9, "antes": 0.1, "fundido": 0.5}`.
+   El efecto entra `antes` segundos antes de la placa de cierre (su cola la cubre: no queda muda) y toda la mezcla
+   hace un fundido de `fundido` segundos al final (no termina en un corte de audio). Funciona con o sin música.
+5. **Normalización final** (`"loudness"`, default `{"lufs": -14, "tp": -1.5, "lra": 11}`; `false` = no): loudnorm en
+   dos pasadas (mide y aplica lineal si puede), vuelta a 48 kHz con soxr y un limitador de seguridad 0,3 dB por debajo
+   del pico real pedido. Resultado típico: −14 LUFS integrado, pico real ≈ −1,6 dBTP.
+6. **Salida:** AAC 192 kb/s, **estéreo, 48 kHz** siempre (antes salía mono a 96 kHz).
+
+Medir un video terminado:
+```bash
+ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate,channels -of csv=p=0 video.mp4
+ffmpeg -nostats -i video.mp4 -af ebur128=peak=true -f null - 2>&1 | tail -12     # I (LUFS) y True peak
+```
+La prueba de humo (`bash tests/prueba_humo.sh`) verifica 48 kHz, 2 canales y −15,5 a −12,5 LUFS con pico ≤ −1 dBTP.
+
+## Efectos sintéticos (`motor/sonido.py local ...`)
+Hechos en numpy (sin servicios ni licencias): `whoosh` (ruido con pasabanda que barre 260 Hz → 3,2 kHz, envolvente
+que sube y cae rápido, paneo izq. → der.), `tick` y `clic` (transitorio de ruido + cuerpo con caída de tono),
+`conteo` (ráfaga de ticks), `acento` (campanita de dos golpes con parciales inarmónicos y reflexiones cortas).
+```bash
+python3 motor/sonido.py local whoosh --segundos 0.8 --salida trabajo/x/whoosh.mp3
+```

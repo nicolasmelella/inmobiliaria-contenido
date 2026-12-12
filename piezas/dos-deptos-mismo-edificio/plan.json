@@ -8,6 +8,7 @@
   "voz": "../../trabajo/dos-deptos-mismo-edificio/voz.mp3",
   "subtitulos": "../../trabajo/dos-deptos-mismo-edificio/subs.ass",
   "subtitulos_pos": {
+    "9x16": 0.65,
     "4x5": 0.745
   },
   "transicion": "fundido",
@@ -15,35 +16,32 @@
   "escenas": [
     {
       "src": "../../trabajo/dos-deptos-mismo-edificio/escenas/{formato}/edificio.mp4",
-      "dur": 18.8
-    },
-    {
-      "src": "../../trabajo/dos-deptos-mismo-edificio/escenas/{formato}/linea.mp4",
-      "dur": 4.4
+      "dur": 18.85
     },
     {
       "src": "../../trabajo/dos-deptos-mismo-edificio/escenas/{formato}/cifras.mp4",
-      "dur": 12.7
+      "dur": 14.0
     },
     {
       "src": "../../trabajo/dos-deptos-mismo-edificio/escenas/{formato}/contexto.mp4",
-      "dur": 5.5
+      "dur": 4.9,
+      "transicion": "corte"
     },
     {
       "src": "../../trabajo/dos-deptos-mismo-edificio/escenas/{formato}/valor.mp4",
-      "dur": 6.9
+      "dur": 5.65
     },
     {
       "src": "../../trabajo/dos-deptos-mismo-edificio/escenas/{formato}/nosotros.mp4",
-      "dur": 5.5
+      "dur": 7.1
     },
     {
       "src": "../../trabajo/dos-deptos-mismo-edificio/escenas/{formato}/vuelta.mp4",
-      "dur": 6.8
+      "dur": 4.9
     }
   ],
   "cierre": {
-    "dur": 2.5,
+    "dur": 2.0,
     "cta": "PEDÍ TU TASACIÓN",
     "logo": "../../marca/logo.png",
     "ancho_logo": 0.42,
@@ -52,109 +50,47 @@
       "Cierre y brecha: Índice M² Real (RE/MAX, UCEMA, Reporte Inmobiliario), sept. 2026 · Días hasta la reserva: relevamiento de operaciones en CABA, 2026 · Días publicado: Zipcode, oct. 2026 · Oferta: Estadística Ciudad, 2.º trim. 2026."
     ]
   },
-  "musica": "../../trabajo/dos-deptos-mismo-edificio/sonidos/musica.mp3",
-  "musica_db": -14,
-  "musica_ducking": true,
   "efectos": [
     {
       "archivo": "../../trabajo/dos-deptos-mismo-edificio/sonidos/whoosh.mp3",
-      "t": 0.0,
-      "db": -3
-    },
-    {
-      "archivo": "../../trabajo/dos-deptos-mismo-edificio/sonidos/clic.mp3",
-      "t": 1.9,
-      "db": -14
-    },
-    {
-      "archivo": "../../trabajo/dos-deptos-mismo-edificio/sonidos/clic.mp3",
-      "t": 2.3,
-      "db": -14
-    },
-    {
-      "archivo": "../../trabajo/dos-deptos-mismo-edificio/sonidos/conteo.mp3",
-      "t": 9.3,
-      "db": -12
-    },
-    {
-      "archivo": "../../trabajo/dos-deptos-mismo-edificio/sonidos/conteo.mp3",
-      "t": 14.8,
-      "db": -12
+      "t": 18.54,
+      "db": -9
     },
     {
       "archivo": "../../trabajo/dos-deptos-mismo-edificio/sonidos/whoosh.mp3",
-      "t": 18.5,
-      "db": -3
-    },
-    {
-      "archivo": "../../trabajo/dos-deptos-mismo-edificio/sonidos/clic.mp3",
-      "t": 20.0,
-      "db": -14
+      "t": 32.54,
+      "db": -9
     },
     {
       "archivo": "../../trabajo/dos-deptos-mismo-edificio/sonidos/whoosh.mp3",
-      "t": 22.9,
-      "db": -3
-    },
-    {
-      "archivo": "../../trabajo/dos-deptos-mismo-edificio/sonidos/conteo.mp3",
-      "t": 26.1,
-      "db": -12
-    },
-    {
-      "archivo": "../../trabajo/dos-deptos-mismo-edificio/sonidos/conteo.mp3",
-      "t": 30.5,
-      "db": -12
-    },
-    {
-      "archivo": "../../trabajo/dos-deptos-mismo-edificio/sonidos/conteo.mp3",
-      "t": 34.4,
-      "db": -12
+      "t": 37.29,
+      "db": -9
     },
     {
       "archivo": "../../trabajo/dos-deptos-mismo-edificio/sonidos/whoosh.mp3",
-      "t": 35.6,
-      "db": -3
-    },
-    {
-      "archivo": "../../trabajo/dos-deptos-mismo-edificio/sonidos/clic.mp3",
-      "t": 40.2,
-      "db": -14
+      "t": 43.09,
+      "db": -9
     },
     {
       "archivo": "../../trabajo/dos-deptos-mismo-edificio/sonidos/whoosh.mp3",
-      "t": 41.1,
-      "db": -3
+      "t": 50.19,
+      "db": -9
     },
     {
       "archivo": "../../trabajo/dos-deptos-mismo-edificio/sonidos/whoosh.mp3",
-      "t": 48.0,
-      "db": -3
-    },
-    {
-      "archivo": "../../trabajo/dos-deptos-mismo-edificio/sonidos/clic.mp3",
-      "t": 49.8,
-      "db": -14
-    },
-    {
-      "archivo": "../../trabajo/dos-deptos-mismo-edificio/sonidos/clic.mp3",
-      "t": 51.9,
-      "db": -14
-    },
-    {
-      "archivo": "../../trabajo/dos-deptos-mismo-edificio/sonidos/whoosh.mp3",
-      "t": 53.5,
-      "db": -3
-    },
-    {
-      "archivo": "../../trabajo/dos-deptos-mismo-edificio/sonidos/clic.mp3",
-      "t": 57.1,
-      "db": -14
-    },
-    {
-      "archivo": "../../trabajo/dos-deptos-mismo-edificio/sonidos/acento.mp3",
-      "t": 60.6,
-      "db": -5
+      "t": 55.09,
+      "db": -9
     }
-  ]
+  ],
+  "sin_musica": true,
+  "loudness": {
+    "lufs": -14,
+    "tp": -1.5
+  },
+  "audio_cierre": {
+    "efecto": "../../trabajo/dos-deptos-mismo-edificio/sonidos/acento.mp3",
+    "db": -9,
+    "antes": 0.1,
+    "fundido": 0.5
+  }
 }

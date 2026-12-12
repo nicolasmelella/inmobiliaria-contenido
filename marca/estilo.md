@@ -165,5 +165,10 @@ con observaciones de Mele, a confirmar cuáles). Se produce con `node motor/apro
   la escena; cierre de marca ~2,5 s y nunca en silencio (música debajo). Música y efectos discretos (whoosh,
   conteo, clic, acento en el CTA) sincronizados con lo que pasa en pantalla: `motor/sonido.py`, `motor/sonidos.md`.
   El título en pantalla no repite textual el subtítulo al mismo tiempo: se resalta solo la palabra clave.
+- 2026-12-12 (usuario + auditor, v3 del reel «Dos deptos iguales»): ~~música debajo~~ → **reels sin música**,
+  con efectos que se oigan (whoosh en los cambios de bloque, campanita al cierre), siempre debajo de la voz y sin
+  saturar. Voz a 1.0–1.05 (152 palabras = ~55 s a 1.05). Audio entregado en estéreo 48 kHz, −14 LUFS, pico real
+  ≤ −1,5 dBTP (`motor/README.md`). Placa final ~2 s después de la voz, con el acento para que no quede muda.
+  Cambio de etiqueta de bloque (p. ej. MERCADO EN CABA → TASACIÓN) en corte seco; nada de centro vacío en pantalla.
 - 2026-11-16: marca Proyecto Dos cargada desde el manual. Formato de placa ajustado a 2 posteos reales del usuario
   (Poppins, etiqueta con degradado, logo horizontal arriba a la izquierda, botón blanco). Falta que apruebe las pruebas.

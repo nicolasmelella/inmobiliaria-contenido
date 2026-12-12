@@ -238,6 +238,17 @@ em { font-style: normal; color: var(--celeste); }
 .aviso .cmp { width: 16px; height: 16px; flex: none; padding: 2px; border-radius: 4px; border: 1.5px solid var(--celeste); color: transparent; }
 .aviso .cmp svg { stroke-width: 3.2; }
 .comparador .cap { font-size: 26px; font-weight: 700; line-height: 1.15; max-width: 210px; }
+/* columna de stock esquemática (sube por escalones, sin escala) */
+.stock { height: 100%; max-height: 250px; width: 104px; flex: none; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.pista-s { position: relative; flex: 1; width: 64px; border-bottom: 2px solid rgba(255,255,255,.55);
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,.07) 0 1px, transparent 1px 22px); }
+.barra-s { position: absolute; left: 0; right: 0; bottom: 0; height: 0; border-radius: 8px 8px 0 0;
+  background: linear-gradient(0deg, var(--azul), var(--celeste)); }
+.flecha-s { position: absolute; left: 50%; translate: -50% 0; bottom: 4px; width: 30px; height: 30px; color: var(--celeste); opacity: 0; }
+.flecha-s svg { stroke-width: 2.4; }
+.et-s { font-size: 13px; font-weight: 600; line-height: 1.2; text-align: center; color: var(--suave); }
+.comparador:has(.stock) .cap { max-width: 170px; font-size: 23px; }
+.f4x5 .stock { max-height: 200px; }
 .f4x5 .tarjetas-esc { gap: 10px; }
 .f4x5 .tarjetas-esc .tarjeta div { font-size: 17px; white-space: nowrap; }
 .f4x5 .comparador { gap: 22px; }

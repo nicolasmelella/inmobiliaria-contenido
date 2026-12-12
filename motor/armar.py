@@ -12,10 +12,21 @@ Plan (rutas relativas a la carpeta del plan):
   "formatos": ["9x16", "4x5"],              (opcional; default los dos)
   "fps": 30,
   "voz": "trabajo/voz.mp3",                 (opcional)
-  "musica": "musica.mp3", "musica_db": -22,   (opcional; la música se repite en bucle y cubre también el cierre)
+  "musica": "musica.mp3", "musica_db": -22,   (opcional; la música se repite en bucle y cubre también el cierre.
+                                            "musica": null o "sin_musica": true -> solo voz y efectos)
   "musica_ducking": true,                   (opcional: la música baja sola cuando habla la voz; sidechain)
+  "musica_cierre": {"desde": 60.4, "db": -16, "fundido": 0.6, "rampa": 0.4}
+                                            (opcional: desde ese segundo -default: fin de la voz- la música sube
+                                             a "db" -default: musica_db- y recién al final hace un fundido corto)
+  "loudness": {"lufs": -14, "tp": -1.5},    (opcional: normalización final de la mezcla, dos pasadas; false = no)
+                                            El audio sale siempre AAC estéreo a 48 kHz.
   "efectos": [{"archivo": "sonidos/whoosh.mp3", "t": 3.1, "db": -12}, ...]
-                                            (opcional: efectos de sonido en ese segundo del video; ver motor/sonido.py)
+                                            (opcional: efectos de sonido en ese segundo del video; ver motor/sonido.py
+                                             y motor/sonidos.md: los sintéticos salen con pico −1 dBFS)
+  "audio_cierre": {"efecto": "sonidos/acento.mp3", "db": -9, "antes": 0.1, "fundido": 0.5}
+                                            (opcional: el efecto entra "antes" s antes de la placa de cierre y su cola
+                                             la cubre; la mezcla entera hace un fundido final de "fundido" s, así el
+                                             cierre no se siente mudo ni como un corte de audio. Sirve sin música)
   "subtitulos": "trabajo/subs.ass",         (opcional; se arma para 9:16 y se adapta solo al 4:5)
   "subtitulos_pos": {"4x5": 0.745},         (opcional: altura del centro de los subtítulos en ese formato, 0 a 1)
   "fuentes": "../fuentes",                  (carpeta con .ttf/.otf para los subtítulos, opcional)
@@ -217,6 +228,101 @@ XFADE = {"fundido": "fade", "deslizar": "slideleft", "barrido": "smoothleft", "z
          "desenfoque": "hblur", "circulo": "circleopen", "corte": None}
 
 
+AUDIO_HZ = 48000
+ESTEREO = f"aformat=sample_fmts=fltp:sample_rates={AUDIO_HZ}:channel_layouts=stereo"
+
+
+def medir_loudnorm(wav, I, tp, lra):
+    """Primera pasada de loudnorm: devuelve lo medido (input_i, input_tp, ...) como dict."""
+    r = correr(["ffmpeg", "-hide_banner", "-nostats", "-i", str(wav), "-af",
+                f"loudnorm=I={I}:TP={tp}:LRA={lra}:print_format=json", "-f", "null", "-"])
+    m = re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", r.stderr)
+    return json.loads(m.group(0)) if m else None
+
+
+def mezclar_audio(plan, base, total, tmp, etiqueta):
+    """Mezcla voz + música (opcional) + efectos en un WAV estéreo a 48 kHz, normalizado en dos pasadas
+    (por defecto −14 LUFS integrado, pico real ≤ −1,5 dBTP). Devuelve la ruta, o None si no hay audio."""
+    filtros, mezcla, entradas = [], [], []
+    n = 0
+    musica = plan.get("musica") if not plan.get("sin_musica") else None
+    voz = plan.get("voz")
+    ducking = bool(voz and musica and plan.get("musica_ducking"))
+    if voz:
+        entradas += ["-i", str(base / voz)]
+        filtros.append(f"[{n}:a]loudnorm=I=-16:TP=-1.5:LRA=11,{ESTEREO},apad"
+                       + (",asplit=2[voz][vozsc]" if ducking else "[voz]"))
+        mezcla.append("[voz]")
+        n += 1
+    if musica:
+        m_db = float(plan.get("musica_db", -22))
+        entradas += ["-stream_loop", "-1", "-i", str(base / musica)]
+        filtros.append(f"[{n}:a]{ESTEREO},volume={m_db}dB,afade=t=in:d=0.8[mus0]")
+        cola = "[mus0]"
+        if ducking:  # la voz comprime la música (baja mientras se habla y vuelve en las pausas y el cierre)
+            filtros.append("[vozsc]anull[sc];"
+                           "[mus0][sc]sidechaincompress=threshold=0.03:ratio=4:attack=30:release=600:makeup=1[mus1]")
+            cola = "[mus1]"
+        mc = plan.get("musica_cierre")
+        if mc:  # desde que termina la voz la música sube a nivel pleno y al final hace un fundido corto
+            mc = mc if isinstance(mc, dict) else {}
+            desde = float(mc["desde"]) if mc.get("desde") is not None else (
+                duracion(base / voz) if voz else max(total - 3, 0))
+            ganancia = 10 ** ((float(mc.get("db", m_db)) - m_db) / 20)
+            rampa = max(float(mc.get("rampa", 0.4)), 0.01)
+            fundido = float(mc.get("fundido", 0.6))
+            filtros.append(f"{cola}volume='1+({ganancia:.4f}-1)*clip((t-{desde:.3f})/{rampa},0,1)':eval=frame,"
+                           f"afade=t=out:st={max(total - fundido, 0):.3f}:d={fundido}[mus]")
+        else:
+            filtros.append(f"{cola}afade=t=out:st={max(total - 1.2, 0):.2f}:d=1.2[mus]")
+        mezcla.append("[mus]")
+        n += 1
+    efectos = list(plan.get("efectos") or [])
+    ac = plan.get("audio_cierre")
+    t_cierre = total - float(cierre_con_marca(plan["cierre"]).get("dur", 2.5)) if plan.get("cierre") else total
+    if ac and ac.get("efecto"):  # acento del cierre: entra con la placa final y su cola la cubre hasta el fundido
+        efectos.append({"archivo": ac["efecto"], "t": max(t_cierre - float(ac.get("antes", 0.1)), 0),
+                        "db": ac.get("db", -10)})
+    for k, ef in enumerate(efectos):  # efectos de sonido puntuales
+        if float(ef["t"]) >= total:
+            continue
+        entradas += ["-i", str(base / ef["archivo"])]
+        ms = max(0, round(float(ef["t"]) * 1000))
+        filtros.append(f"[{n}:a]{ESTEREO},volume={ef.get('db', -12)}dB,adelay={ms}|{ms},apad[ef{k}]")
+        mezcla.append(f"[ef{k}]")
+        n += 1
+    if not mezcla:
+        return None
+    if len(mezcla) == 1:
+        filtros.append(f"{mezcla[0]}anull[a]")
+    else:
+        filtros.append(f"{''.join(mezcla)}amix=inputs={len(mezcla)}:duration=longest:normalize=0[a]")
+    if ac:  # fundido final de TODA la mezcla: el video no termina en un corte de audio
+        fd = float(ac.get("fundido", 0.5))
+        filtros[-1] = filtros[-1][:-3] + f"[a0];[a0]afade=t=out:st={max(total - fd, 0):.3f}:d={fd}:curve=qsin[a]"
+    cruda = tmp / f"mezcla_{etiqueta}.wav"
+    correr(["ffmpeg", "-y", *entradas, "-filter_complex", ";".join(filtros), "-map", "[a]",
+            "-t", f"{total:.3f}", "-ar", str(AUDIO_HZ), "-ac", "2", "-c:a", "pcm_f32le", str(cruda)])
+
+    ln = plan.get("loudness", {})
+    if ln is False:  # sin normalización final
+        return cruda
+    I, tp, lra = float(ln.get("lufs", -14)), float(ln.get("tp", -1.5)), float(ln.get("lra", 11))
+    medido = medir_loudnorm(cruda, I, tp, lra)
+    filtro = f"loudnorm=I={I}:TP={tp}:LRA={lra}"
+    if medido and float(medido.get("input_i", "-inf")) > -70:  # segunda pasada, lineal si se puede
+        filtro += (f":measured_I={medido['input_i']}:measured_TP={medido['input_tp']}"
+                   f":measured_LRA={medido['input_lra']}:measured_thresh={medido['input_thresh']}"
+                   f":offset={medido['target_offset']}:linear=true")
+    # loudnorm trabaja a 192 kHz: se vuelve a 48 kHz y un limitador de seguridad asegura el pico real
+    lim = 10 ** ((tp - 0.3) / 20)
+    final = tmp / f"audio_{etiqueta}.wav"
+    correr(["ffmpeg", "-y", "-i", str(cruda), "-af",
+            f"{filtro},aresample={AUDIO_HZ}:resampler=soxr,alimiter=limit={lim:.4f}:attack=1:release=50:level=false",
+            "-ar", str(AUDIO_HZ), "-ac", "2", "-c:a", "pcm_s16le", str(final)])
+    return final
+
+
 def render(plan, base, w, h, fps, salida, borrador, tmp):
     partes, durs, trans = [], [], []
     T = float(plan.get("transicion_dur", 0.35))
@@ -281,32 +387,12 @@ def render(plan, base, w, h, fps, salida, borrador, tmp):
         correr(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(lista), "-c", "copy", str(video_base)])
     total = duracion(video_base)
 
+    audio = mezclar_audio(plan, base, total, tmp, f"{w}x{h}")
     entradas = ["-i", str(video_base)]
-    filtros, mezcla = [], []
+    filtros = []
     n = 1
-    ducking = bool(plan.get("voz") and plan.get("musica") and plan.get("musica_ducking"))
-    if plan.get("voz"):
-        entradas += ["-i", str(base / plan["voz"])]
-        filtros.append(f"[{n}:a]loudnorm=I=-16:TP=-1.5:LRA=11,apad" + (",asplit=2[voz][vozsc]" if ducking else "[voz]"))
-        mezcla.append("[voz]")
-        n += 1
-    if plan.get("musica"):
-        entradas += ["-stream_loop", "-1", "-i", str(base / plan["musica"])]
-        filtros.append(f"[{n}:a]aformat=sample_rates=44100:channel_layouts=stereo,volume={plan.get('musica_db', -22)}dB,"
-                       f"afade=t=in:d=0.8,afade=t=out:st={max(total - 1.2, 0):.2f}:d=1.2" + ("[mus0]" if ducking else "[mus]"))
-        if ducking:  # la voz comprime la música (baja unos dB mientras se habla y vuelve en las pausas y el cierre)
-            filtros.append("[vozsc]aformat=sample_rates=44100:channel_layouts=stereo[sc];"
-                           "[mus0][sc]sidechaincompress=threshold=0.03:ratio=4:attack=30:release=600:makeup=1[mus]")
-        mezcla.append("[mus]")
-        n += 1
-    for k, ef in enumerate(plan.get("efectos") or []):  # efectos de sonido puntuales
-        if float(ef["t"]) >= total:
-            continue
-        entradas += ["-i", str(base / ef["archivo"])]
-        ms = max(0, round(float(ef["t"]) * 1000))
-        filtros.append(f"[{n}:a]aformat=sample_rates=44100:channel_layouts=stereo,volume={ef.get('db', -12)}dB,"
-                       f"adelay={ms}|{ms},apad[ef{k}]")
-        mezcla.append(f"[ef{k}]")
+    if audio:
+        entradas += ["-i", str(audio)]
         n += 1
 
     vf = "null"
@@ -338,12 +424,8 @@ def render(plan, base, w, h, fps, salida, borrador, tmp):
         filtros.append(f"[0:v]{vf}[v]")
 
     mapa = ["-map", "[v]"]
-    if mezcla:
-        if len(mezcla) == 1:
-            filtros.append(f"{mezcla[0]}anull[a]")
-        else:
-            filtros.append(f"{''.join(mezcla)}amix=inputs={len(mezcla)}:duration=longest:normalize=0[a]")
-        mapa += ["-map", "[a]", "-c:a", "aac", "-b:a", "192k"]
+    if audio:
+        mapa += ["-map", "1:a", "-c:a", "aac", "-b:a", "192k", "-ar", str(AUDIO_HZ), "-ac", "2"]
 
     correr(["ffmpeg", "-y", *entradas, "-filter_complex", ";".join(filtros), *mapa,
             "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "veryfast" if borrador else "medium",
@@ -357,12 +439,15 @@ def main():
     ap.add_argument("plan")
     ap.add_argument("--borrador", action="store_true", help="mitad de resolución y calidad baja, para revisar rápido")
     ap.add_argument("--formatos", help="ej. 9x16,4x5 (pisa lo del plan)")
+    ap.add_argument("--sin-musica", action="store_true", help="arma solo con voz y efectos (ignora la música del plan)")
     a = ap.parse_args()
 
     ruta_plan = Path(a.plan).resolve()
     base = ruta_plan.parent
     plan = json.loads(ruta_plan.read_text(encoding="utf-8"))
     fps = plan.get("fps", 30)
+    if a.sin_musica:
+        plan["sin_musica"] = True
     formatos = a.formatos.split(",") if a.formatos else plan.get("formatos", ["9x16", "4x5"])
 
     salida = base / plan.get("salida", "salida/video.mp4")

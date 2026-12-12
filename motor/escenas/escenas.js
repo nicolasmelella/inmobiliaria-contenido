@@ -428,15 +428,33 @@
 
   // ---------- tarjetas de contexto + celular con un comparador (ilustración, sin datos) ----------
   TIPOS.tarjetas = () => {
-    const T = E.tarjetas || [], K = E.celular;
+    const T = E.tarjetas || [], K = E.celular, S = E.stock;  // stock: columna esquemática que sube (sin escala ni valores)
     const filas = K ? Array.from({ length: K.filas || 3 }, (_, i) => `<div class="aviso"><span class="mini">${ico('edificio')}</span>
       <div class="lineas"><i style="width:${[78, 64, 72, 58][i % 4]}%"></i><i style="width:${[46, 52, 40, 50][i % 4]}%"></i></div>
       <span class="cmp${i < (K.marcados ?? 2) ? ' si' : ''}">${ico('check')}</span></div>`).join('') : '';
     C.innerHTML = `<div class="tarjetas-esc">${E.titulo ? `<div class="titulo">${rico(E.titulo)}</div>` : ''}<div class="lista">${T.map(x => `<div class="tarjeta">${ico(x.icono || 'edificio')}<div>${rico(x.texto)}</div></div>`).join('')}</div>
-      ${K ? `<div class="comparador"><div class="cel"><div class="isla"></div><div class="buscar">${ico('search')}<span>${rico(K.busqueda || 'Comparar')}</span></div>${filas}</div>
-        ${K.texto ? `<div class="cap">${rico(K.texto)}</div>` : ''}</div>` : ''}</div>`;
+      ${K || S ? `<div class="comparador">${S ? `<div class="stock"><div class="pista-s"><div class="barra-s"></div><span class="flecha-s">${ico(S.icono || 'arrow-up')}</span></div>
+        <div class="et-s">${rico(S.texto || 'Departamentos en venta')}</div></div>` : ''}${K ? `<div class="cel"><div class="isla"></div><div class="buscar">${ico('search')}<span>${rico(K.busqueda || 'Comparar')}</span></div>${filas}</div>
+        ${K.texto ? `<div class="cap">${rico(K.texto)}</div>` : ''}` : ''}</div>` : ''}</div>`;
     entra(C.querySelector('.titulo'), 0, { dy: 8 });
     C.querySelectorAll('.lista .tarjeta').forEach((el, i) => entra(el, T[i].t ?? i * .8, { dy: 12 }));
+    if (S) {  // la columna crece por escalones (como un stock que se acumula) y la flecha la acompaña
+      const st = C.querySelector('.stock'), barra = st.querySelector('.barra-s'), fl = st.querySelector('.flecha-s');
+      const t0 = S.t ?? .4, d = S.dur ?? 1.6, alto = st.querySelector('.pista-s').clientHeight, tope = S.tope ?? .9;
+      entra(st, t0 - .2, { dur: .4, dy: 10 });
+      entra(st.querySelector('.et-s'), S.t_texto ?? t0, { dy: 6 });
+      tw(t0, d, p => {
+        const q = Math.min(1, (Math.floor(p * 7) + EASE.out((p * 7) % 1)) / 7);
+        barra.style.height = alto * tope * q + 'px'; fl.style.bottom = alto * tope * q + 4 + 'px';
+        fl.style.opacity = p > 0 ? 1 : 0;
+      }, 'lineal');
+      if (K) {  // mientras no está el celular, la columna va centrada; cuando entra, se corre a su lugar
+        const cmp = C.querySelector('.comparador').getBoundingClientRect(), r = st.getBoundingClientRect();
+        const dx = cmp.left + cmp.width / 2 - (r.left + r.width / 2), tk = K.t ?? 1;
+        cada(t => { const q = 1 - EASE.inout(clamp((t - tk + .15) / .55)); st.style.translate = `${dx * q}px 0`; st.style.scale = 1 + .22 * q; });
+      }
+      if (S.t_brillo != null) tw(S.t_brillo, .7, p => { const k = Math.sin(Math.PI * p); barra.style.boxShadow = `0 0 ${26 * k}px rgba(61,170,210,${.8 * k})`; }, 'lineal');
+    }
     if (K) {
       const t0 = K.t ?? 1;
       entra(C.querySelector('.cel'), t0, { dy: 24, escala: .94 });

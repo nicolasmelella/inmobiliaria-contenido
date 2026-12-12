@@ -1,7 +1,7 @@
 # Música y efectos de sonido
 
 Se generan con `motor/sonido.py` y se mezclan en `motor/armar.py` (`musica`, `musica_db`, `musica_ducking`,
-`efectos`). Los audios van a `trabajo/<pieza>/sonidos/` (no se suben al repo); lo que queda en el repo es el
+`sin_musica`, `efectos`, `audio_cierre`, `loudness`; detalle de la mezcla en `motor/README.md`). Los audios van a `trabajo/<pieza>/sonidos/` (no se suben al repo); lo que queda en el repo es el
 **catálogo** de cada pieza (`piezas/<pieza>/sonidos.json`) con los prompts, para regenerarlos igual.
 
 ```bash
@@ -23,9 +23,16 @@ python3 motor/sonido.py efecto --prompt "..." --segundos 1 --salida x.mp3
   tanto se usa el respaldo sintético (campo `local` del catálogo).
 
 ## Respaldo sintético (`"local"`)
-Hecho con ffmpeg, sin servicios ni licencias: `whoosh` (ruido rosa filtrado con envolvente), `conteo` (tics
-apagados), `clic`, `acento` (campanita en la mayor con eco corto) y `musica` (cama ambiental Cmaj9–Am9–Fmaj9–G6,
-8 s por acorde, filtrada). Es discreto y sirve de cama; cuando haya permisos, regenerar con `--rehacer`.
+Hecho en el motor (numpy + ffmpeg), sin servicios ni licencias. Desde la v3 (2026-12-12) ya no son senoidales puras:
+- `whoosh`: ruido blanco por dos pasabandas en cascada (filtro de estado variable) cuya frecuencia barre de
+  260 Hz a 3,2 kHz; envolvente que sube despacio hasta el 58 % y cae rápido; capa grave de aire; paneo
+  izquierda → derecha y ruido distinto por canal (ancho estéreo); reflexiones cortas.
+- `tick` / `clic`: transitorio de ruido pasaaltos de 1–2 ms + cuerpo senoidal con caída de tono (~10 ms) + sub.
+- `conteo`: ráfaga de ticks cada 55 ms que se van apagando, con variación de tono.
+- `acento`: campanita de dos golpes (do6 y sol6) con parciales inarmónicos de campana (1, 2, 2,76, 4,07, 5,4,
+  8,93), cada uno con su propio decaimiento, golpe de badajo, octava grave de calidez y reflexiones de sala chica.
+- `musica`: cama ambiental Cmaj9–Am9–Fmaj9–G6 (ffmpeg). No se usa: suena a relleno.
+Todos salen a 48 kHz estéreo con pico −1 dBFS. Uno suelto: `python3 motor/sonido.py local whoosh --segundos 0.8 --salida x.mp3`.
 
 ## Prompts usados (reel «Dos deptos iguales», tono informativo)
 | id | segundos | prompt |
@@ -36,10 +43,16 @@ apagados), `clic`, `acento` (campanita en la mayor con eco corto) y `musica` (ca
 | clic | 0.5 | Single soft muted UI click, gentle confirmation tap, clean and minimal |
 | acento | 2.0 | Gentle warm positive chime accent for a call to action, soft bell and light shimmer, elegant, not loud, short tail |
 
-## Niveles que funcionaron (voz normalizada a −16 LUFS)
-- Música sintética `musica_db` −14 con `musica_ducking: true` (≈ −34 dB de media bajo la voz). Con música de
-  ElevenLabs, arrancar en −22 y escuchar.
-- `whoosh` −3 dB (ya es muy suave), `conteo` −12, `clic` −14, `acento` −5.
-- Dónde: whoosh 0,3 s antes de cada escena nueva; conteo cuando arranca un contador (`t_precio`, `t` de cifras);
-  clic con estados («Reservado») e ítems; acento cuando entra el cierre con el CTA. El cierre nunca queda en
-  silencio: la música lo cubre hasta el fundido final.
+## Niveles que funcionaron
+### v3 (2026-12-12, sin música; efectos sintéticos v3; mezcla normalizada a −14 LUFS)
+- **Sin música** (decisión del usuario): `"sin_musica": true`. Solo whoosh en los cambios de bloque y campanita al cierre.
+- `whoosh` 0,8 s a **−9 dB**, arrancando ~0,31 s antes del cambio de escena (el pico cae en el fundido, en la
+  pausa de la voz).
+- `acento` 2,3 s con `"audio_cierre": {"db": -9, "antes": 0.1, "fundido": 0.5}`: cubre la placa final (~2 s).
+- Mediciones y lo que dijo el auditor: ver «Cambios v3» en `piezas/guion-dos-deptos-mismo-edificio.md`.
+
+### v2 (con música sintética; el auditor la rechazó: efectos inaudibles, −24/−31 dB RMS)
+- ~~Música sintética `musica_db` −14 con `musica_ducking: true`; `whoosh` −3 dB, `conteo` −12, `clic` −14,
+  `acento` −5~~ (con los efectos viejos, de nivel bajo de fábrica).
+- Dónde: whoosh 0,3 s antes de cada escena nueva; acento cuando entra el cierre con el CTA. El cierre nunca queda en
+  silencio: el acento lo cubre y la mezcla hace un fundido final.

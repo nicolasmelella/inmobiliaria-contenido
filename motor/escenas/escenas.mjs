@@ -73,6 +73,7 @@ const usados = new Set(['casa', 'edificio', 'obra', 'check', 'search', 'move-rig
 for (const e of pieza.escenas) {
   for (const c of [e.iconos, e.dato?.iconos]) if (c) { usados.add(c.de || 'casa'); usados.add(c.a || 'edificio'); }
   if (e.tarjeta?.icono) usados.add(e.tarjeta.icono);
+  if (e.stock) usados.add(e.stock.icono || 'arrow-up');
   for (const x of [...(e.tarjetas || []), ...(e.items || [])]) if (x.icono) usados.add(x.icono);
 }
 const iconos = {};

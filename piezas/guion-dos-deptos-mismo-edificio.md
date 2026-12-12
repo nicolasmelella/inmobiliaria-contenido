@@ -1,6 +1,6 @@
-# Reel: «Dos deptos iguales, en el mismo edificio» — guion v2 (recorte aprobado por el usuario, 2026-12-12)
+# Reel: «Dos deptos iguales, en el mismo edificio» — guion v3 (recorte aprobado por el usuario, 2026-12-12)
 
-- **Público:** vendedor. **Duración:** ~50 s de voz + cierre. **Voz:** Mauricio. **Tono:** informativo, sin culpa ni miedo
+- **Público:** vendedor. **Duración:** ~55 s de voz (velocidad 1.05) + ~2 s de cierre. **Voz:** Mauricio. **Tono:** informativo, sin culpa ni miedo
   (`marca/estilo.md` → «Tono»).
 - **Molde:** B con contraste (dos casos → dato que lo explica → mecanismo → qué hacemos → cierre circular).
 - **A y B son un EJEMPLO ILUSTRATIVO**, no clientes ni operaciones reales (CLAUDE.md): en pantalla «Ejemplo
@@ -9,14 +9,13 @@
 
 | Tiempo | Voz en off | Pantalla |
 |---|---|---|
-| 0–4 s | Dos departamentos iguales, en el mismo edificio. Uno se vendió. El otro sigue publicado. ¿Qué los diferencia? | Edificio ilustrado, dos ventanas iguales: A ✓ «Reservado» · B «En venta» |
-| 4–12 s | Un ejemplo. El dueño de A lo publicó a ciento treinta y ocho mil dólares, cerca de lo que se paga hoy en la zona. El de B, a ciento sesenta y cinco mil: el valor que imaginaba. | «Ejemplo ilustrativo» · A **USD 138.000** · B **USD 165.000** |
-| 12–19 s | A se reservó a los tres meses. B sigue esperando una oferta. | Línea de tiempo: A ✓ mes 3 · B → |
-| 19–28 s | En la Ciudad, lo que se vende cierra en promedio menos de un cinco por ciento debajo del precio publicado, y se reserva en unos tres meses. El aviso promedio, en cambio, queda publicado unos ocho. | **−4,75 %** · **~3 meses** vs **~8 meses** |
-| 28–37 s | Hoy hay más departamentos en venta que nunca desde 2015, y el que compra compara. | «Oferta: récord desde 2015» · celular con comparador |
-| 37–44 s | Por eso el valor de una propiedad no lo define lo que uno espera: lo definen las ventas reales de su zona. | «Valor = ventas reales de tu zona» |
-| 44–52 s | En Proyecto Dos tasamos con datos de cierre y armamos la estrategia de venta desde el primer día. | Logo · «Tasación con datos de cierre · Estrategia de venta» |
-| 52–57 s | Dos departamentos iguales. La diferencia fue el precio de salida. ¿Querés saber cuánto vale el tuyo hoy? | Vuelve el edificio A/B → CTA **PEDÍ TU TASACIÓN** |
+| 0–7 s | Dos departamentos iguales, en el mismo edificio. Uno se vendió. El otro sigue publicado. ¿Qué los diferencia? | Edificio ilustrado, dos ventanas iguales: A ✓ «Reservado» · B «En venta» · «Ejemplo ilustrativo» desde el cuadro 0 |
+| 7–19 s | El dueño de A lo publicó a ciento treinta y ocho mil dólares, cerca de lo que se paga hoy en la zona. El de B, a ciento sesenta y cinco mil: el valor que imaginaba. | A **USD 138.000** · B **USD 165.000** |
+| 19–33 s | En la Ciudad, lo que se vende cierra en promedio menos de un cinco por ciento debajo del precio publicado, y se reserva en unos tres meses. El aviso promedio, en cambio, queda publicado unos ocho. | **−4,75 %** · **~3 meses** vs **~8 meses** |
+| 33–38 s | Hay más oferta que nunca desde 2015, y el que compra compara. | «Oferta: récord desde 2015» · columna de stock que sube · celular con comparador |
+| 38–43 s | Por eso el valor lo definen las ventas reales de la zona, no lo que uno espera. | (corte seco a TASACIÓN) «Valor = ventas reales de la zona» |
+| 43–50 s | En Proyecto Dos tasamos con datos de cierre y armamos la estrategia de venta desde el primer día. | «Tasación con datos de cierre · Estrategia de venta» |
+| 50–55 s | La diferencia fue el precio de salida. ¿Querés saber cuánto vale el tuyo hoy? | Vuelve el edificio A/B, los precios laten → CTA **PEDÍ TU TASACIÓN** (~2 s, con campanita) |
 
 **Placa de fuentes:** «Ejemplo ilustrativo. Cierre y brecha: Índice M² Real (RE/MAX, UCEMA, Reporte Inmobiliario),
 sept. 2026 · Días hasta la reserva: relevamiento de operaciones en CABA, 2026 · Días publicado: Zipcode, oct. 2026 ·
@@ -26,6 +25,22 @@ Oferta: Estadística Ciudad, 2.º trim. 2026».
 Sale «No es un caso aislado», «y cerró apenas un poco debajo de lo que pedía», la frase de precios estables (y su
 tarjeta y fuente) y «tiene toda la información a mano»; se acortan la oferta («que nunca desde 2015») y la de
 Proyecto Dos. Objetivo: ~150–165 palabras, ~48–52 s de voz.
+
+## Cambios v3 (2026-12-12, aprobados por el usuario)
+- Texto: sale «Un ejemplo.»; sale «A se reservó a los tres meses. B sigue esperando una oferta.» (la escena de la
+  línea de tiempo se integra al edificio: las tarjetas ya muestran A ✓ «Reservado» y B «En venta»);
+  «Hoy hay más departamentos en venta que nunca desde 2015, y el que compra compara.» → «Hay más oferta que nunca
+  desde 2015, y el que compra compara.»; «Por eso el valor de una propiedad no lo define lo que uno espera: lo
+  definen las ventas reales de su zona.» → «Por eso el valor lo definen las ventas reales de la zona, no lo que uno
+  espera.»; el final pierde «Dos departamentos iguales.». La placa de fuentes no cambia.
+- Voz: Mauricio, misma configuración, velocidad 1.05 (antes 1.1). Dura ~55,6 s: a 1.05 no baja de ahí (tres tomas
+  dieron 55,2–55,6 s), así que el total queda en ~57 s, arriba del objetivo de 48–52 s.
+- Sonido: **sin música**; whoosh en cada cambio de bloque y campanita en el cierre (sintéticos del motor, la API
+  de efectos de ElevenLabs da 401). Audio estéreo 48 kHz, −14 LUFS, pico real ≤ −1,5 dBTP.
+- Pantalla (auditor): sello visible desde el cuadro 0 sin animación; barra «~8 meses» completa ~1 s más; columna de
+  stock que sube en «récord desde 2015»; «Valor =» en t=0,3; sin título «Precio de salida» en la vuelta;
+  MERCADO EN CABA → TASACIÓN en corte seco; en 9:16, edificio + tarjetas ~12 % más grandes y más abajo
+  (subtítulos al 65 % del alto).
 
 ## Cuidados
 - B «sigue esperando una oferta»: no decir «especula», «se equivocó» ni «perdió plata» (tono).

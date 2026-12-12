@@ -12,7 +12,10 @@ ffmpeg -loglevel error -y -f lavfi -i "testsrc2=s=1600x1200:d=1" -frames:v 1 "$T
 ffmpeg -loglevel error -y -f lavfi -i "mandelbrot=s=1200x1800" -frames:v 1 "$T/img/b.jpg"
 ffmpeg -loglevel error -y -f lavfi -i "testsrc=s=1920x1080:r=30:d=4" -c:v libx264 -pix_fmt yuv420p "$T/img/clip.mp4"
 ffmpeg -loglevel error -y -f lavfi -i "color=c=white:s=600x200,format=rgba" -frames:v 1 "$T/logo.png"
-ffmpeg -loglevel error -y -f lavfi -i "sine=f=220:d=9" -ac 1 "$T/voz.mp3"
+ffmpeg -loglevel error -y -f lavfi -i "sine=f=220:d=7" -ac 1 "$T/voz.mp3"
+ffmpeg -loglevel error -y -f lavfi -i "sine=f=330:d=4" -ac 2 "$T/musica.mp3"
+python3 motor/sonido.py local whoosh --segundos 0.6 --salida "$T/whoosh.mp3" >/dev/null
+python3 motor/sonido.py local acento --segundos 1.2 --salida "$T/acento.mp3" >/dev/null
 
 cat > "$T/marca.json" <<'EOF'
 {"nombre": "Prueba", "colores": {"fondo": "#1A1A2E", "texto": "#FFFFFF", "acento": "#FFC400", "borde": "#000000"},
@@ -30,6 +33,10 @@ cat > "$T/plan.json" <<'EOF'
 {
   "salida": "salida/video.mp4",
   "voz": "voz.mp3",
+  "musica": "musica.mp3", "musica_db": -24, "musica_ducking": true,
+  "musica_cierre": {"db": -18, "fundido": 0.6},
+  "efectos": [{"archivo": "whoosh.mp3", "t": 2.3, "db": -9}],
+  "audio_cierre": {"efecto": "acento.mp3", "db": -9, "antes": 0.1, "fundido": 0.4},
   "subtitulos": "subs.ass",
   "transicion": "fundido",
   "escenas": [
@@ -42,13 +49,24 @@ cat > "$T/plan.json" <<'EOF'
 EOF
 
 python3 motor/subtitulos.py --guion "$T/guion.txt" --palabras "$T/palabras.json" --salida "$T/subs.ass" --hasta 7.0
-python3 motor/armar.py "$T/plan.json" --borrador
+python3 motor/armar.py "$T/plan.json" --borrador --sin-musica
 python3 motor/armar.py "$T/plan.json"
 python3 motor/hoja.py "$T/salida/video_9x16.mp4" "$T/salida/hoja_9x16.jpg" --ass "$T/subs.ass"
 python3 motor/hoja.py "$T/salida/video_4x5.mp4" "$T/salida/hoja_4x5.jpg" --ass "$T/subs.ass"
 dim() { ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 "$1"; }
 [ "$(dim "$T/salida/video_9x16.mp4")" = "1080,1920" ] || { echo "FALLA 9:16"; exit 1; }
 [ "$(dim "$T/salida/video_4x5.mp4")" = "1080,1350" ] || { echo "FALLA 4:5"; exit 1; }
+# Audio: AAC estéreo a 48 kHz, normalizado (≈ −14 LUFS, pico real ≤ −1,5 dBTP)
+for v in "$T/salida/video_9x16.mp4" "$T/salida/video_4x5_borrador.mp4"; do
+  a=$(ffprobe -v error -select_streams a:0 -show_entries stream=sample_rate,channels -of csv=p=0 "$v")
+  [ "$a" = "48000,2" ] || { echo "FALLA audio $v: $a"; exit 1; }
+done
+ffmpeg -hide_banner -nostats -i "$T/salida/video_9x16.mp4" -af ebur128=peak=true -f null - 2>&1 | python3 -c '
+import re, sys
+t = sys.stdin.read().split("Summary:")[-1]
+i = float(re.search(r"I:\s+(-?[\d.]+) LUFS", t).group(1)); p = float(re.search(r"Peak:\s+(-?[\d.]+) dBFS", t).group(1))
+assert -15.5 <= i <= -12.5 and p <= -1.0, (i, p)
+print(f"audio OK ({i} LUFS, pico {p} dBTP)")'
 
 # Placas: sobre foto, sobre un cuadro del video y sobre color
 # p1: logo, CTA y acento salen solos de la marca
