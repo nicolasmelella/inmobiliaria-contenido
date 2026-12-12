@@ -24,8 +24,11 @@
     "estilo": "rellena"
   },
   "voz": {
-    "voice_id": "jIgvw3W75cbd6IP0JYwL",
-    "velocidad": 1.0
+    "voice_id": "HyHLei1NV31RiFyoD132",
+    "velocidad": 1.05,
+    "estabilidad": 0.7,
+    "similitud": 0.95,
+    "nota": "Voz propia del usuario (clon profesional «ml» en ElevenLabs), elegida 2026-12-12: opción «muy parecida». Antes: Mauricio jIgvw3W75cbd6IP0JYwL."
   },
   "placa": {
     "mayusculas": false,

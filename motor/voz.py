@@ -30,8 +30,11 @@ def main():
     ap.add_argument("--salida", required=True)
     ap.add_argument("--voz", default=os.environ.get("ELEVENLABS_VOICE_ID") or g(cargar_marca(), "voz", "voice_id"))
     ap.add_argument("--modelo", default="eleven_multilingual_v2")
-    ap.add_argument("--estabilidad", type=float, default=0.5)
-    ap.add_argument("--similitud", type=float, default=0.75)
+    ap.add_argument("--estabilidad", type=float, default=g(cargar_marca(), "voz", "estabilidad", defecto=0.5))
+    ap.add_argument("--similitud", type=float, default=g(cargar_marca(), "voz", "similitud", defecto=0.75))
+    ap.add_argument("--estilo", type=float, default=g(cargar_marca(), "voz", "estilo", defecto=None),
+                    help="0-1: exageración de estilo de ElevenLabs (más expresiva; sube la latencia y puede bajar la estabilidad)")
+    ap.add_argument("--sin-realce", action="store_true", help="desactiva use_speaker_boost (por defecto activo)")
     ap.add_argument("--velocidad", type=float, default=g(cargar_marca(), "voz", "velocidad", defecto=1.0))
     ap.add_argument("--acortar-pausas", action="store_true", help="acorta las pausas largas (ver motor/pausas.py)")
     ap.add_argument("--pausa-max", type=float, default=0.35)
@@ -45,10 +48,14 @@ def main():
         sys.exit("Falta la voz: --voz, ELEVENLABS_VOICE_ID en .env o voz.voice_id en marca/marca.json")
 
     texto = Path(a.texto).read_text(encoding="utf-8").strip()
+    ajustes = {"stability": a.estabilidad, "similarity_boost": a.similitud, "speed": a.velocidad,
+               "use_speaker_boost": not a.sin_realce}
+    if a.estilo is not None:
+        ajustes["style"] = a.estilo
     cuerpo = json.dumps({
         "text": texto,
         "model_id": a.modelo,
-        "voice_settings": {"stability": a.estabilidad, "similarity_boost": a.similitud, "speed": a.velocidad},
+        "voice_settings": ajustes,
     }).encode()
     req = urllib.request.Request(
         f"https://api.elevenlabs.io/v1/text-to-speech/{a.voz}?output_format=mp3_44100_128",
