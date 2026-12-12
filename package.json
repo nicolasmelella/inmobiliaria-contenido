@@ -1,0 +1,14 @@
+{
+  "name": "p2-motor-contenido",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "aprobado": "node motor/aprobado/render.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/montserrat": "^5.3.1",
+    "@fontsource/mr-dafoe": "^5.3.1",
+    "@fontsource/poppins": "^5.3.1",
+    "lucide-static": "^1.88.0"
+  }
+}

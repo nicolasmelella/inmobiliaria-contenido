@@ -1,0 +1,84 @@
+{
+  "salida": "../../salida/reel-aguero-1600/reel.mp4",
+  "formatos": [
+    "9x16"
+  ],
+  "fps": 30,
+  "encuadre": "entera",
+  "transicion": "fundido",
+  "transicion_dur": 0.3,
+  "musica": "recorrido.mp4",
+  "musica_db": 2,
+  "subtitulos": "subs.ass",
+  "logo_fijo": {
+    "y": 0.865,
+    "ancho": 0.34
+  },
+  "escenas": [
+    {
+      "src": "recorrido.mp4",
+      "dur": 3.0,
+      "desde": 16.0
+    },
+    {
+      "src": "fachada.jpg",
+      "dur": 2.0,
+      "mov": "acercar"
+    },
+    {
+      "src": "recorrido.mp4",
+      "dur": 2.0,
+      "desde": 8.3
+    },
+    {
+      "src": "recorrido.mp4",
+      "dur": 2.5,
+      "desde": 20.5
+    },
+    {
+      "src": "recorrido.mp4",
+      "dur": 2.0,
+      "desde": 28.2
+    },
+    {
+      "src": "recorrido.mp4",
+      "dur": 2.5,
+      "desde": 32.2
+    },
+    {
+      "src": "recorrido.mp4",
+      "dur": 3.0,
+      "desde": 42.6
+    },
+    {
+      "src": "recorrido.mp4",
+      "dur": 2.0,
+      "desde": 52.2
+    },
+    {
+      "src": "pileta.jpg",
+      "dur": 2.5,
+      "mov": "acercar"
+    },
+    {
+      "src": "recorrido.mp4",
+      "dur": 2.0,
+      "desde": 60.3
+    },
+    {
+      "src": "recorrido.mp4",
+      "dur": 1.5,
+      "desde": 64.3
+    },
+    {
+      "src": "cochera.jpg",
+      "dur": 2.0,
+      "mov": "acercar"
+    }
+  ],
+  "cierre": {
+    "dur": 3.0,
+    "cta": "CONSULTÁ POR MENSAJE",
+    "fondo": "#080808"
+  }
+}

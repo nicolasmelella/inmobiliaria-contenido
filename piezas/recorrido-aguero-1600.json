@@ -1,0 +1,676 @@
+{
+  "nombre": "recorrido-aguero-1600",
+  "nota": "Datos de la propiedad: propiedades/aguero-1600.md (aviso propio). Oportunidad y zona: investigacion/hallazgos/2026-12-08-zona-y-oportunidad-aguero-1600.md (sin afirmar precio de oportunidad: el m² publicado está sobre el promedio de usados). Fotos y desenfoques: depto-1637-fotos.json. Sin plano: grilla de ambientes.",
+  "seleccion": "depto-1637-fotos.json",
+  "portada": {
+    "foto": "x-fachada",
+    "operacion": "Venta",
+    "barrio": "Recoleta",
+    "direccion": "Agüero al 1600",
+    "titulo": "2 ambientes con cochera",
+    "bajada": "A metros de Av. Santa Fe",
+    "datos": [
+      "48 m²",
+      "2 ambientes",
+      "Cochera fija"
+    ],
+    "precio": "USD 159.000",
+    "expensas": "Expensas $ 400.000"
+  },
+  "ficha": {
+    "titulo": "La propiedad en detalle",
+    "datos": [
+      {
+        "icono": "operacion",
+        "etiqueta": "Operación",
+        "valor": "Venta"
+      },
+      {
+        "icono": "precio",
+        "etiqueta": "Precio",
+        "valor": "USD 159.000"
+      },
+      {
+        "icono": "expensas",
+        "etiqueta": "Expensas",
+        "valor": "$ 400.000"
+      },
+      {
+        "icono": "m2",
+        "etiqueta": "Superficie",
+        "valor": "48 m² totales"
+      },
+      {
+        "icono": "ambientes",
+        "etiqueta": "Ambientes",
+        "valor": "2"
+      },
+      {
+        "icono": "dormitorio",
+        "etiqueta": "Dormitorio",
+        "valor": "En suite, con vestidor"
+      },
+      {
+        "icono": "bano",
+        "etiqueta": "Baños",
+        "valor": "Baño en suite + toilette"
+      },
+      {
+        "icono": "cochera",
+        "etiqueta": "Cochera",
+        "valor": "Fija, amplia"
+      },
+      {
+        "icono": "amenities",
+        "etiqueta": "Amenities",
+        "valor": "Pileta, SUM, parrilla, laundry"
+      },
+      {
+        "icono": "airbnb",
+        "etiqueta": "Uso",
+        "valor": "Apto temporario (según aviso, a confirmar)"
+      }
+    ],
+    "fuente": "Datos del aviso publicado por Proyecto Dos Realty.",
+    "fuente_corta": "Datos del aviso publicado por Proyecto Dos Realty."
+  },
+  "grupos": [
+    {
+      "nombre": "Departamento",
+      "paradas": [
+        {
+          "titulo": "Living-comedor",
+          "texto": "",
+          "fotos": [
+            "01-living-comedor",
+            "04-living",
+            "comedor-hacia-living",
+            "comedor-living"
+          ]
+        },
+        {
+          "titulo": "Cocina",
+          "texto": "",
+          "fotos": [
+            "05-cocina",
+            "cocina-2"
+          ]
+        },
+        {
+          "titulo": "Balcón",
+          "texto": "",
+          "fotos": [
+            "08-balcon"
+          ]
+        },
+        {
+          "titulo": "Dormitorio en suite",
+          "texto": "Con vestidor",
+          "fotos": [
+            "06-dormitorio",
+            "vestidor"
+          ]
+        },
+        {
+          "titulo": "Baño",
+          "texto": "",
+          "fotos": [
+            "bano-2"
+          ]
+        },
+        {
+          "titulo": "Toilette",
+          "texto": "De recepción",
+          "fotos": [
+            "toilette"
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "Edificio",
+      "paradas": [
+        {
+          "titulo": "Cochera fija",
+          "texto": "Amplia y de fácil acceso",
+          "fotos": [
+            "cochera"
+          ]
+        },
+        {
+          "titulo": "Pileta",
+          "texto": "Amenity del edificio",
+          "fotos": [
+            "02-pileta"
+          ]
+        },
+        {
+          "titulo": "Parrilla",
+          "texto": "Amenity del edificio",
+          "fotos": [
+            "10-parrilla"
+          ]
+        },
+        {
+          "titulo": "SUM",
+          "texto": "Salón de usos múltiples",
+          "fotos": [
+            "sum"
+          ]
+        },
+        {
+          "titulo": "Laundry",
+          "texto": "Amenity del edificio",
+          "fotos": [
+            "laundry"
+          ]
+        }
+      ]
+    }
+  ],
+  "oportunidad": {
+    "etiqueta": "Por qué esta propiedad",
+    "titulo": "Ubicación, cochera y un barrio con todo cerca",
+    "items": [
+      {
+        "cifra": "~70 m",
+        "titulo": "Subte D en la esquina",
+        "texto": "La estación Agüero de la línea D está a media cuadra, sobre Av. Santa Fe."
+      },
+      {
+        "cifra": "Cochera",
+        "titulo": "Cochera fija y amenities",
+        "texto": "Un 2 ambientes con cochera fija, y pileta, SUM, parrilla y laundry en el edificio."
+      },
+      {
+        "cifra": "Top 3",
+        "titulo": "Entre los más visitados por turistas argentinos",
+        "texto": "Entre los turistas argentinos que se alojan en la Ciudad, Recoleta está entre los 3 barrios más visitados en las 8 provincias que revisamos: 1.º en Salta y 2.º en otras 5, detrás de Palermo."
+      },
+      {
+        "titulo": "Apto temporario, a confirmar",
+        "texto": "Según el aviso. Para alquilarla como temporario en CABA hay que confirmar que el reglamento de copropiedad lo permite e inscribirla en el Registro de Alquileres Temporarios Turísticos (Ley 6255, gratuito y obligatorio)."
+      }
+    ],
+    "fuente": "Distancia estimada en línea recta (USIG, datos abiertos de la Ciudad). Turismo: Observatorio de Turismo del Ente de Turismo de Buenos Aires, fichas de turistas de 8 provincias consultadas, ene.–nov. 2025 (publicadas en feb. 2026). Ley 6255 de la Ciudad de Buenos Aires.",
+    "menu": "Destacados",
+    "fuente_corta": "Distancia: USIG · Turismo: Ente de Turismo BA, ene.–nov. 2025."
+  },
+  "perfiles": {
+    "menu": "Para quién",
+    "etiqueta": "Pensado para",
+    "titulo": "¿Para quién es este 2 ambientes?",
+    "intro": "Los dos perfiles que suelen buscar un 2 ambientes en esta zona, y lo que la propiedad le ofrece a cada uno.",
+    "items": [
+      {
+        "id": "inversor",
+        "icono": "renta",
+        "titulo": "Inversor que busca renta",
+        "razones": [
+          "Apto temporario según el aviso (reglamento y registro de la Ley 6255 a confirmar)",
+          "Recoleta es el barrio con más sedes universitarias de la Ciudad (20, entre ellas Medicina, Derecho e Ingeniería de la UBA); UBA Ingeniería y la Universidad de Palermo quedan a ~9–10 cuadras",
+          "Subte D en la esquina: llegada directa al centro y a Palermo",
+          "Cementerio de la Recoleta y Bellas Artes a ~1,3–1,4 km"
+        ]
+      },
+      {
+        "id": "vivir",
+        "icono": "pareja",
+        "titulo": "Para vivir: pareja joven o profesional",
+        "razones": [
+          "Dormitorio en suite con vestidor y toilette para visitas",
+          "Cochera fija incluida",
+          "Pileta, parrilla, SUM y laundry en el edificio",
+          "Subte D en la esquina y supermercados a 2 cuadras",
+          "Alto Palermo y Parque Las Heras a ~5 cuadras"
+        ]
+      }
+    ],
+    "fuente": "Datos de la unidad: aviso de Proyecto Dos Realty. Uso temporario: informado en el aviso; reglamento de copropiedad y registro de la Ley 6255 a confirmar. Distancias estimadas en línea recta (USIG y © colaboradores de OpenStreetMap). Sedes universitarias: datos abiertos del Gobierno de la Ciudad (dataset Universidades, actualizado dic. 2026), conteo propio por barrio.",
+    "fuente_corta": "Temporario: según aviso, a confirmar."
+  },
+  "zona": {
+    "etiqueta": "La zona",
+    "titulo": "Recoleta, a metros de Av. Santa Fe",
+    "intro": "Subte en la esquina, supermercados a dos cuadras y plazas, salud, universidades y cultura cerca. Tocá un pin para ver qué es y a qué distancia está.",
+    "items": [
+      {
+        "icono": "subte",
+        "categoria": "Transporte",
+        "nombre": "Subte D · Estación Agüero",
+        "detalle": "Av. Santa Fe y Agüero · colectivos por Santa Fe",
+        "distancia": "~70 m",
+        "lat": -34.591673,
+        "lon": -58.407142
+      },
+      {
+        "icono": "subte",
+        "categoria": "Transporte",
+        "nombre": "Subte D Pueyrredón · H Santa Fe",
+        "detalle": "Combinación con la línea H",
+        "distancia": "~5 cuadras",
+        "lat": -34.594442,
+        "lon": -58.402354
+      },
+      {
+        "icono": "super",
+        "categoria": "Supermercados",
+        "nombre": "Carrefour",
+        "detalle": "Beruti 2951",
+        "distancia": "~180 m",
+        "lat": -34.5899773,
+        "lon": -58.4052855
+      },
+      {
+        "icono": "super",
+        "categoria": "Supermercados",
+        "nombre": "Disco",
+        "detalle": "Av. Santa Fe 3047",
+        "distancia": "~180 m",
+        "lat": -34.5903358,
+        "lon": -58.4083441
+      },
+      {
+        "icono": "super",
+        "categoria": "Supermercados",
+        "nombre": "Vea",
+        "detalle": "Av. Santa Fe",
+        "distancia": "~3 cuadras",
+        "lat": -34.5933343,
+        "lon": -58.4041336
+      },
+      {
+        "icono": "compras",
+        "categoria": "Compras",
+        "nombre": "Alto Palermo",
+        "detalle": "Av. Santa Fe 3253",
+        "distancia": "~5 cuadras",
+        "lat": -34.588556,
+        "lon": -58.410667
+      },
+      {
+        "icono": "parque",
+        "categoria": "Plazas y parques",
+        "nombre": "Parque Las Heras",
+        "detalle": "Juncal y Cnel. Díaz",
+        "distancia": "~5 cuadras",
+        "lat": -34.586545,
+        "lon": -58.408322
+      },
+      {
+        "icono": "parque",
+        "categoria": "Plazas y parques",
+        "nombre": "Plaza Monseñor Miguel de Andrea",
+        "detalle": "Recoleta",
+        "distancia": "~7 cuadras",
+        "lat": -34.5974243,
+        "lon": -58.4071853
+      },
+      {
+        "icono": "parque",
+        "categoria": "Plazas y parques",
+        "nombre": "Plaza República del Paraguay",
+        "detalle": "Recoleta",
+        "distancia": "~8 cuadras",
+        "lat": -34.5891054,
+        "lon": -58.3983899
+      },
+      {
+        "icono": "salud",
+        "categoria": "Salud",
+        "nombre": "Hospital Alemán",
+        "detalle": "Av. Pueyrredón 1640",
+        "distancia": "~5 cuadras",
+        "lat": -34.591949,
+        "lon": -58.401328
+      },
+      {
+        "icono": "salud",
+        "categoria": "Salud",
+        "nombre": "Hospital Rivadavia",
+        "detalle": "Av. Las Heras 2670",
+        "distancia": "~9 cuadras",
+        "lat": -34.584358,
+        "lon": -58.400812
+      },
+      {
+        "icono": "estudio",
+        "categoria": "Universidades",
+        "nombre": "Universidad de Palermo",
+        "detalle": "Mario Bravo 1259",
+        "distancia": "~9 cuadras",
+        "lat": -34.595005,
+        "lon": -58.414739
+      },
+      {
+        "icono": "estudio",
+        "categoria": "Universidades",
+        "nombre": "UBA · Facultad de Ingeniería",
+        "detalle": "Av. Las Heras 2214",
+        "distancia": "~1,0 km",
+        "lat": -34.588399,
+        "lon": -58.396198
+      },
+      {
+        "icono": "museo",
+        "categoria": "Cultura y turismo",
+        "nombre": "Biblioteca Nacional",
+        "detalle": "Agüero 2502",
+        "distancia": "~1,1 km",
+        "lat": -34.584762,
+        "lon": -58.397754
+      },
+      {
+        "icono": "museo",
+        "categoria": "Cultura y turismo",
+        "nombre": "Cementerio de la Recoleta",
+        "detalle": "Junín 1760",
+        "distancia": "~1,3 km",
+        "lat": -34.588138,
+        "lon": -58.392385
+      },
+      {
+        "icono": "museo",
+        "categoria": "Cultura y turismo",
+        "nombre": "Museo Nacional de Bellas Artes",
+        "detalle": "Av. del Libertador 1473",
+        "distancia": "~1,4 km",
+        "lat": -34.583673,
+        "lon": -58.394746
+      }
+    ],
+    "fuente": "Distancias estimadas en línea recta desde la cuadra (1 cuadra ≈ 100 m). Ubicaciones: USIG (Gobierno de la Ciudad de Buenos Aires) y © colaboradores de OpenStreetMap, dic. 2026; los comercios pueden cambiar. «Por qué Recoleta»: Observatorio de Turismo del Ente de Turismo de Buenos Aires (fichas de 8 provincias consultadas, ene.–nov. 2025) y datos abiertos del Gobierno de la Ciudad (datasets Universidades, dic. 2026, y Espacios culturales, oct. 2023), conteos propios por barrio.",
+    "fuente_corta": "Distancias estimadas en línea recta · USIG y © OpenStreetMap",
+    "centro": {
+      "nombre": "Agüero al 1600",
+      "direccion": "Agüero 1650",
+      "lat": -34.591197,
+      "lon": -58.406625
+    },
+    "datos": {
+      "titulo": "Por qué Recoleta",
+      "items": [
+        {
+          "cifra": "Top 3",
+          "titulo": "De los barrios más visitados",
+          "texto": "Entre los turistas argentinos que se alojan en la Ciudad, en las 8 provincias que revisamos.",
+          "fuente": "Ente de Turismo BA, ene.–nov. 2025"
+        },
+        {
+          "cifra": "20",
+          "titulo": "Sedes universitarias: más que cualquier otro barrio",
+          "texto": "Entre ellas, las facultades de Medicina, Derecho e Ingeniería de la UBA.",
+          "fuente": "GCBA, datos abiertos, dic. 2026"
+        },
+        {
+          "cifra": "25",
+          "titulo": "Museos: más que cualquier otro barrio",
+          "texto": "Bellas Artes, Xul Solar y el Museo del Libro y de la Lengua, entre otros.",
+          "fuente": "GCBA, datos abiertos, oct. 2023"
+        }
+      ]
+    }
+  },
+  "mensaje_whatsapp": "Hola, quiero coordinar una visita al 2 ambientes de Agüero al 1600 (Recoleta).",
+  "reel": {
+    "titulo": "Recorré este 2 ambientes\n*con cochera en Recoleta*",
+    "bajada": "Agüero al 1600 · Venta",
+    "guion": [
+      [
+        "intro",
+        900
+      ],
+      [
+        "mostrar"
+      ],
+      [
+        "camara",
+        ".hero .precio",
+        1.07,
+        1800,
+        0.42
+      ],
+      [
+        "mover",
+        "#empezar",
+        900
+      ],
+      [
+        "esperar",
+        250
+      ],
+      [
+        "clic",
+        "#empezar"
+      ],
+      [
+        "compactar"
+      ],
+      [
+        "camara",
+        "inicio",
+        1,
+        600
+      ],
+      [
+        "revelar",
+        "#ficha"
+      ],
+      [
+        "desplazar",
+        "#ficha",
+        1000
+      ],
+      [
+        "esperar",
+        2600
+      ],
+      [
+        "revelar",
+        "#recorrido"
+      ],
+      [
+        "desplazar",
+        "#recorrido",
+        900
+      ],
+      [
+        "mover",
+        ".tile[data-i=\"0\"]",
+        600
+      ],
+      [
+        "esperar",
+        120
+      ],
+      [
+        "clic",
+        ".tile[data-i=\"0\"]"
+      ],
+      [
+        "esperar",
+        3200
+      ],
+      [
+        "mover",
+        ".nav-sig",
+        500
+      ],
+      [
+        "clic",
+        ".nav-sig"
+      ],
+      [
+        "esperar",
+        2100
+      ],
+      [
+        "clic",
+        ".nav-sig"
+      ],
+      [
+        "esperar",
+        1700
+      ],
+      [
+        "clic",
+        ".nav-sig"
+      ],
+      [
+        "esperar",
+        2500
+      ],
+      [
+        "mover",
+        ".cerrar",
+        500
+      ],
+      [
+        "clic",
+        ".cerrar"
+      ],
+      [
+        "esperar",
+        250
+      ],
+      [
+        "mover",
+        ".tab[data-g=\"1\"]",
+        500
+      ],
+      [
+        "clic",
+        ".tab[data-g=\"1\"]"
+      ],
+      [
+        "esperar",
+        300
+      ],
+      [
+        "mover",
+        ".tile[data-i=\"7\"]",
+        500
+      ],
+      [
+        "clic",
+        ".tile[data-i=\"7\"]"
+      ],
+      [
+        "esperar",
+        2600
+      ],
+      [
+        "mover",
+        ".cerrar",
+        500
+      ],
+      [
+        "clic",
+        ".cerrar"
+      ],
+      [
+        "esperar",
+        150
+      ],
+      [
+        "ocultar"
+      ],
+      [
+        "revelar",
+        "#oportunidad"
+      ],
+      [
+        "desplazar",
+        "#oportunidad",
+        1100
+      ],
+      [
+        "esperar",
+        4200
+      ],
+      [
+        "revelar",
+        "#perfiles"
+      ],
+      [
+        "desplazar",
+        "#perfiles",
+        1100
+      ],
+      [
+        "esperar",
+        4000
+      ],
+      [
+        "revelar",
+        "#zona"
+      ],
+      [
+        "desplazar",
+        "#zona",
+        1100
+      ],
+      [
+        "esperar",
+        1000
+      ],
+      [
+        "mover",
+        ".pin[data-k=\"0\"]",
+        600
+      ],
+      [
+        "clic",
+        ".pin[data-k=\"0\"]"
+      ],
+      [
+        "esperar",
+        1500
+      ],
+      [
+        "mover",
+        ".pin[data-k=\"3\"]",
+        600
+      ],
+      [
+        "clic",
+        ".pin[data-k=\"3\"]"
+      ],
+      [
+        "esperar",
+        1500
+      ],
+      [
+        "mover",
+        ".pin[data-k=\"14\"]",
+        600
+      ],
+      [
+        "clic",
+        ".pin[data-k=\"14\"]"
+      ],
+      [
+        "esperar",
+        1700
+      ],
+      [
+        "desplazar",
+        "#contacto",
+        1100
+      ],
+      [
+        "esperar",
+        1300
+      ],
+      [
+        "final",
+        3400
+      ]
+    ],
+    "final": {
+      "titulo": "Agüero al 1600\nRecoleta",
+      "cta": "Coordiná tu visita"
+    }
+  },
+  "angulo_ms": 1500
+}

@@ -1,0 +1,244 @@
+{
+  "nombre": "obra-nueva-norte-sur",
+  "fps": 30,
+  "formatos": [
+    "9x16",
+    "4x5"
+  ],
+  "cola": 0.4,
+  "etiqueta": "OBRA NUEVA EN CABA",
+  "_datos": "Todo número sale de investigacion/datos/mercado.csv (filas del 2026-12-10) e investigacion/hallazgos/2026-12-10-obra-nueva-norte-sur.md. Tiempos (t) en segundos desde el inicio de cada escena, alineados a la voz (palabras.json).",
+  "escenas": [
+    {
+      "id": "hook",
+      "tipo": "numero",
+      "dur": 5.45,
+      "numero": "9",
+      "de": "de cada 10",
+      "texto": "edificios nuevos se levantaron donde antes había una *casa baja*",
+      "t_texto": 0.3,
+      "iconos": {
+        "total": 10,
+        "destacados": 9,
+        "de": "casa",
+        "a": "edificio",
+        "t": 0.5,
+        "t_cambio": 2.9,
+        "paso_cambio": 0.12
+      },
+      "nota": "Sobre lotes con casas o locales de hasta 2 pisos (permisos 2016–2025).\nFuente: relevamiento Terres, vía Informe Construcción.",
+      "t_etiqueta": -1,
+      "t_de": -1
+    },
+    {
+      "id": "mapa",
+      "tipo": "mapa",
+      "dur": 7.65,
+      "etiqueta": "PERMISOS DE OBRA 2016–2025",
+      "grupos": [
+        {
+          "nombre": "Norte y noroeste",
+          "color": "celeste",
+          "t": 1.1,
+          "t_nombre": 1.1,
+          "barrios": [
+            "Núñez",
+            "Saavedra",
+            "Coghlan",
+            "Belgrano",
+            "Villa Urquiza",
+            "Colegiales",
+            "Chacarita",
+            "Palermo",
+            "Villa Crespo"
+          ],
+          "barras": [
+            {
+              "etiqueta": "m² nuevos",
+              "valor": 48.5,
+              "t": 2.6,
+              "paso": 0.5
+            },
+            {
+              "etiqueta": "terrenos",
+              "valor": 29,
+              "t": 5.0,
+              "tenue": true,
+              "paso": 1
+            }
+          ]
+        },
+        {
+          "nombre": "Sur",
+          "color": "naranja",
+          "t": 1.8,
+          "t_nombre": 1.8,
+          "detalle": "La Boca, Barracas, Parque Patricios, Nueva Pompeya, Villa Soldati, Villa Lugano, Mataderos, Liniers y otros",
+          "barrios": [
+            "La Boca",
+            "Barracas",
+            "Parque Patricios",
+            "Nueva Pompeya",
+            "Villa Soldati",
+            "Villa Lugano",
+            "Mataderos",
+            "Liniers"
+          ],
+          "barras": [
+            {
+              "etiqueta": "m² nuevos",
+              "valor": 8.5,
+              "t": 2.8,
+              "paso": 0.5
+            },
+            {
+              "etiqueta": "terrenos",
+              "valor": 25,
+              "t": 5.4,
+              "tenue": true,
+              "paso": 1
+            }
+          ]
+        }
+      ],
+      "nota": "Sur: solo se pintan los barrios que nombra el relevamiento (hay otros).\nFuente: relevamiento Terres, vía Informe Construcción.",
+      "zona": {
+        "9x16": {
+          "c0": "11.5%",
+          "c1": "60.5%"
+        }
+      }
+    },
+    {
+      "id": "foco",
+      "tipo": "mapa",
+      "dur": 7.1,
+      "etiqueta": "RECAMBIO DESDE 2017",
+      "encuadre": {
+        "desde": "ciudad",
+        "hasta": [
+          "Coghlan",
+          "Colegiales",
+          "Villa Urquiza",
+          "Saavedra"
+        ],
+        "t": 0.0,
+        "dur": 1.1,
+        "margen": 0.18,
+        "cubrir_desde": true
+      },
+      "grupos": [
+        {
+          "color": "celeste",
+          "barrios": [
+            "Coghlan",
+            "Colegiales",
+            "Villa Urquiza",
+            "Saavedra"
+          ],
+          "tiempos": [
+            0.2,
+            0.9,
+            2.1,
+            2.7
+          ],
+          "opacidad": 0.5
+        }
+      ],
+      "rotulos": [
+        {
+          "barrio": "Coghlan",
+          "t": 0.5
+        },
+        {
+          "barrio": "Colegiales",
+          "t": 1.0
+        },
+        {
+          "barrio": "Villa Urquiza",
+          "t": 2.1
+        },
+        {
+          "barrio": "Saavedra",
+          "t": 2.7
+        }
+      ],
+      "dato": {
+        "texto": "Al menos *1 de cada 20* casas bajas ya es un edificio",
+        "t": 3.5,
+        "iconos": {
+          "total": 20,
+          "destacados": 1,
+          "de": "casa",
+          "a": "edificio",
+          "t": 3.8,
+          "paso": 0.03,
+          "t_cambio": 5.8,
+          "columnas": {
+            "9x16": 10,
+            "4x5": 5
+          }
+        }
+      },
+      "nota": "Sobre las casas bajas que había en 2017.\nFuente: relevamiento Terres, vía Informe Construcción."
+    },
+    {
+      "id": "porque",
+      "tipo": "comparar",
+      "dur": 10.0,
+      "etiqueta": "PRECIO VS. COSTO",
+      "titulo": "¿Por qué?",
+      "tarjeta": {
+        "icono": "obra",
+        "texto": "Costo de obra: *parecido en toda la Ciudad*",
+        "t": 0.9
+      },
+      "columnas": [
+        {
+          "nombre": "Belgrano",
+          "sub": "a estrenar",
+          "valor": 3900,
+          "prefijo": "~USD ",
+          "unidad": "/m²",
+          "color": "celeste",
+          "t": 3.15,
+          "t_nombre": 1.4,
+          "paso": 100,
+          "dur": 0.5
+        },
+        {
+          "nombre": "Nueva Pompeya",
+          "sub": "a estrenar",
+          "valor": 2000,
+          "prefijo": "~USD ",
+          "unidad": "/m²",
+          "color": "naranja",
+          "t": 7.4,
+          "t_nombre": 1.4,
+          "paso": 100,
+          "dur": 0.5
+        }
+      ],
+      "nota": "Precio publicado del m² a estrenar, aproximado, julio de 2026.\nFuente: relevamiento Terres, vía Informe Construcción."
+    },
+    {
+      "id": "giro",
+      "tipo": "pregunta",
+      "dur": 7.2,
+      "etiqueta": "SI PENSÁS VENDER",
+      "titulo": "¿Tu casa o PH vale más *como terreno*?",
+      "ilustracion": {
+        "t_casa": 0.5,
+        "t_lote": 1.0,
+        "t_envolvente": 3.0,
+        "t_texto": 4.5,
+        "lote": "LOTE",
+        "texto": "lo que permite|el Código"
+      },
+      "pildora": {
+        "texto": "Tasala también como terreno",
+        "t": 3.0
+      }
+    }
+  ]
+}

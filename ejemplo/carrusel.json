@@ -1,0 +1,18 @@
+{
+  "nombre": "errores-que-frenan-la-venta",
+  "placas": [
+    {"tipo": "portada", "titulo": "Publicaste tu depto y *no te llaman*", "bajada": "5 errores que frenan la venta",
+     "imagen": "../mis-imagenes/fachada-belgrano.jpg"},
+    {"tipo": "texto", "numero": "01", "titulo": "Salir con un precio *a ojo*",
+     "cuerpo": "Si el precio no sale de una tasación con datos del barrio, el aviso queda caro y nadie consulta."},
+    {"tipo": "texto", "numero": "02", "titulo": "Fotos de celular *a la noche*",
+     "cuerpo": "La primera foto decide si alguien entra al aviso. Luz natural y ambientes ordenados."},
+    {"tipo": "lista", "titulo": "03 · Antes de publicar, *tené listo*:",
+     "items": ["Escritura y planos", "Libre deuda de expensas", "Si es herencia: la sucesión"]},
+    {"tipo": "dato", "valor": "[X] %", "etiqueta": "brecha entre publicado y cierre", "nota": "Ejemplo: reemplazalo por un dato con fuente de investigacion/datos/", "fondo": "acento"},
+    {"tipo": "imagen", "imagen": "../mis-imagenes/living-luminoso.jpg", "titulo": "04 · No responder *rápido*",
+     "cuerpo": "Quien consulta suele mirar varias propiedades a la vez."},
+    {"tipo": "cita", "texto": "Bajamos el precio a lo que decía la tasación y en dos semanas teníamos visitas.", "autor": "Ejemplo de testimonio (reemplazar por uno real y autorizado)"},
+    {"tipo": "cierre", "titulo": "¿Querés saber cuánto vale tu propiedad?", "cta": "Pedí tu tasación", "bajada": "Tasamos sin cargo en CABA"}
+  ]
+}

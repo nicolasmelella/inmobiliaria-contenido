@@ -1,0 +1,223 @@
+{
+  "nombre": "dos-deptos-mismo-edificio",
+  "fps": 30,
+  "formatos": [
+    "9x16",
+    "4x5"
+  ],
+  "cola": 0.4,
+  "etiqueta": "SI PENSÁS VENDER",
+  "_datos": "A y B son un EJEMPLO ILUSTRATIVO (no clientes ni operaciones reales); sus precios se apoyan en el cierre de un 2 amb usado en Belgrano (Índice M² Real 2026: 2.676 USD/m², mercado.csv fila del 2026-12-11). Datos de mercado: investigacion/datos/mercado.csv (filas del 2026-12-11: brecha 4,75 % sept. 2026; 90 días hasta la reserva (estimación de operadores, sin nombre en pantalla); 240 días publicado, Zipcode; stock récord desde 2015, Estadística Ciudad). Tiempos (t) en segundos desde el inicio de cada escena, alineados a trabajo/dos-deptos-mismo-edificio/palabras.json (v6: voz propia del usuario, clon «ml», a 1.05, estabilidad 0.7, similitud 0.95; tiempos de la v5 (voz de Mauricio) llevados a la voz nueva con motor/realinear.py; la barra «~8 meses» termina de llenarse durante «ocho». Las tarjetas dicen Vendido/Publicado, como el guion).",
+  "escenas": [
+    {
+      "id": "edificio",
+      "tipo": "edificio",
+      "dur": 16.15,
+      "t_etiqueta": -1,
+      "zona": {
+        "9x16": {
+          "c0": "9%",
+          "c1": "57%"
+        }
+      },
+      "sello": {
+        "texto": "Ejemplo ilustrativo",
+        "t": -1
+      },
+      "edificio": {
+        "t": -1,
+        "t_unidades": -1,
+        "pisos": 6,
+        "piso": 3
+      },
+      "unidades": [
+        {
+          "letra": "A",
+          "color": "celeste",
+          "estado": "Vendido",
+          "check": true,
+          "t": -1,
+          "t_estado": 2.85,
+          "precio": 138000,
+          "prefijo": "USD ",
+          "t_precio": -1,
+          "sub": "cerca de lo que se paga hoy en la zona",
+          "t_sub": 9.9,
+          "t_resalte": 7.9,
+          "escala_resalte": 0.07
+        },
+        {
+          "letra": "B",
+          "color": "naranja",
+          "estado": "Publicado",
+          "t": -1,
+          "t_estado": 3.94,
+          "precio": 165000,
+          "prefijo": "USD ",
+          "t_precio": -1,
+          "sub": "el valor que imaginaba",
+          "t_sub": 14.81,
+          "t_resalte": 12.95,
+          "escala_resalte": 0.07
+        }
+      ]
+    },
+    {
+      "id": "cifras",
+      "tipo": "cifras",
+      "dur": 11.84,
+      "etiqueta": "MERCADO EN CABA",
+      "principal": {
+        "valor": 4.75,
+        "dec": 2,
+        "prefijo": "−",
+        "unidad": " %",
+        "t": 2.47,
+        "dur": 0.6,
+        "t_texto": 0.24,
+        "texto": "lo que se vende cierra, en promedio, *debajo del precio publicado*"
+      },
+      "barras": [
+        {
+          "nombre": "Lo que se vende: *se reserva en*",
+          "valor": 3,
+          "prefijo": "~",
+          "unidad": " meses",
+          "color": "celeste",
+          "t": 6.34,
+          "t_nombre": 6.11,
+          "dur": 0.6,
+          "paso": 1
+        },
+        {
+          "nombre": "El aviso promedio: *queda publicado*",
+          "valor": 8,
+          "prefijo": "~",
+          "unidad": " meses",
+          "color": "naranja",
+          "t": 10.85,
+          "t_nombre": 8.37,
+          "dur": 0.7,
+          "paso": 1
+        }
+      ],
+      "nota": "Cierre y brecha: Índice M² Real (RE/MAX, UCEMA, Reporte Inmobiliario), sept. 2026.\nDías hasta la reserva: estimación de operadores del mercado inmobiliario, CABA, nov. 2026 · Días publicado: Zipcode, oct. 2026."
+    },
+    {
+      "id": "contexto",
+      "tipo": "tarjetas",
+      "dur": 4.1,
+      "etiqueta": "MERCADO EN CABA",
+      "tarjetas": [
+        {
+          "icono": "edificio",
+          "texto": "Oferta: *récord desde 2015*",
+          "t": 0.05
+        }
+      ],
+      "celular": {
+        "t": 2.33,
+        "t_texto": 2.85,
+        "busqueda": "Comparar avisos",
+        "filas": 3,
+        "marcados": 2,
+        "texto": "*Compara*"
+      },
+      "nota": "Oferta: Estadística Ciudad, 2.º trim. 2026.",
+      "stock": {
+        "t": 0.42,
+        "dur": 1.5,
+        "t_brillo": 1.57,
+        "texto": "Departamentos\nen venta",
+        "t_mover": 1.77
+      }
+    },
+    {
+      "id": "valor",
+      "tipo": "frase",
+      "dur": 4.18,
+      "etiqueta": "TASACIÓN",
+      "partes": [
+        {
+          "texto": "Valor =",
+          "t": 0.06
+        },
+        {
+          "texto": "*ventas reales*",
+          "t": 1.64
+        }
+      ],
+      "t_etiqueta": -1
+    },
+    {
+      "id": "nosotros",
+      "tipo": "frase",
+      "dur": 5.32,
+      "etiqueta": "",
+      "partes": [
+        {
+          "texto": "*Proyecto Dos*",
+          "clase": "media",
+          "t": 0.06
+        }
+      ],
+      "items": [
+        {
+          "icono": "chart-column",
+          "texto": "*Datos de cierre*",
+          "t": 0.9
+        },
+        {
+          "icono": "route",
+          "texto": "Estrategia de venta",
+          "t": 2.66
+        }
+      ]
+    },
+    {
+      "id": "vuelta",
+      "tipo": "edificio",
+      "dur": 4.42,
+      "t_etiqueta": -1,
+      "zona": {
+        "9x16": {
+          "c0": "9%",
+          "c1": "57%"
+        }
+      },
+      "sello": {
+        "texto": "Ejemplo ilustrativo",
+        "t": -1
+      },
+      "edificio": {
+        "t": -1,
+        "t_unidades": -1,
+        "pisos": 6,
+        "piso": 3
+      },
+      "unidades": [
+        {
+          "letra": "A",
+          "color": "celeste",
+          "estado": "Vendido",
+          "check": true,
+          "t": -1,
+          "precio": 138000,
+          "prefijo": "USD ",
+          "t_resalte": 1.22,
+          "escala_resalte": 0.07
+        },
+        {
+          "letra": "B",
+          "color": "naranja",
+          "estado": "Publicado",
+          "t": -1,
+          "precio": 165000,
+          "prefijo": "USD ",
+          "t_resalte": 1.37,
+          "escala_resalte": 0.07
+        }
+      ]
+    }
+  ]
+}
