@@ -1,0 +1,29 @@
+{
+  "salida": "../../salida/dos-deptos-mismo-edificio/video.mp4",
+  "formatos": ["9x16", "4x5"],
+  "fps": 30,
+  "voz": "../../trabajo/dos-deptos-mismo-edificio/voz.mp3",
+  "subtitulos": "../../trabajo/dos-deptos-mismo-edificio/subs.ass",
+  "subtitulos_pos": {"4x5": 0.745},
+  "transicion": "fundido",
+  "transicion_dur": 0.3,
+  "escenas": [
+    {"src": "../../trabajo/dos-deptos-mismo-edificio/escenas/{formato}/edificio.mp4", "dur": 16.6},
+    {"src": "../../trabajo/dos-deptos-mismo-edificio/escenas/{formato}/linea.mp4", "dur": 5.9},
+    {"src": "../../trabajo/dos-deptos-mismo-edificio/escenas/{formato}/cifras.mp4", "dur": 11.3},
+    {"src": "../../trabajo/dos-deptos-mismo-edificio/escenas/{formato}/contexto.mp4", "dur": 10.1},
+    {"src": "../../trabajo/dos-deptos-mismo-edificio/escenas/{formato}/valor.mp4", "dur": 6.0},
+    {"src": "../../trabajo/dos-deptos-mismo-edificio/escenas/{formato}/nosotros.mp4", "dur": 7.9},
+    {"src": "../../trabajo/dos-deptos-mismo-edificio/escenas/{formato}/vuelta.mp4", "dur": 5.5}
+  ],
+  "cierre": {
+    "dur": 4.5,
+    "cta": "PEDÍ TU TASACIÓN",
+    "logo": "../../marca/logo.png",
+    "ancho_logo": 0.42,
+    "nota": [
+      "Ejemplo ilustrativo.",
+      "Cierre y brecha: Índice M² Real (RE/MAX, UCEMA, Reporte Inmobiliario), sept. 2026 · Días hasta la reserva: relevamiento de operaciones en CABA, 2026 · Días publicado: Zipcode, oct. 2026 · Oferta: Estadística Ciudad, 2.º trim. 2026 · Precios: Índice M² Real, −0,4 % interanual."
+    ]
+  }
+}

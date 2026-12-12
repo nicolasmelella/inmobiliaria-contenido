@@ -132,15 +132,26 @@ if command -v node >/dev/null && [ -d node_modules/lucide-static ]; then
    "columnas": [{"nombre": "A", "valor": 3900, "prefijo": "USD ", "unidad": "/m²", "t": 0.2, "paso": 100},
                 {"nombre": "B", "valor": 2000, "prefijo": "USD ", "unidad": "/m²", "t": 0.4, "paso": 100}]},
   {"id": "p", "tipo": "pregunta", "dur": 1.0, "titulo": "¿Vale más *como terreno*?",
-   "ilustracion": {"t_casa": 0, "t_envolvente": 0.3}, "pildora": {"texto": "Tasala", "t": 0.3}}
+   "ilustracion": {"t_casa": 0, "t_envolvente": 0.3}, "pildora": {"texto": "Tasala", "t": 0.3}},
+  {"id": "e", "tipo": "edificio", "dur": 0.5, "sello": {"texto": "Ejemplo ilustrativo", "t": -1},
+   "unidades": [{"letra": "A", "estado": "Reservado", "check": true, "precio": 138000, "t_precio": 0.1},
+                {"letra": "B", "color": "naranja", "estado": "En venta", "precio": 165000, "t_precio": 0.2}]},
+  {"id": "l", "tipo": "linea", "dur": 0.5, "filas": [{"letra": "A", "hasta": 3, "dur": 0.2, "estado": {"texto": "mes 3", "check": true}},
+   {"letra": "B", "color": "naranja", "dur": 0.4, "estado": {"texto": "sigue"}}]},
+  {"id": "k", "tipo": "cifras", "dur": 0.5, "principal": {"valor": 4.75, "dec": 2, "prefijo": "−", "unidad": " %", "texto": "dato"},
+   "barras": [{"nombre": "a", "valor": 3, "unidad": " meses"}, {"nombre": "b", "valor": 8, "unidad": " meses"}]},
+  {"id": "t", "tipo": "tarjetas", "dur": 0.5, "tarjetas": [{"icono": "edificio", "texto": "Oferta: *récord*"}], "celular": {"t": 0.1, "texto": "compara"}},
+  {"id": "f", "tipo": "frase", "dur": 0.5, "sin_logo": true, "logo": {"t": 0}, "partes": [{"texto": "Valor ="}],
+   "items": [{"icono": "chart-column", "texto": "Tasación"}]}
  ]}
 EOF
   node motor/escenas/escenas.mjs "$X/escenas.json" --salida "$X/clips" --borrador >/dev/null
   [ "$(dim "$X/clips/9x16/n.mp4")" = "540,960" ] && [ "$(dim "$X/clips/4x5/p.mp4")" = "540,676" ] || { echo "FALLA escenas"; exit 1; }
+  for c in e l k t f; do [ "$(dim "$X/clips/4x5/$c.mp4")" = "540,676" ] || { echo "FALLA escena $c"; exit 1; }; done
   printf '{"salida": "out/v.mp4", "fps": 15, "transicion": "fundido", "transicion_dur": 0.2, "escenas": [{"src": "clips/{formato}/n.mp4", "dur": 1.0}, {"src": "clips/{formato}/c.mp4", "dur": 1.0}, {"src": "clips/{formato}/p.mp4", "dur": 1.0}], "cierre": {"dur": 1.0, "cta": "Pedí tu tasación", "nota": "Fuente: prueba de humo"}}' > "$X/plan.json"
   python3 motor/armar.py "$X/plan.json" --borrador >/dev/null
   [ "$(dim "$X/out/v_9x16_borrador.mp4")" = "540,960" ] && [ "$(dim "$X/out/v_4x5_borrador.mp4")" = "540,676" ] || { echo "FALLA escenas+armar"; exit 1; }
-  echo "escenas OK (numero, comparar, pregunta -> armar 9:16 y 4:5)"
+  echo "escenas OK (numero, comparar, pregunta, edificio, linea, cifras, tarjetas, frase -> armar 9:16 y 4:5)"
   # Mapa de la zona (necesita la red de USIG, salvo que las teselas ya estén en trabajo/cache-mapas)
   printf '{"zona":{"centro":{"lat":-34.591197,"lon":-58.406625},"items":[{"nombre":"x","lat":-34.588556,"lon":-58.410667},{"nombre":"sin ubicar"}]}}' > "$F/mapa.json"
   if python3 motor/mapa.py "$F/mapa.json" --salida "$T/mapa" >/dev/null 2>&1; then

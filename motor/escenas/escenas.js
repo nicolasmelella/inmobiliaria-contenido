@@ -42,7 +42,8 @@
   const raiz = document.getElementById('escenario');
   raiz.innerHTML = `<div id="brillo"><i class="b1"></i><i class="b2"></i></div>
     <header class="cab"><img src="logo.png" alt="">${E.etiqueta ?? D.etiqueta ? `<span class="eyebrow">${esc(E.etiqueta ?? D.etiqueta)}</span>` : ''}</header>
-    <section class="contenido"></section>
+    ${E.sello ? `<div class="sello">${rico(E.sello.texto || E.sello)}</div>` : ''}
+    <section class="contenido${E.sello ? ' con-sello' : ''}"></section>
     ${E.nota ? `<div class="nota">${rico(E.nota)}</div>` : ''}`;
   const C = raiz.querySelector('.contenido');
   if (E.zona?.[F]) {  // zona de contenido propia de esta escena: {"9x16": {"c0": "11.5%", "c1": "60.5%"}}
@@ -56,6 +57,8 @@
   });
   entra(raiz.querySelector('.eyebrow'), E.t_etiqueta ?? 0, { dur: .4, dy: 6 });
   entra(raiz.querySelector('.nota'), E.t_nota ?? .3, { dur: .5, dy: 4 });
+  entra(raiz.querySelector('.sello'), E.sello?.t ?? -1, { dur: .45, dy: 6, escala: .9 });
+  if (E.sin_logo) raiz.querySelector('.cab img').style.visibility = 'hidden';
 
   // fila/grilla de íconos que cambian de A a B ("casa" -> "edificio")
   function iconos(cfg, t0) {
@@ -303,6 +306,154 @@
       casa.style.opacity = p * (1 - .45 * q); casa.style.transform = `translateY(${(1 - p) * 10}px)`;
     });
     if (E.pildora) entra(C.querySelector('.pildora'), E.pildora.t ?? te, { dy: 8, escala: .85, e: 'pop' });
+  };
+
+
+  // ---------- edificio con dos unidades (A y B) ----------
+  // Edificio ilustrado (no es una propiedad real): pisos con dos ventanas cada uno; en el piso "piso" se encienden
+  // las unidades. Debajo (9:16) o al costado (4:5), una tarjeta por unidad con estado y precio.
+  TIPOS.edificio = () => {
+    const B = E.edificio || {}, U = E.unidades || [];
+    const pisos = B.pisos || 6, piso = B.piso ?? 3;  // piso desde abajo (1 = el de abajo)
+    const x0 = 30, ancho = 160, techo = 40, suelo = 290, hp = (suelo - 40 - techo) / pisos;
+    const vw = 50, vh = Math.min(26, hp * .62), gx = (ancho - 2 * vw) / 3;
+    let ventanas = '';
+    for (let k = 0; k < pisos; k++) {
+      const y = techo + 12 + k * hp, nro = pisos - k;
+      for (let c = 0; c < 2; c++) {
+        const x = x0 + gx + c * (vw + gx);
+        const u = nro === piso ? U[c] : null;
+        ventanas += `<g class="vent${u ? ' unidad' : ''}" data-k="${k}" data-c="${c}">
+          <rect x="${x}" y="${y}" width="${vw}" height="${vh}" rx="3" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.32)" stroke-width="1.4"/>
+          ${u ? `<rect class="luz" x="${x}" y="${y}" width="${vw}" height="${vh}" rx="3" fill="${color(u.color)}" fill-opacity="0" stroke="${color(u.color)}" stroke-width="2.2" stroke-opacity="0"/>
+          <text class="letra" x="${x + vw / 2}" y="${y + vh / 2 + 6}" text-anchor="middle" font-size="17" font-weight="700" fill="#fff" opacity="0">${esc(u.letra)}</text>` : ''}</g>`;
+      }
+    }
+    const svg = `<svg viewBox="0 0 220 300" preserveAspectRatio="xMidYMid meet">
+      <line x1="4" y1="${suelo}" x2="216" y2="${suelo}" stroke="rgba(255,255,255,.5)" stroke-width="2"/>
+      <g class="cuerpo-edif"><rect x="${x0}" y="${techo}" width="${ancho}" height="${suelo - techo}" rx="4" fill="rgba(39,82,158,.22)" stroke="#fff" stroke-width="2.2"/>
+        <rect x="${x0 - 6}" y="${techo - 8}" width="${ancho + 12}" height="10" rx="3" fill="rgba(255,255,255,.08)" stroke="#fff" stroke-width="2"/>
+        <path d="M${x0 + ancho / 2 - 16} ${suelo} V${suelo - 34} H${x0 + ancho / 2 + 16} V${suelo}" fill="rgba(255,255,255,.06)" stroke="#fff" stroke-width="2"/>
+        ${ventanas}</g></svg>`;
+    const tarjeta = u => `<div class="unidad-t" style="--c:${color(u.color)}"><div class="cab-u"><span class="letra-u">${esc(u.letra)}</span>
+        ${u.estado ? `<span class="estado${u.check ? ' ok' : ''}">${u.check ? ico('check') : ''}${rico(u.estado)}</span>` : ''}</div>
+        ${u.precio != null ? `<div class="precio"></div>` : ''}${u.sub ? `<div class="sub">${rico(u.sub)}</div>` : ''}</div>`;
+    C.innerHTML = `<div class="edif">${E.titulo ? `<div class="titulo">${rico(E.titulo)}</div>` : ''}
+      <div class="cuerpo"><div class="ilus">${svg}</div><div class="unidades">${U.map(tarjeta).join('')}</div></div>
+      ${E.texto ? `<div class="texto">${rico(E.texto.texto ?? E.texto)}</div>` : ''}</div>`;
+    entra(C.querySelector('.titulo'), E.t_titulo ?? 0, { dy: 10 });
+    entra(C.querySelector('.texto'), E.texto?.t ?? 0, { dy: 10 });
+    const t0 = B.t ?? 0;
+    entra(C.querySelector('.cuerpo-edif'), t0, { dur: .6, dy: 18 });
+    C.querySelectorAll('.vent').forEach(v => {  // las ventanas aparecen de abajo hacia arriba
+      const k = +v.dataset.k, c = +v.dataset.c;
+      tw(t0 + .2 + (pisos - 1 - k) * .06 + c * .03, .3, p => { v.style.opacity = p; });
+    });
+    const tu = B.t_unidades ?? t0 + .6;
+    C.querySelectorAll('.unidad').forEach((v, i) => {
+      const luz = v.querySelector('.luz'), le = v.querySelector('.letra');
+      tw(tu + i * .15, .5, p => { luz.setAttribute('fill-opacity', .55 * p); luz.setAttribute('stroke-opacity', p); le.setAttribute('opacity', p); }, 'out');
+    });
+    C.querySelectorAll('.unidad-t').forEach((el, i) => {
+      const u = U[i];
+      entra(el, u.t ?? tu + i * .15, { dy: 10 });
+      entra(el.querySelector('.estado'), u.t_estado ?? -1, { dur: .45, dy: 4, escala: .8, e: 'pop' });
+      entra(el.querySelector('.sub'), u.t_sub ?? -1, { dur: .45, dy: 4 });
+      const pr = el.querySelector('.precio');
+      if (pr) {
+        const tp = u.t_precio ?? -1;
+        tw(tp, .2, p => { pr.style.opacity = p; });
+        contar(pr, tp, u.dur_precio ?? .6, u.precio, { pre: esc(u.prefijo ?? 'USD '), paso: u.paso, desde: u.desde ?? 0 });
+      }
+    });
+  };
+
+  // ---------- línea de tiempo (meses) ----------
+  // Una fila por caso: la barra crece hasta "hasta" (mes) y muestra su estado; sin "hasta", sigue con una flecha.
+  TIPOS.linea = () => {
+    const meses = E.meses || 6;
+    C.innerHTML = `<div class="linea">${E.titulo ? `<div class="titulo">${rico(E.titulo)}</div>` : ''}<div class="filas">${(E.filas || []).map(f => `
+      <div class="fila-l" style="--c:${color(f.color)}"><span class="letra-u">${esc(f.letra)}</span><div class="pista-l"><div class="barra-l"></div>
+        <span class="punta">${ico('move-right')}</span>${f.estado ? `<span class="estado${f.estado.check ? ' ok' : ''}">${f.estado.check ? ico('check') : ''}${rico(f.estado.texto)}</span>` : ''}</div></div>`).join('')}
+      <div class="fila-l eje"><span class="letra-u"></span><div class="pista-l">${Array.from({ length: meses + 1 }, (_, i) => `<span class="tick" style="left:${100 * i / meses}%"><i></i>${i}</span>`).join('')}</div></div>
+      <div class="eje-t">${rico(E.eje || 'meses publicado')}</div></div></div>`;
+    entra(C.querySelector('.titulo'), 0, { dy: 8 });
+    entra(C.querySelector('.eje'), E.t_eje ?? 0, { dy: 6 });
+    entra(C.querySelector('.eje-t'), E.t_eje ?? 0, { dy: 6 });
+    C.querySelectorAll('.fila-l:not(.eje)').forEach((el, i) => {
+      const f = E.filas[i], barra = el.querySelector('.barra-l'), punta = el.querySelector('.punta'), est = el.querySelector('.estado');
+      const pista = el.querySelector('.pista-l').clientWidth;
+      const sigue = f.hasta == null, fin = sigue ? 1 : f.hasta / meses;
+      entra(el.querySelector('.letra-u'), (f.t ?? 0) - .3, { dy: 6, escala: .8, e: 'pop' });
+      tw(f.t ?? 0, f.dur ?? 1, p => { barra.style.width = pista * fin * p + 'px'; punta.style.left = pista * fin * p + 'px'; }, f.easing || 'lineal');  // lineal: misma velocidad en todas las filas si dur es proporcional
+      punta.style.display = sigue ? '' : 'none';
+      tw(f.t ?? 0, .2, p => { punta.style.opacity = p; });
+      if (est) {
+        if (!sigue) est.style.left = Math.min(pista * fin + 10, pista - est.offsetWidth) + 'px';
+        else est.classList.add('arriba');  // la que sigue: el estado va arriba del final de la barra
+        entra(est, f.estado.t ?? (f.t ?? 0) + (f.dur ?? 1), { dur: .45, dy: 4, escala: .8, e: 'pop' });
+      }
+    });
+  };
+
+  // ---------- cifras: un número grande + barras horizontales comparadas ----------
+  TIPOS.cifras = () => {
+    const P = E.principal, Bs = E.barras || [];
+    C.innerHTML = `<div class="cifras">${E.titulo ? `<div class="titulo">${rico(E.titulo)}</div>` : ''}
+      ${P ? `<div class="principal"><div class="n"></div><div class="texto">${rico(P.texto || '')}</div></div>` : ''}
+      <div class="barras-h">${Bs.map(b => `<div class="bh" style="--c:${color(b.color)}"><div class="et">${rico(b.nombre)}</div>
+        <div class="pista-h"><div class="barra-h"></div><div class="val"></div></div></div>`).join('')}</div></div>`;
+    entra(C.querySelector('.titulo'), E.t_titulo ?? 0, { dy: 8 });
+    if (P) {
+      const n = C.querySelector('.principal .n');
+      tw(P.t ?? 0, .25, p => { n.style.opacity = p; });
+      tw(P.t ?? 0, .7, p => { n.style.transform = `scale(${1.25 - .25 * p})`; }, 'pop');
+      contar(n, P.t ?? 0, P.dur ?? .7, P.valor, { pre: esc(P.prefijo || ''), suf: P.unidad ? `<small>${esc(P.unidad)}</small>` : '', paso: P.paso, dec: P.dec });
+      entra(C.querySelector('.principal .texto'), P.t_texto ?? (P.t ?? 0) - .3, { dy: 8 });
+    }
+    const max = E.max ?? Math.max(...Bs.map(b => b.valor));
+    C.querySelectorAll('.bh').forEach((el, i) => {
+      const b = Bs[i], barra = el.querySelector('.barra-h'), val = el.querySelector('.val');
+      const pista = el.querySelector('.pista-h').clientWidth - (E.ancho_valor ?? 120);
+      entra(el.querySelector('.et'), b.t_nombre ?? (b.t ?? 0) - .3, { dy: 6 });
+      tw(b.t ?? 0, b.dur ?? .7, p => { barra.style.width = Math.max(2, pista * b.valor / max * p) + 'px'; barra.style.opacity = p ? 1 : 0; });
+      tw(b.t ?? 0, .2, p => { val.style.opacity = p; });
+      contar(val, b.t ?? 0, b.dur ?? .7, b.valor, { pre: esc(b.prefijo || ''), suf: b.unidad ? `<small>${esc(b.unidad)}</small>` : '', paso: b.paso });
+    });
+  };
+
+  // ---------- tarjetas de contexto + celular con un comparador (ilustración, sin datos) ----------
+  TIPOS.tarjetas = () => {
+    const T = E.tarjetas || [], K = E.celular;
+    const filas = K ? Array.from({ length: K.filas || 3 }, (_, i) => `<div class="aviso"><span class="mini">${ico('edificio')}</span>
+      <div class="lineas"><i style="width:${[78, 64, 72, 58][i % 4]}%"></i><i style="width:${[46, 52, 40, 50][i % 4]}%"></i></div>
+      <span class="cmp${i < (K.marcados ?? 2) ? ' si' : ''}">${ico('check')}</span></div>`).join('') : '';
+    C.innerHTML = `<div class="tarjetas-esc">${E.titulo ? `<div class="titulo">${rico(E.titulo)}</div>` : ''}<div class="lista">${T.map(x => `<div class="tarjeta">${ico(x.icono || 'edificio')}<div>${rico(x.texto)}</div></div>`).join('')}</div>
+      ${K ? `<div class="comparador"><div class="cel"><div class="isla"></div><div class="buscar">${ico('search')}<span>${rico(K.busqueda || 'Comparar')}</span></div>${filas}</div>
+        ${K.texto ? `<div class="cap">${rico(K.texto)}</div>` : ''}</div>` : ''}</div>`;
+    entra(C.querySelector('.titulo'), 0, { dy: 8 });
+    C.querySelectorAll('.lista .tarjeta').forEach((el, i) => entra(el, T[i].t ?? i * .8, { dy: 12 }));
+    if (K) {
+      const t0 = K.t ?? 1;
+      entra(C.querySelector('.cel'), t0, { dy: 24, escala: .94 });
+      C.querySelectorAll('.aviso').forEach((el, i) => {
+        entra(el, t0 + .35 + i * .22, { dur: .4, dy: 10 });
+        const c = el.querySelector('.cmp.si');
+        if (c) tw(t0 + 1.1 + i * .35, .35, p => { c.style.background = `rgba(61,170,210,${p})`; c.style.color = `rgba(255,255,255,${p})`; }, 'pop');
+      });
+      entra(C.querySelector('.cap'), K.t_texto ?? t0 + .3, { dy: 8 });
+    }
+  };
+
+  // ---------- frase: renglones grandes, ítems con ícono y logo apilado opcional ----------
+  TIPOS.frase = () => {
+    const L = E.logo;
+    C.innerHTML = `<div class="frase${L ? ' con-logo' : ''}">${L ? `<img class="logo-g" src="logo-grande.png" alt="" style="width:${(L.ancho ?? .5) * 100}%">` : ''}
+      <div class="partes">${(E.partes || []).map(x => `<div class="parte ${x.clase || ''}">${rico(x.texto)}</div>`).join('')}</div>
+      ${E.items ? `<div class="items">${E.items.map(x => `<div class="item">${ico(x.icono || 'check')}<span>${rico(x.texto)}</span></div>`).join('')}</div>` : ''}</div>`;
+    if (L) entra(C.querySelector('.logo-g'), L.t ?? 0, { dur: .7, dy: 10, escala: .9 });
+    C.querySelectorAll('.parte').forEach((el, i) => entra(el, E.partes[i].t ?? i * .6, { dy: 14, escala: .94 }));
+    C.querySelectorAll('.item').forEach((el, i) => entra(el, E.items[i].t ?? 1 + i * .6, { dy: 10 }));
   };
 
   if (!TIPOS[E.tipo]) throw new Error(`tipo de escena desconocido: ${E.tipo}`);

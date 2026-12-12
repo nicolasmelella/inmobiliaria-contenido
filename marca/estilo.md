@@ -156,5 +156,9 @@ con observaciones de Mele, a confirmar cuáles). Se produce con `node motor/apro
   Regla de pronunciación «PH → pe hache». Reels de datos sin fotos: motion gráfico sobre el mapa real de la Ciudad
   (`motor/escenas/`), con la fuente chica en cada escena con datos y en el cierre; decir «puede valer más», nunca
   prometer un valor.
+- 2026-12-12 (productor, reel «Dos deptos iguales»): el guion estimado en ~55 s dio 73 s de voz a velocidad 1.1 y
+  63 s a 1.2 (el máximo de ElevenLabs); se usó 1.2 sin tocar el texto aprobado. Para reels de ~55 s, el guion tiene
+  que rondar las 150 palabras (≈2,7 palabras/s a 1.2), no 200. A y B como ejemplo ilustrativo: sello «Ejemplo
+  ilustrativo» en pantalla mientras se los muestra y en la nota del cierre.
 - 2026-11-16: marca Proyecto Dos cargada desde el manual. Formato de placa ajustado a 2 posteos reales del usuario
   (Poppins, etiqueta con degradado, logo horizontal arriba a la izquierda, botón blanco). Falta que apruebe las pruebas.

@@ -50,6 +50,9 @@ for (const f of ['Poppins-Regular.ttf', 'Poppins-Medium.ttf', 'Poppins-SemiBold.
 }
 const logo = pieza.logo ? path.resolve(path.dirname(piezaPath), pieza.logo) : path.join(RAIZ, 'marca', 'logo-horizontal-blanco.png');
 fs.copyFileSync(logo, path.join(pag, 'logo.png'));
+// logo apilado (símbolo + nombre) para escenas de tipo "frase" con "logo": pieza.logo_grande o marca/logo.png
+const logoGrande = pieza.logo_grande ? path.resolve(path.dirname(piezaPath), pieza.logo_grande) : path.join(RAIZ, 'marca', 'logo.png');
+if (fs.existsSync(logoGrande)) fs.copyFileSync(logoGrande, path.join(pag, 'logo-grande.png'));
 fs.copyFileSync(path.join(AQUI, 'escenas.css'), path.join(pag, 'escenas.css'));
 fs.copyFileSync(path.join(AQUI, 'escenas.js'), path.join(pag, 'escenas.js'));
 
@@ -66,10 +69,11 @@ if (pieza.escenas.some(e => e.tipo === 'mapa')) {
 // Íconos lineales (lucide-static). Nombre corto -> archivo.
 const ICONOS = path.join(RAIZ, 'node_modules/lucide-static/icons');
 const ALIAS = { casa: 'house', edificio: 'building-2', obra: 'hard-hat', lote: 'land-plot', ubicacion: 'map-pin', precio: 'circle-dollar-sign', subir: 'trending-up' };
-const usados = new Set(['casa', 'edificio', 'obra']);
+const usados = new Set(['casa', 'edificio', 'obra', 'check', 'search', 'move-right']);
 for (const e of pieza.escenas) {
   for (const c of [e.iconos, e.dato?.iconos]) if (c) { usados.add(c.de || 'casa'); usados.add(c.a || 'edificio'); }
   if (e.tarjeta?.icono) usados.add(e.tarjeta.icono);
+  for (const x of [...(e.tarjetas || []), ...(e.items || [])]) if (x.icono) usados.add(x.icono);
 }
 const iconos = {};
 for (const n of usados) {

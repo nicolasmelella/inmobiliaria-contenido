@@ -1,0 +1,252 @@
+{
+  "nombre": "dos-deptos-mismo-edificio",
+  "fps": 30,
+  "formatos": [
+    "9x16",
+    "4x5"
+  ],
+  "cola": 0.4,
+  "etiqueta": "SI PENSÁS VENDER",
+  "_datos": "A y B son un EJEMPLO ILUSTRATIVO (no clientes ni operaciones reales); sus precios se apoyan en el cierre de un 2 amb usado en Belgrano (Índice M² Real 2026: 2.676 USD/m², mercado.csv fila del 2026-12-11). Datos de mercado: investigacion/datos/mercado.csv (filas del 2026-12-11: brecha 4,75 % sept. 2026; 90 días hasta la reserva; 240 días publicado, Zipcode; stock récord desde 2015, Estadística Ciudad; −0,4 % i.a.). Tiempos (t) en segundos desde el inicio de cada escena, alineados a trabajo/dos-deptos-mismo-edificio/palabras.json (voz a 1.2).",
+  "escenas": [
+    {
+      "id": "edificio",
+      "tipo": "edificio",
+      "dur": 16.6,
+      "t_etiqueta": -1,
+      "sello": {
+        "texto": "Ejemplo ilustrativo",
+        "t": 4.0
+      },
+      "edificio": {
+        "t": 0,
+        "t_unidades": 0.5,
+        "pisos": 6,
+        "piso": 3
+      },
+      "unidades": [
+        {
+          "letra": "A",
+          "color": "celeste",
+          "estado": "Reservado",
+          "check": true,
+          "t": 0.5,
+          "t_estado": 2.6,
+          "precio": 138000,
+          "prefijo": "USD ",
+          "desde": 100000,
+          "paso": 1000,
+          "t_precio": 7.9,
+          "dur_precio": 0.6,
+          "sub": "cerca de lo que se paga hoy en la zona",
+          "t_sub": 10.6
+        },
+        {
+          "letra": "B",
+          "color": "naranja",
+          "estado": "En venta",
+          "t": 0.65,
+          "t_estado": 3.6,
+          "precio": 165000,
+          "prefijo": "USD ",
+          "desde": 100000,
+          "paso": 1000,
+          "t_precio": 12.9,
+          "dur_precio": 0.6,
+          "sub": "el valor que imaginaba",
+          "t_sub": 15.2
+        }
+      ],
+      "zona": {
+        "9x16": {
+          "c1": "55.5%"
+        }
+      }
+    },
+    {
+      "id": "linea",
+      "tipo": "linea",
+      "dur": 5.9,
+      "t_etiqueta": -1,
+      "sello": {
+        "texto": "Ejemplo ilustrativo",
+        "t": -1
+      },
+      "meses": 6,
+      "eje": "meses publicado",
+      "filas": [
+        {
+          "letra": "A",
+          "color": "celeste",
+          "hasta": 3,
+          "t": 0.1,
+          "dur": 1.05,
+          "estado": {
+            "texto": "Reservado · mes 3",
+            "check": true,
+            "t": 1.15
+          }
+        },
+        {
+          "letra": "B",
+          "color": "naranja",
+          "t": 0.1,
+          "dur": 2.1,
+          "estado": {
+            "texto": "sigue esperando una oferta",
+            "t": 4.35
+          }
+        }
+      ]
+    },
+    {
+      "id": "cifras",
+      "tipo": "cifras",
+      "dur": 11.3,
+      "etiqueta": "MERCADO EN CABA",
+      "titulo": "En la Ciudad",
+      "t_titulo": 1.2,
+      "principal": {
+        "valor": 4.75,
+        "dec": 2,
+        "prefijo": "−",
+        "unidad": " %",
+        "t": 3.4,
+        "dur": 0.6,
+        "t_texto": 3.1,
+        "texto": "lo que se vende cierra, en promedio, *debajo del precio publicado*"
+      },
+      "barras": [
+        {
+          "nombre": "Lo que se vende: *se reserva en*",
+          "valor": 3,
+          "prefijo": "~",
+          "unidad": " meses",
+          "color": "celeste",
+          "t": 6.4,
+          "dur": 0.6,
+          "paso": 1
+        },
+        {
+          "nombre": "El aviso promedio: *queda publicado*",
+          "valor": 8,
+          "prefijo": "~",
+          "unidad": " meses",
+          "color": "naranja",
+          "t": 9.6,
+          "dur": 0.8,
+          "paso": 1
+        }
+      ],
+      "nota": "Cierre y brecha: Índice M² Real (RE/MAX, UCEMA, Reporte Inmobiliario), sept. 2026.\nDías hasta la reserva: relevamiento de operaciones en CABA, 2026 · Días publicado: Zipcode, oct. 2026."
+    },
+    {
+      "id": "contexto",
+      "tipo": "tarjetas",
+      "dur": 10.1,
+      "etiqueta": "MERCADO EN CABA",
+      "tarjetas": [
+        {
+          "icono": "edificio",
+          "texto": "Oferta: *récord desde 2015*",
+          "t": 0.3
+        },
+        {
+          "icono": "chart-column",
+          "texto": "Precios: *estables desde 2025*",
+          "t": 4.3
+        }
+      ],
+      "celular": {
+        "t": 7.0,
+        "t_texto": 7.3,
+        "busqueda": "Comparar avisos",
+        "filas": 3,
+        "marcados": 2,
+        "texto": "El que compra *compara*"
+      },
+      "nota": "Oferta: Estadística Ciudad, 2.º trim. 2026 · Precios: Índice M² Real, −0,4 % interanual."
+    },
+    {
+      "id": "valor",
+      "tipo": "frase",
+      "dur": 6.0,
+      "etiqueta": "TASACIÓN",
+      "partes": [
+        {
+          "texto": "Valor =",
+          "t": 0.7
+        },
+        {
+          "texto": "*ventas reales de tu zona*",
+          "t": 4.2
+        }
+      ]
+    },
+    {
+      "id": "nosotros",
+      "tipo": "frase",
+      "dur": 7.9,
+      "etiqueta": "",
+      "sin_logo": true,
+      "logo": {
+        "t": 0.1,
+        "ancho": 0.52
+      },
+      "items": [
+        {
+          "icono": "chart-column",
+          "texto": "Tasación con datos de cierre",
+          "t": 3.0
+        },
+        {
+          "icono": "route",
+          "texto": "Estrategia de venta",
+          "t": 5.3
+        }
+      ]
+    },
+    {
+      "id": "vuelta",
+      "tipo": "edificio",
+      "dur": 5.5,
+      "t_etiqueta": -1,
+      "sello": {
+        "texto": "Ejemplo ilustrativo",
+        "t": -1
+      },
+      "titulo": "La diferencia fue el *precio de salida*",
+      "t_titulo": 1.6,
+      "edificio": {
+        "t": -1,
+        "t_unidades": -1,
+        "pisos": 6,
+        "piso": 3
+      },
+      "unidades": [
+        {
+          "letra": "A",
+          "color": "celeste",
+          "estado": "Reservado",
+          "check": true,
+          "t": -1,
+          "precio": 138000,
+          "prefijo": "USD "
+        },
+        {
+          "letra": "B",
+          "color": "naranja",
+          "estado": "En venta",
+          "t": -1,
+          "precio": 165000,
+          "prefijo": "USD "
+        }
+      ],
+      "zona": {
+        "9x16": {
+          "c1": "55.5%"
+        }
+      }
+    }
+  ]
+}
