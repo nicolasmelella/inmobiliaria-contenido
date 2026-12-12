@@ -63,6 +63,21 @@ p = json.load(open(f"{t}/pal_pausas.json")); assert abs(p[2]["inicio"] - 2.3) < 
 q = json.load(open(f"{t}/plan_pausas.json")); assert abs(q["escenas"][0]["dur"] - 1.1) < 0.05 and abs(q["efectos"][0]["t"] - 2.2) < 0.05, q
 print(f"pausas OK ({d:.2f} s)")
 PY
+printf '[{"palabra":"a","inicio":0.0,"fin":1.0},{"palabra":"b","inicio":2.0,"fin":3.0}]' > "$T/pal_viejas.json"
+printf '[{"palabra":"a","inicio":0.0,"fin":0.5},{"palabra":"b","inicio":1.0,"fin":1.5}]' > "$T/pal_nuevas.json"
+printf '{"escenas":[{"src":"x","dur":1.5},{"src":"y","dur":2.0}],"efectos":[{"archivo":"w","t":1.1}]}' > "$T/plan_re.json"
+printf '{"escenas":[{"id":"x","dur":1.5,"partes":[{"t":0.5},{"t":-1}]},{"id":"y","dur":2.0,"t_texto":1.0}]}' > "$T/esc_re.json"
+python3 motor/realinear.py --viejas "$T/pal_viejas.json" --nuevas "$T/pal_nuevas.json" --plan "$T/plan_re.json" --escenas "$T/esc_re.json" >/dev/null
+python3 - "$T" <<'PY'
+import json, sys
+t = sys.argv[1]
+p = json.load(open(f"{t}/plan_re.json")); e = json.load(open(f"{t}/esc_re.json"))
+assert [x["dur"] for x in p["escenas"]] == [0.75, 1.25], p
+assert abs(p["efectos"][0]["t"] - 0.35) < 0.01, p  # pegado al corte: 0,4 s antes
+assert e["escenas"][0]["partes"][0]["t"] == 0.25 and e["escenas"][0]["partes"][1]["t"] == -1, e
+assert abs(e["escenas"][1]["t_texto"] - 0.5) < 0.01, e
+print("realinear OK")
+PY
 python3 motor/subtitulos.py --guion "$T/guion.txt" --palabras "$T/palabras.json" --salida "$T/subs.ass" --hasta 7.0
 python3 motor/armar.py "$T/plan.json" --borrador --sin-musica
 python3 motor/armar.py "$T/plan.json"

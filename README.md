@@ -58,6 +58,7 @@ fuentes/           .ttf/.otf de tu marca
 motor/
   voz.py           texto -> voz (ElevenLabs); --acortar-pausas deja las pausas de más de 0,35 s en 0,3 s
   pausas.py        acorta pausas de una voz ya grabada y reajusta palabras/plan/escenas a la voz nueva
+  realinear.py     lleva plan y escenas alineados a una voz a OTRA toma o voz (mismo texto), palabra por palabra
   sonido.py        música de fondo y efectos (ElevenLabs; respaldo sintético del motor) -> ver sonidos.md
   transcribir.py   voz -> palabras con tiempos (faster-whisper, local y gratis)
   subtitulos.py    guion + tiempos -> subtítulos por frase (renglón 1 MAYÚSCULAS, renglón 2 itálica)

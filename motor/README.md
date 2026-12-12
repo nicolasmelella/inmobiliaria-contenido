@@ -56,3 +56,15 @@ python3 motor/pausas.py remapear trabajo/voz.cortes.json --plan piezas/x/plan.js
 Revisá después los efectos que van pegados a un cambio de escena (si el cambio caía dentro de una pausa, se corre
 con ella). Probado en `piezas/dos-deptos-mismo-edificio` (v4): 25 pausas, −3,4 s (55,5 → 52,1 s de voz); los tiempos
 remapeados coinciden con un Whisper nuevo en 14 ms de promedio.
+
+## Regrabar con otra voz (`motor/realinear.py`)
+Si el plan y las escenas ya estaban alineados a una voz y se regraba el mismo texto con otra (otra voz, otra
+velocidad, la voz propia), guardá antes el `palabras.json` viejo, pasá Whisper por la voz nueva y:
+```bash
+python3 motor/realinear.py --viejas trabajo/palabras_viejas.json --nuevas trabajo/palabras.json \
+        --plan piezas/x/plan.json --escenas piezas/x/escenas.json
+```
+Empareja las dos transcripciones y mapea cada tiempo a la misma proporción de la palabra (o pausa) correspondiente;
+los efectos a menos de 1 s de un cambio de escena conservan su distancia al cambio. Si Whisper metió basura en un
+tramo (ej. «8 .000 .000» por «ocho»), corregí esos tiempos en una copia de las palabras antes de realinear.
+Probado en `piezas/dos-deptos-mismo-edificio` (v6: voz de Mauricio 52,2 s → voz propia 45,9 s, 97 % emparejadas).

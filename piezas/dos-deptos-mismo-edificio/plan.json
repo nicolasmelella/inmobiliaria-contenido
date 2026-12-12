@@ -16,30 +16,30 @@
   "escenas": [
     {
       "src": "../../trabajo/dos-deptos-mismo-edificio/escenas/{formato}/edificio.mp4",
-      "dur": 17.91
+      "dur": 16.15
     },
     {
       "src": "../../trabajo/dos-deptos-mismo-edificio/escenas/{formato}/cifras.mp4",
-      "dur": 12.91
+      "dur": 11.84
     },
     {
       "src": "../../trabajo/dos-deptos-mismo-edificio/escenas/{formato}/contexto.mp4",
-      "dur": 4.64,
+      "dur": 4.1,
       "transicion": "corte"
     },
     {
       "src": "../../trabajo/dos-deptos-mismo-edificio/escenas/{formato}/valor.mp4",
-      "dur": 5.2,
+      "dur": 4.18,
       "transicion": "corte"
     },
     {
       "src": "../../trabajo/dos-deptos-mismo-edificio/escenas/{formato}/nosotros.mp4",
-      "dur": 6.65,
+      "dur": 5.32,
       "transicion": "corte"
     },
     {
       "src": "../../trabajo/dos-deptos-mismo-edificio/escenas/{formato}/vuelta.mp4",
-      "dur": 4.68
+      "dur": 4.42
     }
   ],
   "cierre": {
@@ -55,27 +55,27 @@
   "efectos": [
     {
       "archivo": "../../trabajo/dos-deptos-mismo-edificio/sonidos/whoosh.mp3",
-      "t": 17.5,
+      "t": 15.744,
       "db": -9
     },
     {
       "archivo": "../../trabajo/dos-deptos-mismo-edificio/sonidos/whoosh.mp3",
-      "t": 30.41,
+      "t": 27.582,
       "db": -9
     },
     {
       "archivo": "../../trabajo/dos-deptos-mismo-edificio/sonidos/whoosh.mp3",
-      "t": 34.91,
+      "t": 31.546,
       "db": -9
     },
     {
       "archivo": "../../trabajo/dos-deptos-mismo-edificio/sonidos/whoosh.mp3",
-      "t": 40.11,
+      "t": 35.726,
       "db": -9
     },
     {
       "archivo": "../../trabajo/dos-deptos-mismo-edificio/sonidos/whoosh.mp3",
-      "t": 46.9,
+      "t": 41.183,
       "db": -9
     }
   ],
