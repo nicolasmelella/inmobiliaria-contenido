@@ -1,0 +1,44 @@
+# Configuración de APIs y motores. Lo marcado con ⚠️ no está verificado contra
+# la documentación oficial: confirmalo cuando abras la cuenta.
+
+imagenes:
+  motor: manual            # manual | openai   (manual = usás tus propias imágenes)
+  openai:
+    modelo: gpt-image-2.6  # ⚠️ confirmar ID exacto con: python src/02_imagenes.py --listar-modelos
+    tamano: 1024x1536      # vertical recomendado por la doc de OpenAI (se recorta a 1080x1920)
+    calidad_final: high    # ⚠️
+    calidad_prueba: low    # ⚠️ para generar opciones baratas
+    usar_refs: false       # true = endpoint de edición con marcas/<marca>/refs como referencia
+
+videos:
+  motor: kenburns          # kenburns (ffmpeg, gratis) | grok
+  segundos_extra: 1        # margen de corte por clip
+  grok:
+    modelo_final: grok-imagine-video-1.5
+    modelo_prueba: grok-imagine-video-1.5-lite
+    duracion_max: 15
+    polling_seg: 8
+    timeout_seg: 600
+    reintentos: 2
+
+voz:
+  modelo: eleven_v4        # verificado 18/12/2026: eleven_v4, eleven_v3 y eleven_multilingual_v2 funcionan con timestamps
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.75
+    style: 0.3
+    use_speaker_boost: true
+
+edicion:
+  fps: 30
+  cola_final_seg: 0.6      # aire después de la última palabra
+  musica_volumen: 0.12
+  palabras_por_subtitulo: 3
+  subtitulos_mayusculas: true
+  placa_final_seg: 2.5     # 0 = sin placa final
+
+# Precios ESTIMADOS para el log de costos (USD). Reemplazalos con lo que muestre tu factura.
+precios:
+  openai_imagen: {high: 0.20, medium: 0.07, low: 0.02}   # por imagen ⚠️
+  grok_video_seg: {grok-imagine-video-1.5: 0.10, grok-imagine-video-1.5-lite: 0.05}  # por segundo ⚠️
+  elevenlabs_1k_caracteres: 0.20   # depende de tu plan ⚠️

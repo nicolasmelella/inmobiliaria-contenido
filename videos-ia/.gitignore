@@ -1,0 +1,6 @@
+.env
+output/
+__pycache__/
+*.pyc
+# assets de marca pesados o con licencia: subirlos solo si corresponde
+marcas/*/musica.mp3
