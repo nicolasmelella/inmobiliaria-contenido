@@ -33,9 +33,10 @@ def buscar_raw(raw: Path, n: int) -> Path | None:
     return None
 
 
-def openai_generar(prompt: str, calidad: str, cfg: dict, refs: list[Path]) -> bytes:
+def openai_generar(prompt: str, calidad: str, cfg: dict, refs: list[Path], prueba: bool = False) -> bytes:
     headers = {"Authorization": f"Bearer {api_key('OPENAI_API_KEY')}"}
-    body = {"model": cfg["modelo"], "prompt": prompt, "size": cfg["tamano"], "quality": calidad, "n": 1}
+    modelo = cfg["modelo_prueba"] if prueba else cfg["modelo_final"]
+    body = {"model": modelo, "prompt": prompt, "size": cfg["tamano"], "quality": calidad, "n": 1}
     if refs:  # ⚠️ endpoint de edición con imágenes de referencia
         files = [("image[]", (p.name, p.read_bytes(), "image/png")) for p in refs]
         r = requests.post(f"{OPENAI}/images/edits", headers=headers,
@@ -86,7 +87,7 @@ def main() -> None:
             if args.opciones:
                 q = cfg["openai"]["calidad_prueba"]
                 for k in range(1, args.opciones + 1):
-                    (opc / f"{n}_{k}.png").write_bytes(openai_generar(e["prompt_imagen"], q, cfg["openai"], refs))
+                    (opc / f"{n}_{k}.png").write_bytes(openai_generar(e["prompt_imagen"], q, cfg["openai"], refs, prueba=True))
                     log_costo(out, "openai", f"imagen escena {n} opción {k} ({q})", precios.get(q, 0))
                 print(f"Escena {n}: {args.opciones} opciones en {opc}")
                 continue

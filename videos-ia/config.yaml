@@ -2,19 +2,20 @@
 # la documentación oficial: confirmalo cuando abras la cuenta.
 
 imagenes:
-  motor: manual            # manual | openai   (manual = usás tus propias imágenes)
+  motor: openai            # openai | manual   (manual = usás tus propias imágenes en img/raw/)
   openai:
-    modelo: gpt-image-2.6  # ⚠️ confirmar ID exacto con: python src/02_imagenes.py --listar-modelos
+    modelo_final: gpt-image-2.6-sunburst   # verificado 18/12/2026 (lista de modelos de la cuenta)
+    modelo_prueba: gpt-image-2.6-flare     # rápido, para opciones
     tamano: 1024x1536      # vertical recomendado por la doc de OpenAI (se recorta a 1080x1920)
     calidad_final: high    # ⚠️
     calidad_prueba: low    # ⚠️ para generar opciones baratas
     usar_refs: false       # true = endpoint de edición con marcas/<marca>/refs como referencia
 
 videos:
-  motor: kenburns          # kenburns (ffmpeg, gratis) | grok
+  motor: grok              # grok | kenburns (ffmpeg, gratis)
   segundos_extra: 1        # margen de corte por clip
   grok:
-    modelo_final: grok-imagine-video-1.5
+    modelo_final: grok-imagine-video-1.5        # verificado 18/12/2026
     modelo_prueba: grok-imagine-video-1.5-lite
     duracion_max: 15
     polling_seg: 8

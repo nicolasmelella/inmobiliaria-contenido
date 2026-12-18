@@ -51,8 +51,14 @@ def shots(out: Path) -> dict:
 
 
 def api_key(name: str, required: bool = True) -> str | None:
-    """Lee una clave del entorno/.env. Nunca la imprime."""
+    """Lee una clave del entorno/.env. Nunca la imprime.
+
+    En Claude Code en la nube la clave la inyecta un proxy: ahí se exporta
+    CLAVES_POR_PROXY=1 y se manda un valor de relleno que el proxy reemplaza.
+    """
     value = os.getenv(name)
+    if not value and os.getenv("CLAVES_POR_PROXY"):
+        return "proxy-injected"
     if not value and required:
         sys.exit(f"Falta {name}. Cargala en videos-ia/.env (ver .env.example).")
     return value

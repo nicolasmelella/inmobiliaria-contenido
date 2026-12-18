@@ -4,13 +4,13 @@ Pipeline para pasar de un brief a un video publicitario 9x16 y 4x5:
 guion (Claude) → imágenes → clips animados → voz (ElevenLabs) → edición (ffmpeg).
 La especificación completa está en `guia-flujo-videos-ia.md`.
 
-## Qué funciona hoy y qué falta
+## Estado
 
-| Paso | Hoy (sin cuentas nuevas) | Con la cuenta |
+| Paso | Motor | Pendiente |
 |---|---|---|
 | 1. Guion | Claude Code escribe `briefs/<x>.shots.json`; `01_guion.py` lo valida | — |
-| 2. Imágenes | **manual**: ponés tus imágenes en `output/.../img/raw/N.png` | **OpenAI** (`imagenes.motor: openai`) |
-| 3. Animación | **kenburns**: zoom/paneo con ffmpeg | **Grok** (`--motor-video grok`) |
+| 2. Imágenes | **OpenAI** ✅ (o `motor: manual` con tus imágenes en `img/raw/N.png`) | — |
+| 3. Animación | **Grok** ✅ (o `--motor-video kenburns`, gratis) | — |
 | 4. Voz | ElevenLabs ✅ | — |
 | 5. Edición | ffmpeg ✅ (subtítulos, logo, música, placa, 9x16 y 4x5) | — |
 
@@ -23,12 +23,13 @@ La especificación completa está en `guia-flujo-videos-ia.md`.
 - **xAI** (video): crear cuenta en console.x.ai → cargar créditos (USD 10-20) → API Keys → crear.
 
 ### 2. Claves
-- **En Claude Code en la nube:** no pegues las claves en el chat. Pedile a Claude que las cargue y te
-  va a abrir un formulario seguro (una para `api.openai.com`, otra para `api.x.ai`).
+- **En Claude Code en la nube (ya configurado el 18/12/2026):** las claves de OpenAI, xAI y ElevenLabs
+  están guardadas en el entorno y las inyecta el proxy. Corré los scripts con `export CLAVES_POR_PROXY=1`.
+  Para cambiarlas, pedile a Claude que abra el formulario seguro; nunca las pegues en el chat.
 - **En tu compu:** `cp .env.example .env` y completá las claves. `.env` está en `.gitignore`.
 
-Después: en `config.yaml` poné `imagenes.motor: openai` y confirmá el modelo con
-`python src/02_imagenes.py --out <corrida> --listar-modelos`.
+Modelos verificados con la cuenta (18/12/2026): `gpt-image-2.6-flare` / `gpt-image-2.6-sunburst`,
+`grok-imagine-video-1.5` / `-1.5-lite`. Para listarlos: `python src/02_imagenes.py --out <corrida> --listar-modelos`.
 
 ### 3. Assets de la marca (`marcas/cool/`)
 - `logo.png`: PNG con fondo transparente (sin logo no hay logo ni placa final).
