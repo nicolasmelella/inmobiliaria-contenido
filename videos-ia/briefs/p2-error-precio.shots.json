@@ -1,0 +1,37 @@
+{
+  "locucion": "¿Publicaste tu depto y no te llaman? El error más común: salir con un precio que el mercado no paga. Una tasación con datos reales del barrio te evita perder meses. En Proyecto Dos tasamos sin cargo. Escribinos.",
+  "escenas": [
+    {
+      "id": 1,
+      "duracion_seg": 3,
+      "texto_locucion": "¿Publicaste tu depto y no te llaman?",
+      "prompt_imagen": "Hombre de unos 45 años sentado en el sillón de un living porteño luminoso con balcón francés, mirando su celular con gesto preocupado, la pantalla no se ve. Fotografía cinematográfica realista en Buenos Aires, barrio de Belgrano, luz natural cálida de tarde, paleta de azules y tonos arena, profundidad de campo suave. Vertical 9:16. Sin texto, sin letras, sin carteles, sin logos.",
+      "prompt_video": "Lento acercamiento de cámara hacia el hombre; él suspira y baja el celular.",
+      "texto_pantalla": "¿Publicaste y no te llaman?"
+    },
+    {
+      "id": 2,
+      "duracion_seg": 5,
+      "texto_locucion": "El error más común: salir con un precio que el mercado no paga.",
+      "prompt_imagen": "Calle arbolada de Belgrano con edificios de departamentos clásicos y balcones, tipas en la vereda, día soleado de otoño, sin gente en primer plano. Fotografía cinematográfica realista en Buenos Aires, barrio de Belgrano, luz natural cálida de tarde, paleta de azules y tonos arena, profundidad de campo suave. Vertical 9:16. Sin texto, sin letras, sin carteles, sin logos.",
+      "prompt_video": "Lento movimiento de cámara hacia arriba, de la vereda a los balcones de los edificios.",
+      "texto_pantalla": "Error común: un precio que el mercado no paga"
+    },
+    {
+      "id": 3,
+      "duracion_seg": 4,
+      "texto_locucion": "Una tasación con datos reales del barrio te evita perder meses.",
+      "prompt_imagen": "Asesora inmobiliaria joven mostrando una tablet a una pareja de unos 50 años en un living luminoso, la pantalla de la tablet desenfocada e ilegible, ambiente cálido y profesional. Fotografía cinematográfica realista en Buenos Aires, barrio de Belgrano, luz natural cálida de tarde, paleta de azules y tonos arena, profundidad de campo suave. Vertical 9:16. Sin texto, sin letras, sin carteles, sin logos.",
+      "prompt_video": "Travelling lateral lento alrededor de la mesa; la pareja asiente.",
+      "texto_pantalla": "Tasación con datos reales del barrio"
+    },
+    {
+      "id": 4,
+      "duracion_seg": 4,
+      "texto_locucion": "En Proyecto Dos tasamos sin cargo. Escribinos.",
+      "prompt_imagen": "Asesor inmobiliario joven, de unos 30 años, de pie en la puerta de un edificio porteño clásico, sonriendo a cámara con confianza, camisa clara. Fotografía cinematográfica realista en Buenos Aires, barrio de Belgrano, luz natural cálida de tarde, paleta de azules y tonos arena, profundidad de campo suave. Vertical 9:16. Sin texto, sin letras, sin carteles, sin logos.",
+      "prompt_video": "Lento acercamiento de cámara hacia él mientras sonríe.",
+      "texto_pantalla": "Tasamos sin cargo"
+    }
+  ]
+}

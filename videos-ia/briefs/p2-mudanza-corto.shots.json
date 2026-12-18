@@ -1,0 +1,168 @@
+{
+  "locucion": "¡Nos mudamos a Las Cañitas! Nuestra nueva oficina, en Av. Luis María Campos 559, representa una nueva etapa de crecimiento. Queremos construir un espacio de asesoramiento inmobiliario integral, ya sea para vender su propiedad, encontrar su próximo hogar, invertir o desarrollar un proyecto inmobiliario. Los esperamos en Av. Luis María Campos 559. ¡Bienvenidos a nuestra nueva casa!",
+  "escenas": [
+    {
+      "id": 1,
+      "duracion_seg": 3,
+      "texto_locucion": "¡Nos mudamos a Las Cañitas!",
+      "foto": "output/p2-mudanza/fotos_limpias/164750.png",
+      "encuadre": {},
+      "movimiento": "push_in",
+      "amplitud": 0.08,
+      "fuente": "real:pasillo",
+      "prompt_imagen": "(material real de la oficina, sin texto)",
+      "prompt_video": "push_in",
+      "texto_pantalla": "¡Nos mudamos a Las Cañitas!",
+      "rotulo": {
+        "tipo": "titulo",
+        "texto": "¡Nos mudamos a Las Cañitas!"
+      }
+    },
+    {
+      "id": 2,
+      "duracion_seg": 4,
+      "texto_locucion": "Nuestra nueva oficina, en Av. Luis María Campos 559,",
+      "foto": "output/p2-mudanza/fotos_limpias/164750.png",
+      "encuadre": {},
+      "movimiento": "push_in",
+      "amplitud": 0.08,
+      "fuente": "real:puerta",
+      "prompt_imagen": "(material real de la oficina, sin texto)",
+      "prompt_video": "push_in",
+      "texto_pantalla": "Av. Luis María Campos 559 · Las Cañitas",
+      "rotulo": {
+        "tipo": "direccion",
+        "texto": "Av. Luis María Campos 559 · Las Cañitas"
+      }
+    },
+    {
+      "id": 3,
+      "duracion_seg": 3,
+      "texto_locucion": "representa una nueva etapa de crecimiento.",
+      "foto": "output/p2-mudanza/fotos_limpias/164750.png",
+      "encuadre": {},
+      "movimiento": "push_in",
+      "amplitud": 0.08,
+      "fuente": "grok:p1a",
+      "prompt_imagen": "(material real de la oficina, sin texto)",
+      "prompt_video": "push_in",
+      "texto_pantalla": ""
+    },
+    {
+      "id": 4,
+      "duracion_seg": 4,
+      "texto_locucion": "Queremos construir un espacio de asesoramiento inmobiliario integral,",
+      "foto": "output/p2-mudanza/fotos_limpias/164750.png",
+      "encuadre": {},
+      "movimiento": "push_in",
+      "amplitud": 0.08,
+      "fuente": "grok:p1b",
+      "prompt_imagen": "(material real de la oficina, sin texto)",
+      "prompt_video": "push_in",
+      "texto_pantalla": ""
+    },
+    {
+      "id": 5,
+      "duracion_seg": 3,
+      "texto_locucion": "ya sea para vender su propiedad,",
+      "foto": "output/p2-mudanza/fotos_limpias/164750.png",
+      "encuadre": {
+        "zoom": 1.5,
+        "cx": 0.4,
+        "cy": 0.62
+      },
+      "movimiento": "push_in",
+      "amplitud": 0.08,
+      "fuente": "foto",
+      "prompt_imagen": "(material real de la oficina, sin texto)",
+      "prompt_video": "push_in",
+      "texto_pantalla": "Vender",
+      "rotulo": {
+        "tipo": "etiqueta",
+        "texto": "Vender"
+      }
+    },
+    {
+      "id": 6,
+      "duracion_seg": 2,
+      "texto_locucion": "encontrar su próximo hogar,",
+      "foto": "output/p2-mudanza/fotos_limpias/164728.png",
+      "encuadre": {
+        "zoom": 1.6,
+        "cx": 0.35,
+        "cy": 0.38
+      },
+      "movimiento": "pan_der",
+      "amplitud": 0.08,
+      "fuente": "foto",
+      "prompt_imagen": "(material real de la oficina, sin texto)",
+      "prompt_video": "pan_der",
+      "texto_pantalla": "Tu próximo hogar",
+      "rotulo": {
+        "tipo": "etiqueta",
+        "texto": "Tu próximo hogar"
+      }
+    },
+    {
+      "id": 7,
+      "duracion_seg": 3,
+      "texto_locucion": "invertir o desarrollar un proyecto inmobiliario.",
+      "foto": "output/p2-mudanza/fotos_limpias/164750.png",
+      "encuadre": {
+        "zoom": 1.6,
+        "cx": 0.62,
+        "cy": 0.35
+      },
+      "movimiento": "pan_izq",
+      "amplitud": 0.08,
+      "fuente": "foto",
+      "prompt_imagen": "(material real de la oficina, sin texto)",
+      "prompt_video": "pan_izq",
+      "texto_pantalla": "Invertir · Desarrollar",
+      "rotulo": {
+        "tipo": "etiqueta",
+        "texto": "Invertir · Desarrollar"
+      }
+    },
+    {
+      "id": 8,
+      "duracion_seg": 4,
+      "texto_locucion": "Los esperamos en Av. Luis María Campos 559.",
+      "foto": "output/p2-mudanza/fotos_limpias/164728.png",
+      "encuadre": {
+        "zoom": 1.0,
+        "cx": 0.5
+      },
+      "movimiento": "deriva",
+      "amplitud": 0.08,
+      "fuente": "foto",
+      "prompt_imagen": "(material real de la oficina, sin texto)",
+      "prompt_video": "deriva",
+      "texto_pantalla": "Av. Luis María Campos 559 · Las Cañitas",
+      "rotulo": {
+        "tipo": "direccion",
+        "texto": "Av. Luis María Campos 559 · Las Cañitas"
+      }
+    },
+    {
+      "id": 9,
+      "duracion_seg": 3,
+      "texto_locucion": "¡Bienvenidos a nuestra nueva casa!",
+      "foto": "output/p2-mudanza/fotos_limpias/164750.png",
+      "encuadre": {
+        "zoom": 1.0,
+        "cx": 0.5
+      },
+      "movimiento": "pull_out",
+      "amplitud": 0.08,
+      "fuente": "foto",
+      "prompt_imagen": "(material real de la oficina, sin texto)",
+      "prompt_video": "pull_out",
+      "texto_pantalla": "¡Bienvenidos a nuestra nueva casa!",
+      "rotulo": {
+        "tipo": "titulo",
+        "texto": "¡Bienvenidos a nuestra nueva casa!"
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+proyecto: p2-mudanza-corto
+marca: proyecto-dos
+objetivo: anunciar la mudanza a la nueva oficina; comunicar crecimiento, profesionalismo, conocimiento de la zona y asesoramiento integral
+publico: comunidad de Instagram de Proyecto Dos (vendedores, compradores, inversores de la zona)
+oficina: "Av. Luis María Campos 559, Las Cañitas"   # confirmado por el usuario el 18/12/2026 (no 599)
+cta_placa: "Av. Luis María Campos 559"
+voice_id: jIgvw3W75cbd6IP0JYwL   # Mauricio (argentino), elegido por el usuario
+tono: auténtico, elegante, moderno y cercano; voseo rioplatense
+duracion_seg: 29          # versión corta: recorrido simulado, sin personas
+escenas: 9
+formatos: [9x16]
+material: recorrido real (pasillo y puerta 402, sin personas) + plano de Grok de la vista + fotos limpias sin personas (164750, 164728). NO pueden aparecer personas.
+estilo_visual: fotos reales, luz natural, movimientos de cámara suaves, fundidos cortos
+estilo_video:
+  tinte_opacidad: 0.22         # más leve que en piezas de captación: que se vea la luz real
+  velo_inferior: 0.5
+  fundido_seg: 0.35
+  grade: "eq=contrast=1.05:saturation=1.08:brightness=0.015,colorbalance=rm=0.025:bm=-0.03"
+  placa_web: "Las Cañitas · proyectodos.com.ar"

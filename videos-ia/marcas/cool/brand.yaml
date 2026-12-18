@@ -1,0 +1,18 @@
+nombre: Cool
+# Cómo se le escribe cada palabra a la voz para que la diga bien.
+# Solo afecta al texto que va a ElevenLabs; los subtítulos muestran la palabra original.
+pronunciacion:
+  Cool: Cul
+colores:
+  principal: "#FF5A1F"
+  oscuro: "#1A1A1A"
+  claro: "#FFFFFF"
+tipografia_subs: "Montserrat ExtraBold"   # poné el .ttf en marcas/cool/fonts/ (si no está, usa Inter)
+prohibido: ["barato", "gratis"]
+voz:
+  voice_id: jbWMqMKDKL7X0v1DXTHH          # Franco - Confident Publicity, Argentina (biblioteca ElevenLabs)
+  # alternativas rioplatenses de tu biblioteca:
+  #   jIgvw3W75cbd6IP0JYwL  Mauricio - Heartwarming advertising
+  #   ijxn8I4NzJccD2Sa7lcj  Sol - Warm Publicity (femenina)
+  #   TZvhlMgMw2P4gPSuD8v7  Agustina - Poised and Personable (femenina)
+# Archivos opcionales en esta carpeta: logo.png (fondo transparente), musica.mp3 (licencia comercial), refs/*.png
