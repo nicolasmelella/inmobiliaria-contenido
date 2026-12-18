@@ -57,7 +57,9 @@ def _buscar_url(d) -> str | None:
 def grok(img: Path, prompt: str, dst: Path, seg: int, modelo: str, cfg: dict) -> None:
     headers = {"Authorization": f"Bearer {api_key('XAI_API_KEY')}"}
     data_uri = "data:image/png;base64," + base64.b64encode(img.read_bytes()).decode()
-    body = {"model": modelo, "prompt": prompt, "image": {"url": data_uri}, "duration": seg}  # ⚠️
+    # resolution: por defecto la API genera en 480p. generate_audio: la voz y la música van aparte.
+    body = {"model": modelo, "prompt": prompt, "image": {"url": data_uri}, "duration": seg,
+            "resolution": cfg.get("resolucion", "720p"), "generate_audio": False}  # "image" ⚠️ forma sin verificar en la doc
     r = requests.post(f"{XAI}/videos/generations", headers=headers, json=body, timeout=120)
     if r.status_code >= 300:
         raise RuntimeError(f"xAI respondió {r.status_code}: {r.text[:300]}")

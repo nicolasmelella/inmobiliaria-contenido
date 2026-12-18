@@ -21,6 +21,7 @@ videos:
     modelo_final: grok-imagine-video-1.5        # verificado 18/12/2026
     modelo_prueba: grok-imagine-video-1.5-lite
     duracion_max: 15
+    resolucion: 1080p        # 480p (default de la API) | 720p | 1080p (lite llega reescalando)
     polling_seg: 8
     timeout_seg: 600
     reintentos: 2
@@ -44,5 +45,5 @@ edicion:
 # Precios ESTIMADOS para el log de costos (USD). Reemplazalos con lo que muestre tu factura.
 precios:
   openai_imagen: {high: 0.20, medium: 0.07, low: 0.02}   # por imagen ⚠️
-  grok_video_seg: {grok-imagine-video-1.5: 0.10, grok-imagine-video-1.5-lite: 0.05}  # por segundo ⚠️
+  grok_video_seg: {grok-imagine-video-1.5: 0.08, grok-imagine-video-1.5-lite: 0.02}  # por segundo, doc oficial 18/12/2026
   elevenlabs_1k_caracteres: 0.20   # depende de tu plan ⚠️

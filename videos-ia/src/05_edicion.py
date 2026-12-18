@@ -50,6 +50,7 @@ def bloques(palabras: list[dict], por_bloque: int) -> list[dict]:
 
 def escribir_ass(path: Path, subs: list[dict], fmt: str, marca: dict, mayus: bool) -> None:
     w, h = FORMATOS[fmt]
+    caja = marca.get("estilo_video", {}).get("subs_caja")
     size, margen = (78, 430) if fmt == "9x16" else (66, 90)
     font = marca.get("tipografia_subs", "Inter")
     blanco = ass_color(marca["colores"].get("claro", "#FFFFFF"))
@@ -60,7 +61,9 @@ def escribir_ass(path: Path, subs: list[dict], fmt: str, marca: dict, mayus: boo
         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, "
         "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, "
         "Alignment, MarginL, MarginR, MarginV, Encoding",
-        f"Style: Sub,{font},{size},{blanco},{acento},&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,5,2,2,80,80,{margen},1",
+        (f"Style: Sub,{font},{size},{blanco},{acento},{ass_color(caja)},&H00000000,-1,0,0,0,100,100,0,0,3,16,0,2,80,80,{margen},1"
+         if caja else
+         f"Style: Sub,{font},{size},{blanco},{acento},&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,5,2,2,80,80,{margen},1"),
         "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
     ]
     for s in subs:
@@ -75,13 +78,22 @@ def ruta_filtro(p: Path) -> str:
 
 def placa(out: Path, logo: Path, seg: float, marca: dict, cta: str, fps: int, fontfile: Path | None) -> Path:
     dst = out / "norm" / "placa.mp4"
+    estilo = marca.get("estilo_video", {})
     fondo = marca["colores"].get("placa", marca["colores"].get("oscuro", "#1A1A1A")).lstrip("#")
+    grad = estilo.get("placa_gradiente")
+    fuente = (f"gradients=s=1080x1920:c0=0x{grad[0].lstrip('#')}:c1=0x{grad[1].lstrip('#')}:n=2"
+              f":x0=0:y0=0:x1=1080:y1=1920:speed=0.00001:r={fps}:d={seg}"
+              if grad else f"color=c=0x{fondo}:s=1080x1920:r={fps}:d={seg}")
     texto = cta.replace("'", "’").replace(":", r"\:")
     font = f"fontfile='{ruta_filtro(fontfile)}':" if fontfile else "font='Inter':"
-    ffmpeg("-f", "lavfi", "-i", f"color=c=0x{fondo}:s=1080x1920:r={fps}:d={seg}", "-i", str(logo),
+    web = estilo.get("placa_web", "").replace(":", r"\:")
+    color_web = marca["colores"].get("arena", "#FFFFFF").lstrip("#")
+    extra = (f"drawtext={font}text='{web}':fontsize=40:fontcolor=0x{color_web}:x=(w-text_w)/2:y=h/2+240,"
+             if web else "")
+    ffmpeg("-f", "lavfi", "-i", fuente, "-i", str(logo),
            "-filter_complex",
            f"[1:v]scale=520:-1[l];[0:v][l]overlay=(W-w)/2:(H-h)/2-160,"
-           f"drawtext={font}text='{texto}':fontsize=76:fontcolor=white:x=(w-text_w)/2:y=h/2+120,"
+           f"drawtext={font}text='{texto}':fontsize=76:fontcolor=white:x=(w-text_w)/2:y=h/2+120,{extra}"
            f"fade=t=in:st=0:d=0.4,format=yuv420p",
            "-t", f"{seg}", "-c:v", "libx264", "-crf", "18", str(dst))
     return dst
@@ -113,16 +125,31 @@ def main() -> None:
     # 1. duración de cada escena = desde que empieza su frase hasta que empieza la siguiente
     esc = shots(out)["escenas"]
     ids = [e["id"] for e in esc]
+    estilo = marca.get("estilo_video", {})
+    tinte = None
+    if estilo.get("tinte"):
+        h = estilo["tinte"].lstrip("#")
+        r_, g_, b_ = int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
+        op, velo = estilo.get("tinte_opacidad", 0.35), estilo.get("velo_inferior", 0.55)
+        tinte = norm / "tinte.png"
+        ffmpeg("-f", "lavfi", "-i", "color=c=black:s=1080x1920,format=rgba", "-vf",
+               f"geq=r='if(lt(Y,H*0.5),{r_},0)':g='if(lt(Y,H*0.5),{g_},0)':b='if(lt(Y,H*0.5),{b_},0)'"
+               f":a='if(lt(Y,H*0.5),255*{op}*(1-Y/(H*0.5)),if(gt(Y,H*0.55),255*{velo}*(Y-H*0.55)/(H*0.45),0))'",
+               "-frames:v", "1", str(tinte))
     lista = []
     for i, n in enumerate(ids):
         inicio = 0.0 if i == 0 else tiempos[n]["inicio"]
         fin = tiempos[ids[i + 1]]["inicio"] if i + 1 < len(ids) else tiempos[n]["fin"] + cfg["cola_final_seg"]
         dur = round(fin - inicio, 3)
         dst = norm / f"{n}.mp4"
-        ffmpeg("-i", str(out / "clips" / f"{n}.mp4"), "-an", "-vf",
-               f"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps={fps},"
-               f"tpad=stop_mode=clone:stop_duration=5,trim=duration={dur},setpts=PTS-STARTPTS,format=yuv420p",
-               "-c:v", "libx264", "-crf", "18", str(dst))
+        base = (f"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps={fps},"
+                f"tpad=stop_mode=clone:stop_duration=5,trim=duration={dur},setpts=PTS-STARTPTS")
+        if tinte:
+            ffmpeg("-i", str(out / "clips" / f"{n}.mp4"), "-i", str(tinte), "-an", "-filter_complex",
+                   f"[0:v]{base}[v];[v][1:v]overlay=0:0,format=yuv420p", "-c:v", "libx264", "-crf", "18", str(dst))
+        else:
+            ffmpeg("-i", str(out / "clips" / f"{n}.mp4"), "-an", "-vf", f"{base},format=yuv420p",
+                   "-c:v", "libx264", "-crf", "18", str(dst))
         lista.append(dst)
 
     # 2. placa final

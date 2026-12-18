@@ -18,3 +18,12 @@ prohibido: ["últimas", "garantizado", "gratis"]   # nada de urgencia falsa ni p
 voz:
   voice_id: jbWMqMKDKL7X0v1DXTHH     # Franco (argentina). Alternativas: Mauricio jIgvw3W75cbd6IP0JYwL, Sol ijxn8I4NzJccD2Sa7lcj
 # IA: las escenas generadas son ilustración. Nunca presentarlas como propiedades, clientes o testimonios reales.
+# Look de video, tomado del formato de placa del manual: tinte azul arriba, velo oscuro abajo,
+# subtítulos en caja azul, placa final con el degradado azul→violeta del manual y la web en arena.
+estilo_video:
+  tinte: "#27529E"
+  tinte_opacidad: 0.45
+  velo_inferior: 0.6
+  subs_caja: "#27529E"
+  placa_gradiente: ["#27529E", "#7664CA"]
+  placa_web: "proyectodos.com.ar"
