@@ -33,7 +33,8 @@ def bloques(palabras: list[dict], por_bloque: int) -> list[dict]:
     out, actual = [], []
     for p in palabras:
         actual.append(p)
-        corte = p["texto"][-1] in ".,;:?!" or len(actual) >= por_bloque
+        abreviatura = p["texto"].lower() in ("av.", "dr.", "sr.", "sra.")
+        corte = (p["texto"][-1] in ".,;:?!" and not abreviatura) or len(actual) >= por_bloque
         if corte:
             out.append(actual)
             actual = []
@@ -42,13 +43,23 @@ def bloques(palabras: list[dict], por_bloque: int) -> list[dict]:
     res = []
     for i, b in enumerate(out):
         fin = out[i + 1][0]["inicio"] if i + 1 < len(out) else b[-1]["fin"] + 0.3
-        texto = " ".join(x["texto"] for x in b).rstrip(".,;:")
+        texto = " ".join(x["texto"] for x in b)
+        if not texto.lower().endswith("av."):  # abreviaturas conservan el punto
+            texto = texto.rstrip(".,;:")
         res.append({"texto": texto, "inicio": b[0]["inicio"],
                     "fin": min(fin, b[-1]["fin"] + 0.6)})
     return res
 
 
-def escribir_ass(path: Path, subs: list[dict], fmt: str, marca: dict, mayus: bool) -> None:
+ROTULOS = {  # tipo: (tamaño, color de caja, y en 9x16, mayúsculas)
+    "titulo": (88, "principal", 640, True),
+    "etiqueta": (60, "celeste", 700, True),
+    "direccion": (50, "oscuro", 1290, False),
+}
+
+
+def escribir_ass(path: Path, subs: list[dict], fmt: str, marca: dict, mayus: bool,
+                 rotulos: list[dict] | None = None) -> None:
     w, h = FORMATOS[fmt]
     caja = marca.get("estilo_video", {}).get("subs_caja")
     size, margen = (78, 430) if fmt == "9x16" else (66, 90)
@@ -64,8 +75,18 @@ def escribir_ass(path: Path, subs: list[dict], fmt: str, marca: dict, mayus: boo
         (f"Style: Sub,{font},{size},{blanco},{acento},{ass_color(caja)},&H00000000,-1,0,0,0,100,100,0,0,3,16,0,2,80,80,{margen},1"
          if caja else
          f"Style: Sub,{font},{size},{blanco},{acento},&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,5,2,2,80,80,{margen},1"),
-        "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
     ]
+    for tipo, (tam, color, _, _) in ROTULOS.items():
+        caja = ass_color(marca["colores"].get(color, marca["colores"].get("principal", "#000000")))
+        tam = tam if fmt == "9x16" else int(tam * 0.85)
+        lineas.append(f"Style: {tipo},{font},{tam},{blanco},{blanco},{caja},&H00000000,-1,0,0,0,100,100,1,0,3,22,0,5,60,60,0,1")
+    lineas += ["", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
+    for r in rotulos or []:
+        _, _, y, may = ROTULOS[r["tipo"]]
+        y = y if fmt == "9x16" else y - 285  # el 4x5 es un recorte desde y=285
+        t = r["texto"].upper() if may else r["texto"]
+        lineas.append(f"Dialogue: 1,{ts(r['inicio'])},{ts(r['fin'])},{r['tipo']},,0,0,0,,"
+                      f"{{\\an5\\pos(540,{y})\\fad(250,200)}}{t}")
     for s in subs:
         t = s["texto"].upper() if mayus else s["texto"]
         lineas.append(f"Dialogue: 0,{ts(s['inicio'])},{ts(s['fin'])},Sub,,0,0,0,,{t}")
@@ -113,6 +134,9 @@ def main() -> None:
     # logo de la esquina: logo_esquina.png si existe (ej. horizontal), si no logo.png
     logo_esq = bdir / "logo_esquina.png" if (bdir / "logo_esquina.png").exists() else logo
     esq = marca.get("logo_esquina", {})
+    estilo = {**marca.get("estilo_video", {}), **b.get("estilo_video", {})}
+    marca = {**marca, "estilo_video": estilo}
+    d = float(estilo.get("fundido_seg", 0))
     voz = out / "audio" / "voz.mp3"
     tiempos = {r["id"]: r for r in json.loads((out / "audio" / "escenas.json").read_text())}
     palabras = json.loads((out / "audio" / "palabras.json").read_text(encoding="utf-8"))
@@ -125,7 +149,6 @@ def main() -> None:
     # 1. duración de cada escena = desde que empieza su frase hasta que empieza la siguiente
     esc = shots(out)["escenas"]
     ids = [e["id"] for e in esc]
-    estilo = marca.get("estilo_video", {})
     tinte = None
     if estilo.get("tinte"):
         h = estilo["tinte"].lstrip("#")
@@ -136,14 +159,20 @@ def main() -> None:
                f"geq=r='if(lt(Y,H*0.5),{r_},0)':g='if(lt(Y,H*0.5),{g_},0)':b='if(lt(Y,H*0.5),{b_},0)'"
                f":a='if(lt(Y,H*0.5),255*{op}*(1-Y/(H*0.5)),if(gt(Y,H*0.55),255*{velo}*(Y-H*0.55)/(H*0.45),0))'",
                "-frames:v", "1", str(tinte))
-    lista = []
+    grade = f",{estilo['grade']}" if estilo.get("grade") else ""
+    lista, durs, rotulos = [], [], []
     for i, n in enumerate(ids):
         inicio = 0.0 if i == 0 else tiempos[n]["inicio"]
         fin = tiempos[ids[i + 1]]["inicio"] if i + 1 < len(ids) else tiempos[n]["fin"] + cfg["cola_final_seg"]
         dur = round(fin - inicio, 3)
+        durs.append(dur)
+        r = esc[i].get("rotulo")
+        if r:
+            rotulos.append({"tipo": r["tipo"], "texto": r["texto"], "inicio": inicio + 0.25, "fin": fin - 0.1})
+        largo = dur + d  # cada clip se pisa d segundos con el siguiente (fundido)
         dst = norm / f"{n}.mp4"
         base = (f"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps={fps},"
-                f"tpad=stop_mode=clone:stop_duration=5,trim=duration={dur},setpts=PTS-STARTPTS")
+                f"tpad=stop_mode=clone:stop_duration=5,trim=duration={largo},setpts=PTS-STARTPTS{grade}")
         if tinte:
             ffmpeg("-i", str(out / "clips" / f"{n}.mp4"), "-i", str(tinte), "-an", "-filter_complex",
                    f"[0:v]{base}[v];[v][1:v]overlay=0:0,format=yuv420p", "-c:v", "libx264", "-crf", "18", str(dst))
@@ -158,9 +187,20 @@ def main() -> None:
         lista.append(placa(out, logo, cfg["placa_final_seg"], marca, b.get("cta_placa", ""), fps,
                            fonts[0] if fonts else None))
 
-    (norm / "lista.txt").write_text("".join(f"file '{p.name}'\n" for p in lista))
     mudo = out / "video_mudo.mp4"
-    ffmpeg("-f", "concat", "-safe", "0", "-i", str(norm / "lista.txt"), "-c", "copy", str(mudo))
+    if d > 0:  # fundidos: cada plano arranca justo cuando empieza su frase
+        entradas, cadena, prev, acum = [], [], "[0:v]", 0.0
+        for p in lista:
+            entradas += ["-i", str(p)]
+        for k in range(1, len(lista)):
+            acum += durs[k - 1]
+            cadena.append(f"{prev}[{k}:v]xfade=transition=fade:duration={d}:offset={acum:.3f}[x{k}]")
+            prev = f"[x{k}]"
+        ffmpeg(*entradas, "-filter_complex", ";".join(cadena), "-map", prev, "-c:v", "libx264",
+               "-crf", "18", "-pix_fmt", "yuv420p", str(mudo))
+    else:
+        (norm / "lista.txt").write_text("".join(f"file '{p.name}'\n" for p in lista))
+        ffmpeg("-f", "concat", "-safe", "0", "-i", str(norm / "lista.txt"), "-c", "copy", str(mudo))
     total = duracion(mudo)
     fin_logo = total - cfg["placa_final_seg"] if con_placa else total + 1
 
@@ -179,10 +219,13 @@ def main() -> None:
 
     # 4. subtítulos + logo por formato
     subs = bloques(palabras, cfg["palabras_por_subtitulo"])
+    # mientras hay un título grande en pantalla no se muestra el subtítulo (dirían lo mismo)
+    titulos = [(r["inicio"] - 0.3, r["fin"] + 0.2) for r in rotulos if r["tipo"] == "titulo"]
+    subs = [x for x in subs if not any(a <= (x["inicio"] + x["fin"]) / 2 <= z for a, z in titulos)]
     fontsdir = f":fontsdir='{ruta_filtro(bdir / 'fonts')}'" if fonts else ""
     for fmt in b.get("formatos", ["9x16"]):
         ass = out / f"subs_{fmt}.ass"
-        escribir_ass(ass, subs, fmt, marca, cfg["subtitulos_mayusculas"])
+        escribir_ass(ass, subs, fmt, marca, cfg["subtitulos_mayusculas"], rotulos)
         base = "[0:v]" if fmt == "9x16" else f"[0:v]{CROP_4X5}[c];[c]"
         sub = f"subtitles='{ruta_filtro(ass)}'{fontsdir}"
         if logo.exists():

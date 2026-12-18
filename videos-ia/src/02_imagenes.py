@@ -19,7 +19,7 @@ from pathlib import Path
 
 import requests
 
-from common import (api_key, brand_dir, config, escenas, log_costo, out_arg,
+from common import (ROOT, api_key, brand_dir, config, escenas, log_costo, out_arg,
                     recortar_vertical)
 
 EXT = (".png", ".jpg", ".jpeg", ".webp")
@@ -61,6 +61,20 @@ def xai_generar(prompt: str, cfg: dict) -> tuple[bytes, float]:
     return base64.b64decode(r.json()["data"][0]["b64_json"]), usd
 
 
+def encuadrar_foto(src: Path, dst: Path, enc: dict) -> None:
+    """Recorta una foto real a 9:16 según encuadre {zoom, cx, cy} (cx/cy = centro, 0-1). Sin IA."""
+    from PIL import Image, ImageOps
+    im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
+    W, H = im.size
+    z, cx, cy = enc.get("zoom", 1.0), enc.get("cx", 0.5), enc.get("cy", 0.5)
+    ch = min(H, W * 16 / 9) / z
+    cw = ch * 9 / 16
+    x0 = min(max(cx * W - cw / 2, 0), W - cw)
+    y0 = min(max(cy * H - ch / 2, 0), H - ch)
+    fr = im.crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch))).resize((1440, 2560), Image.LANCZOS)
+    fr.save(dst)
+
+
 def listar_modelos() -> None:
     r = requests.get(f"{OPENAI}/models", headers={"Authorization": f"Bearer {api_key('OPENAI_API_KEY')}"},
                      timeout=60)
@@ -93,6 +107,10 @@ def main() -> None:
     faltan = []
     for e in escenas(out, args.solo_escena):
         n = e["id"]
+        if e.get("foto"):  # foto real: solo encuadre, sin generación
+            encuadrar_foto(ROOT / e["foto"], img / f"{n}.png", e.get("encuadre", {}))
+            print(f"Escena {n}: img/{n}.png (foto real {Path(e['foto']).name})")
+            continue
         if str(n) in elegidas:
             src = opc / f"{n}_{elegidas[str(n)]}.png"
             shutil.copy(src, raw / f"{n}.png")

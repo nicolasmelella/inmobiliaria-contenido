@@ -144,5 +144,5 @@ def palabras(texto: str) -> list[str]:
 
 def aplicar_pronunciacion(texto: str, pron: dict[str, str]) -> str:
     for original, fonetica in (pron or {}).items():
-        texto = re.sub(rf"\b{re.escape(original)}\b", fonetica, texto)
+        texto = re.sub(rf"(?<!\w){re.escape(original)}(?!\w)", fonetica, texto)
     return texto

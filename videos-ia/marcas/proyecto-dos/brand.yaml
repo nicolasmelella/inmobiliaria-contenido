@@ -5,6 +5,7 @@ oficina: "Av. Luis María Campos 559, Belgrano, CABA"   # la de Perú 89 es viej
 web: www.proyectodos.com.ar
 pronunciacion:
   depto: departamento
+  Av.: Avenida
 colores:
   principal: "#27529E"   # azul: color principal y fondo por defecto
   placa: "#27529E"       # fondo de la placa final

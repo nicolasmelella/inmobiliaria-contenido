@@ -17,7 +17,7 @@ from pathlib import Path
 
 import requests
 
-from common import aplicar_pronunciacion, brand, config, log_costo, shots
+from common import aplicar_pronunciacion, brand, brief, config, log_costo, shots
 
 API = "https://api.elevenlabs.io/v1"
 
@@ -38,7 +38,7 @@ def main() -> None:
     cfg = config()
     marca = brand(out)
     pron = marca.get("pronunciacion", {})
-    voice_id = args.voice_id or marca.get("voz", {}).get("voice_id")
+    voice_id = args.voice_id or brief(out).get("voice_id") or marca.get("voz", {}).get("voice_id")
     if not voice_id:
         sys.exit("Falta voz.voice_id en brand.yaml")
     modelo = args.modelo or cfg["voz"]["modelo"]

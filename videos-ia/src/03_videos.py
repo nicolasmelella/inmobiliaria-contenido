@@ -29,9 +29,26 @@ KB_MOVES = [
 ]
 
 
-def kenburns(img: Path, dst: Path, seg: float, idx: int, fps: int) -> None:
+# Movimientos con nombre, con aceleración suave (smoothstep). E = progreso 0→1.
+_E = "(min(on/{f},1)*min(on/{f},1)*(3-2*min(on/{f},1)))"
+MOVES = {
+    "push_in": "z='1+{a}*{E}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'",
+    "pull_out": "z='1+{a}-{a}*{E}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'",
+    "pan_der": "z='1+{a}':x='(iw-iw/zoom)*{E}':y='ih/2-(ih/zoom/2)'",
+    "pan_izq": "z='1+{a}':x='(iw-iw/zoom)*(1-{E})':y='ih/2-(ih/zoom/2)'",
+    "tilt_arriba": "z='1+{a}':x='iw/2-(iw/zoom/2)':y='(ih-ih/zoom)*(1-{E})'",
+    "tilt_abajo": "z='1+{a}':x='iw/2-(iw/zoom/2)':y='(ih-ih/zoom)*{E}'",
+    "deriva": "z='1+{a}*0.5+{a}*0.5*{E}':x='(iw-iw/zoom)*(0.35+0.3*{E})':y='ih/2-(ih/zoom/2)'",
+}
+
+
+def kenburns(img: Path, dst: Path, seg: float, idx: int, fps: int,
+             movimiento: str | None = None, amplitud: float = 0.10) -> None:
     frames = int(seg * fps)
-    move = KB_MOVES[idx % len(KB_MOVES)].format(f=frames)
+    if movimiento:
+        move = MOVES[movimiento].format(a=amplitud, E=_E.format(f=frames))
+    else:
+        move = KB_MOVES[idx % len(KB_MOVES)].format(f=frames)
     ffmpeg("-loop", "1", "-i", str(img), "-t", f"{seg}", "-vf",
            f"scale=2160:3840,zoompan={move}:d={frames}:s=1080x1920:fps={fps},format=yuv420p",
            "-c:v", "libx264", "-crf", "18", "-an", str(dst))
@@ -80,6 +97,21 @@ def grok(img: Path, prompt: str, dst: Path, seg: int, modelo: str, cfg: dict) ->
     raise RuntimeError("timeout esperando el video")
 
 
+def duraciones_por_voz(out: Path) -> dict[int, float]:
+    """Duración de cada escena según la voz (misma regla que 05_edicion). Vacío si no hay voz."""
+    p = out / "audio" / "escenas.json"
+    if not p.exists():
+        return {}
+    import json
+    t = json.loads(p.read_text())
+    res = {}
+    for i, r in enumerate(t):
+        ini = 0.0 if i == 0 else r["inicio"]
+        fin = t[i + 1]["inicio"] if i + 1 < len(t) else r["fin"] + config()["edicion"]["cola_final_seg"]
+        res[r["id"]] = fin - ini
+    return res
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     out_arg(ap)
@@ -92,6 +124,7 @@ def main() -> None:
     motor = args.motor or vcfg["motor"]
     out: Path = args.out
     (out / "clips").mkdir(exist_ok=True)
+    voz = duraciones_por_voz(out)
 
     for e in escenas(out, args.solo_escena):
         n = e["id"]
@@ -99,10 +132,12 @@ def main() -> None:
         if not img.exists():
             sys.exit(f"Falta img/{n}.png: corré antes el paso 2")
         seg = e["duracion_seg"] + vcfg["segundos_extra"]
+        if motor == "kenburns" and n in voz:  # con la voz ya generada, el clip dura lo que dura su frase
+            seg = round(voz[n] + cfg["edicion"].get("fundido_seg", 0) + 0.3, 2)
         dst = out / "clips" / f"{n}.mp4"
 
         if motor == "kenburns":
-            kenburns(img, dst, seg, n - 1, cfg["edicion"]["fps"])
+            kenburns(img, dst, seg, n - 1, cfg["edicion"]["fps"], e.get("movimiento"), e.get("amplitud", 0.10))
             print(f"Escena {n}: clips/{n}.mp4 (Ken Burns, {seg}s)")
             continue
 
