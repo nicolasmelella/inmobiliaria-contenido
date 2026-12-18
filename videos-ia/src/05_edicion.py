@@ -75,7 +75,7 @@ def ruta_filtro(p: Path) -> str:
 
 def placa(out: Path, logo: Path, seg: float, marca: dict, cta: str, fps: int, fontfile: Path | None) -> Path:
     dst = out / "norm" / "placa.mp4"
-    fondo = marca["colores"].get("oscuro", "#1A1A1A").lstrip("#")
+    fondo = marca["colores"].get("placa", marca["colores"].get("oscuro", "#1A1A1A")).lstrip("#")
     texto = cta.replace("'", "’").replace(":", r"\:")
     font = f"fontfile='{ruta_filtro(fontfile)}':" if fontfile else "font='Inter':"
     ffmpeg("-f", "lavfi", "-i", f"color=c=0x{fondo}:s=1080x1920:r={fps}:d={seg}", "-i", str(logo),
@@ -97,7 +97,10 @@ def main() -> None:
     marca, b, bdir = brand(out), brief(out), brand_dir(out)
     logo = bdir / "logo.png"
     musica = bdir / "musica.mp3"
-    fonts = [p for p in (bdir / "fonts").glob("*") if p.suffix.lower() in (".ttf", ".otf")]
+    fonts = sorted(p for p in (bdir / "fonts").glob("*") if p.suffix.lower() in (".ttf", ".otf"))
+    # logo de la esquina: logo_esquina.png si existe (ej. horizontal), si no logo.png
+    logo_esq = bdir / "logo_esquina.png" if (bdir / "logo_esquina.png").exists() else logo
+    esq = marca.get("logo_esquina", {})
     voz = out / "audio" / "voz.mp3"
     tiempos = {r["id"]: r for r in json.loads((out / "audio" / "escenas.json").read_text())}
     palabras = json.loads((out / "audio" / "palabras.json").read_text(encoding="utf-8"))
@@ -156,9 +159,11 @@ def main() -> None:
         base = "[0:v]" if fmt == "9x16" else f"[0:v]{CROP_4X5}[c];[c]"
         sub = f"subtitles='{ruta_filtro(ass)}'{fontsdir}"
         if logo.exists():
-            ancho, mx, my = (220, 50, 260) if fmt == "9x16" else (190, 40, 40)
-            fx = f"[1:v]scale={ancho}:-1[logo];{base}[logo]overlay=W-w-{mx}:{my}:enable='lt(t,{fin_logo:.2f})',{sub}[v]"
-            entradas = ["-i", str(con_audio), "-i", str(logo)]
+            ancho = esq.get("ancho", 220) if fmt == "9x16" else int(esq.get("ancho", 220) * 0.85)
+            mx, my = (60, 260) if fmt == "9x16" else (45, 45)
+            x = f"{mx}" if esq.get("lado") == "izquierda" else f"W-w-{mx}"
+            fx = f"[1:v]scale={ancho}:-1[logo];{base}[logo]overlay={x}:{my}:enable='lt(t,{fin_logo:.2f})',{sub}[v]"
+            entradas = ["-i", str(con_audio), "-i", str(logo_esq)]
         else:
             fx = f"{base}{sub}[v]" if fmt == "9x16" else f"[0:v]{CROP_4X5},{sub}[v]"
             entradas = ["-i", str(con_audio)]

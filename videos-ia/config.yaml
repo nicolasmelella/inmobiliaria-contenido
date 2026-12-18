@@ -2,7 +2,10 @@
 # la documentación oficial: confirmalo cuando abras la cuenta.
 
 imagenes:
-  motor: openai            # openai | manual   (manual = usás tus propias imágenes en img/raw/)
+  motor: xai               # xai | openai | manual   (manual = usás tus propias imágenes en img/raw/)
+  xai:
+    modelo: grok-imagine-image   # verificado 18/12/2026: sale 720x1280, ~USD 0,02 por imagen
+    aspect_ratio: "9:16"
   openai:
     modelo_final: gpt-image-2.6-sunburst   # verificado 18/12/2026 (lista de modelos de la cuenta)
     modelo_prueba: gpt-image-2.6-flare     # rápido, para opciones

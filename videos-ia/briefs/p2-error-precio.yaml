@@ -1,0 +1,15 @@
+proyecto: p2-error-precio
+marca: proyecto-dos
+objetivo: captar propietarios que quieren vender (pedido de tasación)
+publico: propietarios de CABA (corredor norte) con un depto publicado que no se vende
+pilar: errores comunes
+oferta: "tasación sin cargo con datos reales del barrio"
+cta: "En Proyecto Dos tasamos sin cargo. Escribinos."
+cta_placa: "PEDÍ TU TASACIÓN"
+tono: profesional, joven, de confianza; voseo rioplatense; sin urgencia falsa
+duracion_seg: 16
+escenas: 4
+formatos: [9x16, 4x5]
+estilo_visual: >
+  fotografía cinematográfica realista en Buenos Aires (Belgrano, Palermo), departamentos porteños,
+  luz natural cálida, tonos azules y arena, sin texto en la imagen

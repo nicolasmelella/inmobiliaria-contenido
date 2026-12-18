@@ -3,6 +3,7 @@
 Motores (config.yaml → imagenes.motor):
   manual  poné tus imágenes en <out>/img/raw/N.png (o .jpg/.webp): de ChatGPT web, Hangar, fotos, etc.
   openai  genera con la Images API (necesita OPENAI_API_KEY)
+  xai     genera con Grok Imagine (necesita XAI_API_KEY); registra el costo real que informa la API
 
 Iteración con OpenAI:
   --opciones 3        genera 3 opciones baratas por escena en img/opciones/N_1.png ...
@@ -48,6 +49,18 @@ def openai_generar(prompt: str, calidad: str, cfg: dict, refs: list[Path], prueb
     return base64.b64decode(r.json()["data"][0]["b64_json"])
 
 
+def xai_generar(prompt: str, cfg: dict) -> tuple[bytes, float]:
+    r = requests.post("https://api.x.ai/v1/images/generations",
+                      headers={"Authorization": f"Bearer {api_key('XAI_API_KEY')}"},
+                      json={"model": cfg["modelo"], "prompt": prompt, "n": 1,
+                            "response_format": "b64_json", "aspect_ratio": cfg.get("aspect_ratio", "9:16")},
+                      timeout=300)
+    if r.status_code != 200:
+        sys.exit(f"xAI respondió {r.status_code}: {r.text[:300]}")
+    usd = r.json().get("usage", {}).get("cost_in_usd_ticks", 0) / 1e10  # 1 tick = 1e-10 USD
+    return base64.b64decode(r.json()["data"][0]["b64_json"]), usd
+
+
 def listar_modelos() -> None:
     r = requests.get(f"{OPENAI}/models", headers={"Authorization": f"Bearer {api_key('OPENAI_API_KEY')}"},
                      timeout=60)
@@ -83,6 +96,10 @@ def main() -> None:
         if str(n) in elegidas:
             src = opc / f"{n}_{elegidas[str(n)]}.png"
             shutil.copy(src, raw / f"{n}.png")
+        elif cfg["motor"] == "xai" and (not buscar_raw(raw, n) or args.solo_escena):
+            datos, usd = xai_generar(e["prompt_imagen"], cfg["xai"])
+            (raw / f"{n}.png").write_bytes(datos)
+            log_costo(out, "xai", f"imagen escena {n} ({cfg['xai']['modelo']})", usd)
         elif cfg["motor"] == "openai" and (args.opciones or not buscar_raw(raw, n) or args.solo_escena):
             if args.opciones:
                 q = cfg["openai"]["calidad_prueba"]
