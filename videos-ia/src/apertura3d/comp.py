@@ -1,11 +1,12 @@
 """Une render, pin, textos y transición a la foto propia. comp.py W H dir_cuadros salida.mp4 [ids]"""
 import os,sys,math,subprocess,numpy as np,skia
 from cam import proy
+TIT=str(__import__('pathlib').Path(__file__).resolve().parent/'fuentes/BarlowCondensed-700.ttf')
 from multiprocessing import Pool
 from PIL import Image,ImageOps
 W,H=1080,1920;w,h=int(sys.argv[1]),int(sys.argv[2]);SRC=sys.argv[3]
 K=str(__import__('pathlib').Path(__file__).resolve().parents[2])+'/';M=K+'marcas/proyecto-dos/';FPS=30;DUR=7.0
-T_PIN,T_TXT,T_REV=3.7,4.05,5.2;PY=880;FAC=os.environ.get('FACHADA');T_REV=5.15 if FAC else T_REV;AZUL,CEL,BL=0xFF27529E,0xFF3DAAD2,0xFFFFFFFF
+T_PIN,T_TXT,T_REV=4.0,4.2,5.25;PY=880;FAC=os.environ.get('FACHADA');T_REV=5.15 if FAC else T_REV;AZUL,CEL,BL=0xFF27529E,0xFF3DAAD2,0xFFFFFFFF
 cl=lambda x:max(0.,min(1.,x))
 def su(x):x=cl(x);return x*x*x*(x*(6*x-15)+10)
 sale=lambda x:1-(1-cl(x))**4
@@ -26,6 +27,35 @@ def tx(c,s,y,f,a,esp=0,col=BL,som=True):
         if esp:
             for k,q in zip(s,an):c.drawString(k,x,y+2*paso,f,p);x+=q
         else:c.drawString(s,x,y+2*paso,f,p)
+def caja(t,s0,s1,c0,c1,z0,z1):  # contorno en pantalla de un volumen de la cuadra
+    P=sorted(proy(t,-6+.617*a+.787*b,10.6-.787*a+.617*b,z) for a in(s0,s1) for b in(c0,c1) for z in(z0,z1));C=[]
+    for Q in(P,P[::-1]):
+        m=[]
+        for q in Q:
+            while len(m)>1 and (m[-1][0]-m[-2][0])*(q[1]-m[-2][1])-(m[-1][1]-m[-2][1])*(q[0]-m[-2][0])<=0:m.pop()
+            m.append(q)
+        C+=m[:-1]
+    p=skia.Path();p.addPoly([skia.Point(*q) for q in C],True);return p
+def silueta559(t):  # parte visible del 559: tapa las letras que tiene detrás
+    o=skia.Op(caja(t,0,17.6,-.1,24,0,31.4),caja(t,1.6,16,1.2,5,31,32.8),skia.kUnion_PathOp)
+    return skia.Op(o,caja(t,21.4,29.9,-1.3,24,0,46),skia.kDifference_PathOp)
+def titulo(c,t,m='LAS CAÑITAS',T0=2.2,T1=3.72):
+    # barrio en grande, dentro de la escena: cae letra por letra detrás del edificio y se va antes del pin
+    if not T0<t<T1+.35:return
+    f=skia.Font(skia.Typeface.MakeFromFile(TIT),300);f.setSubpixel(True);f.setSize(300*(985-3*len(m))/f.measureText(m));an=[f.measureText(k)+3 for k in m]
+    x=W/2-(sum(an)-3)/2;sil=silueta559(t);base=sil.getBounds().top()+34;fin=1-su((t-T1)/.32);v=su((t-T0)/.6)*fin
+    c.saveLayer(None,None)
+    for y0,y1,a0,a1 in((base-560,base-60,0,.34*v),(base-60,base+420,.34*v,0)):c.drawRect(skia.Rect(0,y0,W,y1),LIN(y0,y1,a0,a1,0xFF0A1A38))
+    for k,(l,a) in enumerate(zip(m,an)):
+        q=(t-T0-.045*k)/.55
+        if q>0 and l!=' ':
+            e=sale(q);y=base-150*(1-e);al=cl(q*2.6)*fin;b=16*(1-e)
+            for col,o,dy,r in((0xFF0A1A38,.42,5,13),(BL,1,0,0)):
+                p=skia.Paint(AntiAlias=True,Color=argb(col,al*o));r=max(r,b)
+                if r>.4:p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,r))
+                c.drawString(l,x,y+dy,f,p)
+        x+=a
+    c.drawPath(sil,skia.Paint(AntiAlias=True,BlendMode=skia.BlendMode.kClear));c.restore()
 LIN=lambda y0,y1,a0,a1,col:skia.Paint(Shader=skia.GradientShader.MakeLinear([skia.Point(0,y0),skia.Point(0,y1)],[argb(col,a0),argb(col,a1)]))
 SM=skia.SamplingOptions(skia.CubicResampler.Mitchell())
 def ventana(u):
@@ -40,8 +70,7 @@ def cuadro(i):
         c.drawImage(img(im),0,0)
         a=1-su((t-1.25)/.6);b=a*.42
         if a>0:c.drawRect(skia.Rect(0,0,W,900),LIN(250,900,b,0,0xFF0A1A38));tx(c,'BUENOS AIRES',480,F('SemiBold',70),a,16)
-        a=su((t-2.55)/.4)*(1-su((t-T_PIN+.05)/.35))
-        if a>0:tx(c,'Las Cañitas',1130,F('SemiBold',84),a)
+        titulo(c,t)
         v=su((t-T_TXT+.3)/.7);c.drawRect(skia.Rect(0,980,W,H),LIN(980,1300,0,.62*v,0xFF14305F))
         k=cl((t-T_PIN)/.5)
         if k>0:

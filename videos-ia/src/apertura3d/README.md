@@ -23,3 +23,5 @@ Street View: la versión resultante es solo de uso interno y no se publica. Para
 
 Dos escenas: `4_edificio559.py` (publicable) y `5_cuadra.py` (interna: la cuadra completa, modelada mirando capturas de Street
 View; los autos son decorativos). `render` usa la interna salvo que se le pase `ESCENA=scene559.bin`.
+
+El título del barrio (`titulo` en `comp.py`) usa Barlow Condensed Bold (licencia OFL, en `fuentes/`) y queda detrás del 559.

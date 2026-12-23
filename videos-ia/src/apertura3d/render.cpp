@@ -36,15 +36,15 @@ static Hit trace(V3 o,V3 d){Hit h;RTCRayHit r;r.ray={o.x,o.y,o.z,.02f,d.x,d.y,d.
   else{int k=r.hit.primID;int b=T[k*5+3];bool rf=T[k*5+4];const float*c=&BC[b*6+(rf?0:3)];h.a={c[0],c[1],c[2]};
    if(rf){float w=vn(h.p.x*.5f+b,h.p.y*.5f);h.a=h.a*(.82f+.36f*w);} else {float w=fbm(h.p.x*.15f+h.p.y*.15f,h.p.z*.1f);h.a=h.a*(.86f+.28f*w);float hb=B[b*3+2];float zf=fmodf(h.p.z,2.8f);float pi=hb/2.8f;if(hb>5&&fabsf(pi-roundf(pi))<.02f&&h.p.z>1.5f){float e=max(.10f,h.t*.0006f);float l=sm(.24f+e,.24f-e,zf);h.a=h.a*(1-.30f*l*cl(1-h.t/1800));}}}
   if(dot(n,d)>0)n=n*-1;h.n=n;
-  if(r.hit.instID[0]==RTC_INVALID_GEOMETRY_ID){int k=r.hit.primID,b=T[k*5+3]-B0;if(b>=0&&MT[b]==6){h.esp=.28f;h.tin={1,1,1};}if(b>=0&&!T[k*5+4]&&MT[b]>0&&MT[b]<6){int mm=MT[b];const float*c=&BC[(b+B0)*6];h.a={c[3],c[4],c[5]};float px=max(.03f,h.t*.00035f);
+  if(r.hit.instID[0]==RTC_INVALID_GEOMETRY_ID){int k=r.hit.primID,b=T[k*5+3]-B0;if(b>=0&&MT[b]==6){h.esp=.28f;h.tin={1,1,1};}if(b>=0&&!T[k*5+4]&&MT[b]>0&&MT[b]!=6){int mm=MT[b];const float*c=&BC[(b+B0)*6];h.a={c[3],c[4],c[5]};float px=max(.03f,h.t*.00035f);
    float g=max(.05f,G),z=h.p.z/g,s=((h.p.x+6.0f)*.617f+(h.p.y-10.6f)*-.787f),fr=dot(n,V3{-.787f,-.617f,0});
    auto lin=[&](float x,float per,float w){float m=fabsf(x-per*roundf(x/per));return cl((w+px-m)/(2*px))*min(1.f,w/px+.25f);};
    if(mm==1&&fr>.9f){float al=(31-6.8f)/8,zz=z-6.8f;int ip=floorf(s/1.285f),iz=floorf(zz/al);float v=(h32(ip*131+iz*977+7)&255)/255.f;
      h.a=h.a*(.8f+.4f*v);h.esp=.62f;h.tin={.72f,.88f,1.06f};
      float m=max(lin(s-.45f,16.7f/13,.045f),lin(zz-al*.32f,al,.035f)),t=lin(zz,al,.10f);h.a=mix(h.a,{.06f,.08f,.11f},m);h.a=mix(h.a,{.50f,.53f,.56f},t);h.esp*=1-max(m*.8f,t);}
    else if(mm==2){h.esp=.45f;h.tin={.9f,.95f,.95f};float m=lin(s,2.4f,.04f);h.a=mix(h.a,{.25f,.25f,.26f},m);}
-   else if(mm==5){h.esp=.45f;h.tin={.8f,.9f,1.f};}else if(mm==4){float zz=z-3.7f,al=2.9f,zf=zz-al*floorf(zz/al),st=h.p.x*-n.y+h.p.y*n.x+500;if(fabsf(fr)>.3f||n.x<-.3f){h.esp=.5f;h.tin={.75f,.86f,1.f};float m=max(lin(st,1.55f,.05f),cl((.55f-zf)/px+.5f));h.a=mix({.05f,.065f,.08f},{.055f,.055f,.06f},m);h.esp*=1-m;}else h.a={.55f,.55f,.54f};}else if(mm==3){h.esp=.35f;h.tin={1,.96f,.9f};}}}
-  if(r.hit.instID[0]==RTC_INVALID_GEOMETRY_ID){int k=r.hit.primID,b=T[k*5+3];float hb=B[b*3+2];if(b<B0&&!T[k*5+4]&&hb>4&&fabsf(n.z)<.2f){
+   else if(mm==7){float zf=z/.11f-floorf(z/.11f);h.a=h.a*(1-.30f*cl(1.2f-h.t/160)*(zf<.3f));}else if(mm==5){h.esp=.45f;h.tin={.8f,.9f,1.f};}else if(mm==4){float zz=z-3.7f,al=2.9f,zf=zz-al*floorf(zz/al),st=h.p.x*-n.y+h.p.y*n.x+500;if(fabsf(fr)>.3f||n.x<-.3f){h.esp=.5f;h.tin={.75f,.86f,1.f};float m=max(lin(st,1.55f,.05f),cl((.55f-zf)/px+.5f));h.a=mix({.05f,.065f,.08f},{.055f,.055f,.06f},m);h.esp*=1-m;}else h.a={.55f,.55f,.54f};}else if(mm==3){h.esp=.35f;h.tin={1,.96f,.9f};}}}
+  if(r.hit.instID[0]==RTC_INVALID_GEOMETRY_ID){int k=r.hit.primID,b=T[k*5+3];float hb=B[b*3+2];if(b<B0&&b!=17491&&!T[k*5+4]&&hb>4&&fabsf(n.z)<.2f){
    // ventanas: los dos vecinos siguen la foto; en el resto son genéricas (no hay datos de fachadas)
    float g=max(.05f,G),z=h.p.z/g,fr=dot(n,V3{-.787f,-.617f,0});V3 tg2{-n.y,n.x,0};float s=h.p.x*tg2.x+h.p.y*tg2.y+500;uint32_t q=h32(b*31+17),qf=h32(b*91+(int)roundf(atan2f(n.y,n.x)*4)+40);
    float pas=2.5f+(q&7)*.16f,al=2.8f,aw=.42f+((q>>4)&7)*.05f,z0=1.0f,z1=2.25f,dens=1;bool med=(qf&255)<70;

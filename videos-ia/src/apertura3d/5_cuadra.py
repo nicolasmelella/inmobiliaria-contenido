@@ -29,7 +29,7 @@ pieza(R(1.6,W-1.6,1.2,5),31,32.8,g,[.40,.42,.44])        # 5: baranda y equipos 
 for k in range(4):                                       # 6-9: columnas metálicas
     cx=2.4+k*(W-4.8)/3;pieza([(cx+.42*math.cos(t),.9+.42*math.sin(t)) for t in np.linspace(0,2*math.pi,17)[:-1]],0,6.8,g,[.50,.47,.43],3)
 # vecinos, según la misma foto: el de la izquierda es más alto que en los datos (unos 22 m) y la torre tiene balcones
-IZQ,TOR=17491,22847;V=V.copy();V[vb==IZQ,2]*=22/14;B[IZQ,2]=22;bc[IZQ]=[.40,.39,.37,.43,.40,.35];bc[TOR]=[.42,.38,.34,.58,.50,.40]
+IZQ,TOR=17491,22847;V=V.copy();V[vb==IZQ,2]*=22/14;B[IZQ,2]=22;bc[IZQ]=[.33,.33,.32,.37,.35,.32];bc[TOR]=[.42,.38,.34,.58,.50,.40]
 rng=np.random.default_rng(559)
 ver,osc,cl=[.05,.20,.13],[.20,.19,.175],[.60,.54,.45]
 for k in range(1,16):                                    # torre: balcones con baranda oscura y algunos toldos verdes
@@ -39,14 +39,24 @@ for k in range(1,16):                                    # torre: balcones con b
 pieza(R(20.9,30.1,-.12,.1),0,2.9,cl,[.13,.06,.055])       # basamento bordó
 for a in(22,24.6,27.2):pieza(R(a,a+2.1,-.16,-.1),.1,2.5,g,[.03,.03,.035],2)
 # vecino izquierdo: pilares, cornisas, farmacia y puerta
-for k in range(6):pieza(R(-17.5+k*3.45,-17.1+k*3.45,-.28,.1),0,22,[.42,.41,.38],[.46,.44,.40])
-for z in(4.5,13.2,21.2):pieza(R(-17.6,0,-.45,.1),z,z+.35,[.40,.39,.36],[.42,.40,.36])
-pieza(R(-8.6,-.2,-.40,.1),3.1,4.3,g,[.30,.52,.10]);pieza(R(-8.6,-.2,-.20,.1),.3,3.0,g,[.05,.12,.07],2);pieza(R(-16.8,-13.8,-.2,.1),0,3.2,g,[.02,.13,.16])
+par,pil=[.37,.35,.32],[.43,.415,.385]
+for k in range(6):pieza(R(-17.6+k*3.43,-17.1+k*3.43,-.50,.1),0,21.6,pil,pil)
+for z,a in((4.6,.62),(8.9,.36),(13.1,.62),(17.3,.36),(21.5,.72)):pieza(R(-17.7,.05,-a,.1),z,z+.42,pil,[.40,.39,.36])
+pieza(R(-17.6,0,-.2,.35),21.9,22.9,[.30,.31,.24],[.38,.38,.32])      # parapeto con musgo
+for f in range(4):                                                       # ventanales con cortinas de enrollar
+    for k in range(5):
+        a=-17.0+k*3.43;z=5.6+4.2*f;b=a+2.75;h=2.55;pieza(R(a,b,-.24,.12),z,z+h,g,[.045,.055,.07],2)
+        ab=rng.choice([.25,.45,.7,1.]) if f else rng.choice([.8,1.])
+        pieza(R(a+.05,b-.05,-.28,.1),z+h*(1-ab),z+h,g,[.30,.33,.25] if f==0 else [.42,.43,.44],7)
+        for x in(a,a+.92,a+1.83,b-.05):pieza(R(x,x+.06,-.31,.1),z,z+h,g,[.55,.55,.54])
+        pieza(R(a-.08,b+.08,-.42,.1),z-.14,z,pil,pil)
+pieza(R(-12.6,-9.6,-.28,.1),1.0,3.1,g,[.33,.33,.34],7)
+pieza(R(-8.6,-.2,-.60,.1),3.1,4.3,g,[.30,.52,.10]);pieza(R(-8.6,-.2,-.30,.1),.3,3.0,g,[.05,.12,.07],2);pieza(R(-16.8,-13.8,-.3,.1),0,3.2,g,[.02,.13,.16])
 # esquina del 599: torre nueva que falta en los datos (12 balcones claros y un cuerpo vidriado oscuro)
 hum,bl=[.075,.08,.09],[.66,.66,.64]
-pieza([(-18,0),(-18,18),(-26.5,18),(-26.5,0)],0,38.6,gc,hum,4);pieza([(-26.5,.4),(-26.5,18),(-34,15.5),(-30.6,3.8)],0,32.6,gc,hum,4)
+pieza([(-18,0),(-18,18),(-26.5,18),(-26.5,0)],0,33.4,gc,hum,4);pieza([(-18,1.8),(-18,18),(-26,18),(-26,1.8)],33.4,39.4,gc,hum,4);pieza(R(-24.5,-20,7,13),39.4,42,gc,[.5,.5,.49]);pieza(R(-18.12,-17.98,-.05,18),0,33.4,gc,[.62,.62,.60]);pieza([(-26.5,.4),(-26.5,18),(-34,15.5),(-30.6,3.8)],0,32.6,gc,hum,4)
 for k in range(12):
-    z=3.7+2.9*k;pieza(R(-27.2,-18,-1.9,.1),z,z+.55,bl,bl);pieza(R(-27.15,-18.05,-1.86,-1.80),z+.55,z+1.5,hum,[.16,.19,.22],5)
+    z=3.7+2.9*k;pieza(R(-27.2,-18,-1.9,(.1 if k<10 else 1.9)),z,z+.55,bl,bl);pieza(R(-27.15,-18.05,-1.86,-1.80),z+.55,z+1.5,hum,[.16,.19,.22],5)
     for a in(-24.2,-21.1):pieza(R(a,a+.08,-1.8,0),z+.55,z+2.9,g,[.40,.46,.46])
 # edificio blanco de la derecha
 BLA=[b for b in range(nb0) if 54<q[b,0]<76 and -1<q[b,1]<14 and B[b,2]>10];bc[BLA]=[.60,.60,.58,.74,.74,.72]
@@ -86,7 +96,7 @@ for k in np.where(np.hypot(TR[:,0],TR[:,1])<130)[0]:
 # un árbol no puede quedar adentro del edificio
 t=loc(TR[:,:2]);k=~((t[:,0]>-1)&(t[:,0]<W+1)&(t[:,1]>-1)&(t[:,1]<DP+1));print('piezas',len(mt),'árboles sacados',int((~k).sum()));TR=TR[k]
 V=np.vstack([V]+nv).astype('f4');T=np.vstack([T,nt]).astype('i4')
-with open('escena_final.bin','wb') as o:
+with open(__import__('os').environ.get('SALIDA','escena_final.bin'),'wb') as o:
     np.array([len(V),len(T),nB+len(nb),len(TR),nB],'i4').tofile(o)
     for a,d in((V,'f4'),(np.r_[vb,np.concatenate(nvb)],'i4'),(T,'i4'),(np.vstack([B,nb]),'f4'),(np.vstack([bc,nc]),'f4'),(TR,'f4')):np.ascontiguousarray(a).astype(d).tofile(o)
     np.array(mt,'i4').tofile(o)
