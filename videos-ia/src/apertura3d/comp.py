@@ -6,7 +6,7 @@ from multiprocessing import Pool
 from PIL import Image,ImageOps
 W,H=1080,1920;w,h=int(sys.argv[1]),int(sys.argv[2]);SRC=sys.argv[3]
 K=str(__import__('pathlib').Path(__file__).resolve().parents[2])+'/';M=K+'marcas/proyecto-dos/';FPS=30;DUR=7.0
-T_PIN,T_TXT,T_REV=4.0,4.2,5.25;PY=880;FAC=os.environ.get('FACHADA');T_REV=5.15 if FAC else T_REV;AZUL,CEL,BL=0xFF27529E,0xFF3DAAD2,0xFFFFFFFF
+T_PIN,T_TXT,T_REV=4.75,4.55,5.65;PY=880;FAC=os.environ.get('FACHADA');T_REV=5.15 if FAC else T_REV;AZUL,CEL,BL=0xFF27529E,0xFF3DAAD2,0xFFFFFFFF
 cl=lambda x:max(0.,min(1.,x))
 def su(x):x=cl(x);return x*x*x*(x*(6*x-15)+10)
 sale=lambda x:1-(1-cl(x))**4
@@ -39,7 +39,7 @@ def caja(t,s0,s1,c0,c1,z0,z1):  # contorno en pantalla de un volumen de la cuadr
 def silueta559(t):  # parte visible del 559: tapa las letras que tiene detrás
     o=skia.Op(caja(t,0,17.6,-.1,24,0,31.4),caja(t,1.6,16,1.2,5,31,32.8),skia.kUnion_PathOp)
     return skia.Op(o,caja(t,21.4,29.9,-1.3,24,0,46),skia.kDifference_PathOp)
-def titulo(c,t,m='LAS CAÑITAS',T0=2.2,T1=3.72):
+def titulo(c,t,m='LAS CAÑITAS',T0=2.0,T1=4.5):
     # barrio en grande, dentro de la escena: cae letra por letra detrás del edificio y se va antes del pin
     if not T0<t<T1+.35:return
     f=skia.Font(skia.Typeface.MakeFromFile(TIT),300);f.setSubpixel(True);f.setSize(300*(985-3*len(m))/f.measureText(m));an=[f.measureText(k)+3 for k in m]
@@ -47,7 +47,7 @@ def titulo(c,t,m='LAS CAÑITAS',T0=2.2,T1=3.72):
     c.saveLayer(None,None)
     for y0,y1,a0,a1 in((base-560,base-60,0,.34*v),(base-60,base+420,.34*v,0)):c.drawRect(skia.Rect(0,y0,W,y1),LIN(y0,y1,a0,a1,0xFF0A1A38))
     for k,(l,a) in enumerate(zip(m,an)):
-        q=(t-T0-.045*k)/.55
+        q=(t-T0-.035*k)/.45
         if q>0 and l!=' ':
             e=sale(q);y=base-150*(1-e);al=cl(q*2.6)*fin;b=16*(1-e)
             for col,o,dy,r in((0xFF0A1A38,.42,5,13),(BL,1,0,0)):
