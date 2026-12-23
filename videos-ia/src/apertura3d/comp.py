@@ -1,10 +1,10 @@
 """Une render, pin, textos y transición a la foto propia. comp.py W H dir_cuadros salida.mp4 [ids]"""
-import sys,math,subprocess,numpy as np,skia
+import os,sys,math,subprocess,numpy as np,skia
 from multiprocessing import Pool
 from PIL import Image,ImageOps
 W,H=1080,1920;w,h=int(sys.argv[1]),int(sys.argv[2]);SRC=sys.argv[3]
 K=str(__import__('pathlib').Path(__file__).resolve().parents[2])+'/';M=K+'marcas/proyecto-dos/';FPS=30;DUR=7.0
-T_PIN,T_TXT,T_REV=3.85,4.3,5.65;PY=880;AZUL,CEL,BL=0xFF27529E,0xFF3DAAD2,0xFFFFFFFF
+T_PIN,T_TXT,T_REV=3.85,4.3,5.65;PY=880;FAC=os.environ.get('FACHADA');T_REV=5.15 if FAC else T_REV;AZUL,CEL,BL=0xFF27529E,0xFF3DAAD2,0xFFFFFFFF
 cl=lambda x:max(0.,min(1.,x))
 def su(x):x=cl(x);return x*x*x*(x*(6*x-15)+10)
 sale=lambda x:1-(1-cl(x))**4
@@ -12,7 +12,8 @@ argb=lambda c,a:(int(255*cl(a))<<24)|(c&0xFFFFFF)
 def F(p,s):f=skia.Font(skia.Typeface.MakeFromFile(M+f'fonts/Poppins-{p}.ttf'),s);f.setSubpixel(True);return f
 def img(im):return skia.Image.fromarray(np.asarray(im.convert('RGBA')).copy())
 def init():
-    global FOTO,LOGO
+    global FOTO,LOGO,FACH
+    FACH=img(Image.open(FAC)) if FAC else None
     im=ImageOps.exif_transpose(Image.open(K+'output/p2-mudanza/fotos/164728.jpg'));q=int(im.height*9/16);x=int((im.width-q)*.27);FOTO=img(im.crop((x,0,x+q,im.height)).resize((1296,2304),Image.LANCZOS))
     l=Image.open(M+'logo_simbolo.png').convert('RGBA');LOGO=img(l.crop(l.getbbox()))
 def tx(c,s,y,f,a,esp=0,col=BL,som=True):
@@ -25,6 +26,9 @@ def tx(c,s,y,f,a,esp=0,col=BL,som=True):
         else:c.drawString(s,x,y+2*paso,f,p)
 LIN=lambda y0,y1,a0,a1,col:skia.Paint(Shader=skia.GradientShader.MakeLinear([skia.Point(0,y0),skia.Point(0,y1)],[argb(col,a0),argb(col,a1)]))
 SM=skia.SamplingOptions(skia.CubicResampler.Mitchell())
+def ventana(u):
+    # recorte sobre la captura (ancho 923): evita los botones de la app y a la persona que pasa
+    b=1526-106*su(u/.55);w=362+(682-362)*su((u-.2)/.8);return 465-w/2,b-w*16/9,465+w/2,b
 def cuadro(i):
     t=i/FPS;s=skia.Surface(W,H);c=s.getCanvas();q=(t-T_REV)/.95;c.clear(0xFF000000)
     A=lambda col,**k:skia.Paint(AntiAlias=True,Color=col,**k)
@@ -56,7 +60,14 @@ def cuadro(i):
         tx(c,'Edificios y arbolado: Gobierno de la Ciudad de Buenos Aires, CC BY 2.5 AR',1564,F('Regular',22),.92)
     if q>0:
         o=skia.Path();o.addCircle(W/2,(PY-179)+(960-PY+179)*su(q),1650*su(q)**1.15);c.save();c.clipPath(o,skia.ClipOp.kIntersect,True)
-        z=1.14-.10*sale((t-T_REV)/(DUR-T_REV+1.2));a,b=W*z,H*z;c.drawImageRect(FOTO,skia.Rect(W/2-a/2,H/2-b/2,W/2+a/2,H/2+b/2),SM);c.restore()
+        
+        if FAC:  # de la puerta con el número hacia arriba, hasta ver la fachada
+            x0,y0,x1,y1=ventana(cl((t-T_REV-.55)/(DUR-T_REV-.55)));e=FACH.width()/923
+            c.drawImageRect(FACH,skia.Rect(x0*e,y0*e,x1*e,y1*e),skia.Rect(0,0,W,H),SM)
+            c.drawRect(skia.Rect(0,1500,W,H),LIN(1500,H,0,.55,0xFF0A1A38));tx(c,'USO INTERNO  ·  Imagen: Google Street View, oct. 2025, © 2026 Google',1745,F('Regular',24),su((t-T_REV-.5)/.4))
+        else:
+            z=1.14-.10*sale((t-T_REV)/(DUR-T_REV+1.2));a,b=W*z,H*z;c.drawImageRect(FOTO,skia.Rect(W/2-a/2,H/2-b/2,W/2+a/2,H/2+b/2),SM)
+        c.restore()
         if q<1:c.drawPath(o,A(argb(BL,1-q*.6),Style=skia.Paint.kStroke_Style,StrokeWidth=10))
     return s.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)[:,:,:3].tobytes()
 if __name__=='__main__':
