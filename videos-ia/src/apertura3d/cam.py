@@ -8,10 +8,10 @@ def viaje(u):  # arranque y frenado suaves, crucero parejo
     if u>1-b:return 1-m*b*f((1-u)/b)
     return m*(a/2+u-a)
 def cam(t):
-    k=viaje(t/4.3);D0,D1=27000,235
+    k=viaje(t/4.3);D0,D1=27000,190
     d=math.exp(math.log(D0)*(1-k)+math.log(D1)*k)*(1-.022*t)*(1-.24*q((t-4.75)/1.7))
     g=max(0,(d-D1)/(D0-D1));tx,ty=2300*g,-2600*g
-    p=math.radians(66)*q((t-1.2)/3.3);h=math.radians(33*q((t-.8)/3.7)+2.2*t)
+    p=math.radians(69)*q((t-1.2)/3.3);h=math.radians(33*q((t-.8)/3.7)+2.2*t)
     return tx,ty,d,p,h
 def proy(t,x,y,z,W=1080,H=1920):  # punto real -> pixel
     tx,ty,d,p,h=cam(t);sh,ch,sp,cp=math.sin(h),math.cos(h),math.sin(p),math.cos(p)

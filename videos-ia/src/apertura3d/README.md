@@ -20,3 +20,6 @@ parques y patios son genéricos. Las fotos aéreas de mapa.buenosaires.gob.ar no
 
 `FACHADA=imagen.png python3 comp.py ...` cierra con la fachada en lugar de la foto de la ventana. Hoy usa una captura de
 Street View: la versión resultante es solo de uso interno y no se publica. Para publicar hace falta una foto propia.
+
+Dos escenas: `4_edificio559.py` (publicable) y `5_cuadra.py` (interna: la cuadra completa, modelada mirando capturas de Street
+View; los autos son decorativos). `render` usa la interna salvo que se le pase `ESCENA=scene559.bin`.

@@ -23,10 +23,11 @@ static V3 px(const Tex&t,int i,int j){i=min(max(i,0),t.n-1);j=min(max(j,0),t.n-1
 static V3 smp(const Tex&t,float x,float y){float u=(x+t.half)/(2*t.half)*t.n-.5f,v=(t.half-y)/(2*t.half)*t.n-.5f;int j=floorf(u),i=floorf(v);float a=u-j,b=v-i;return mix(mix(px(t,i,j),px(t,i,j+1),a),mix(px(t,i+1,j),px(t,i+1,j+1),a),b);}
 static float vn(float x,float y){int i=floorf(x),j=floorf(y);float a=x-i,b=y-j;a=a*a*(3-2*a);b=b*b*(3-2*b);auto h=[](int i,int j){return(h32(i*73856093u^j*19349663u)&65535)/65535.f;};return(h(i,j)*(1-a)+h(i+1,j)*a)*(1-b)+(h(i,j+1)*(1-a)+h(i+1,j+1)*a)*b;}
 static float fbm(float x,float y){float s=0,a=.5;for(int i=0;i<6;i++){s+=a*vn(x,y);x=x*2.03f+17.1f;y=y*2.03f-9.7f;a*=.5f;}return s;}
-int NV,NT,NB,NR,B0;vector<float>V,B,BC,TR;vector<int>vb,T;Tex sat,g1,g2;float C=cosf(34.571410f*M_PI/180);
+int NV,NT,NB,NR,B0;vector<float>V,B,BC,TR;vector<int>vb,T,MT;Tex sat,g1,g2;float C=cosf(34.571410f*M_PI/180);
 RTCScene S;V3 SUN,SUNC{3.5f,2.75f,1.95f};
 static V3 sky(V3 d){float t=cl(d.z);V3 c=mix({.95f,.93f,.92f},{.30f,.48f,.86f},powf(t,.5f));float s=max(0.f,dot(d,SUN));return c+V3{1.f,.7f,.4f}*(.35f*powf(s,8));}
-struct Hit{bool ok;float t;V3 p,n,a;bool sat,hoja;float esp;V3 tin;};
+static bool bc_blanco(int b);struct Hit{bool ok;float t;V3 p,n,a;bool sat,hoja;float esp;V3 tin;};
+static bool bc_blanco(int b){return BC[b*6+3]>.735f&&BC[b*6+3]<.745f&&BC[b*6+4]>.735f;}
 static float G; static float crece(float r){return sm(0,1,(G*1.7f-r/2900*.7f));}
 static Hit trace(V3 o,V3 d){Hit h;RTCRayHit r;r.ray={o.x,o.y,o.z,.02f,d.x,d.y,d.z,0,1e9f,0xffffffffu,0,0};r.hit.geomID=RTC_INVALID_GEOMETRY_ID;r.hit.instID[0]=RTC_INVALID_GEOMETRY_ID;rtcIntersect1(S,&r);h.sat=false;h.hoja=false;h.esp=0;
  float tg=d.z<-1e-6f?-o.z/d.z:1e9f; if(tg<.02f)tg=1e9f;
@@ -35,19 +36,20 @@ static Hit trace(V3 o,V3 d){Hit h;RTCRayHit r;r.ray={o.x,o.y,o.z,.02f,d.x,d.y,d.
   else{int k=r.hit.primID;int b=T[k*5+3];bool rf=T[k*5+4];const float*c=&BC[b*6+(rf?0:3)];h.a={c[0],c[1],c[2]};
    if(rf){float w=vn(h.p.x*.5f+b,h.p.y*.5f);h.a=h.a*(.82f+.36f*w);} else {float w=fbm(h.p.x*.15f+h.p.y*.15f,h.p.z*.1f);h.a=h.a*(.86f+.28f*w);float hb=B[b*3+2];float zf=fmodf(h.p.z,2.8f);float pi=hb/2.8f;if(hb>5&&fabsf(pi-roundf(pi))<.02f&&h.p.z>1.5f){float e=max(.10f,h.t*.0006f);float l=sm(.24f+e,.24f-e,zf);h.a=h.a*(1-.30f*l*cl(1-h.t/1800));}}}
   if(dot(n,d)>0)n=n*-1;h.n=n;
-  if(r.hit.instID[0]==RTC_INVALID_GEOMETRY_ID){int k=r.hit.primID,b=T[k*5+3]-B0;if(b>=0&&!T[k*5+4]){const float*c=&BC[(b+B0)*6];h.a={c[3],c[4],c[5]};float px=max(.03f,h.t*.00035f);
+  if(r.hit.instID[0]==RTC_INVALID_GEOMETRY_ID){int k=r.hit.primID,b=T[k*5+3]-B0;if(b>=0&&MT[b]==6){h.esp=.28f;h.tin={1,1,1};}if(b>=0&&!T[k*5+4]&&MT[b]>0&&MT[b]<6){int mm=MT[b];const float*c=&BC[(b+B0)*6];h.a={c[3],c[4],c[5]};float px=max(.03f,h.t*.00035f);
    float g=max(.05f,G),z=h.p.z/g,s=((h.p.x+6.0f)*.617f+(h.p.y-10.6f)*-.787f),fr=dot(n,V3{-.787f,-.617f,0});
    auto lin=[&](float x,float per,float w){float m=fabsf(x-per*roundf(x/per));return cl((w+px-m)/(2*px))*min(1.f,w/px+.25f);};
-   if(b==0&&fr>.9f){float al=(31-6.8f)/8,zz=z-6.8f;int ip=floorf(s/1.285f),iz=floorf(zz/al);float v=(h32(ip*131+iz*977+7)&255)/255.f;
+   if(mm==1&&fr>.9f){float al=(31-6.8f)/8,zz=z-6.8f;int ip=floorf(s/1.285f),iz=floorf(zz/al);float v=(h32(ip*131+iz*977+7)&255)/255.f;
      h.a=h.a*(.8f+.4f*v);h.esp=.62f;h.tin={.72f,.88f,1.06f};
      float m=max(lin(s-.45f,16.7f/13,.045f),lin(zz-al*.32f,al,.035f)),t=lin(zz,al,.10f);h.a=mix(h.a,{.06f,.08f,.11f},m);h.a=mix(h.a,{.50f,.53f,.56f},t);h.esp*=1-max(m*.8f,t);}
-   else if(b==3&&fr>.9f){h.esp=.45f;h.tin={.9f,.95f,.95f};float m=lin(s,2.4f,.04f);h.a=mix(h.a,{.25f,.25f,.26f},m);}
-   else if(b>=6&&b<10){h.esp=.35f;h.tin={1,.96f,.9f};}}}
+   else if(mm==2){h.esp=.45f;h.tin={.9f,.95f,.95f};float m=lin(s,2.4f,.04f);h.a=mix(h.a,{.25f,.25f,.26f},m);}
+   else if(mm==5){h.esp=.45f;h.tin={.8f,.9f,1.f};}else if(mm==4){float zz=z-3.7f,al=2.9f,zf=zz-al*floorf(zz/al),st=h.p.x*-n.y+h.p.y*n.x+500;if(fabsf(fr)>.3f||n.x<-.3f){h.esp=.5f;h.tin={.75f,.86f,1.f};float m=max(lin(st,1.55f,.05f),cl((.55f-zf)/px+.5f));h.a=mix({.05f,.065f,.08f},{.055f,.055f,.06f},m);h.esp*=1-m;}else h.a={.55f,.55f,.54f};}else if(mm==3){h.esp=.35f;h.tin={1,.96f,.9f};}}}
   if(r.hit.instID[0]==RTC_INVALID_GEOMETRY_ID){int k=r.hit.primID,b=T[k*5+3];float hb=B[b*3+2];if(b<B0&&!T[k*5+4]&&hb>4&&fabsf(n.z)<.2f){
    // ventanas: los dos vecinos siguen la foto; en el resto son genéricas (no hay datos de fachadas)
    float g=max(.05f,G),z=h.p.z/g,fr=dot(n,V3{-.787f,-.617f,0});V3 tg2{-n.y,n.x,0};float s=h.p.x*tg2.x+h.p.y*tg2.y+500;uint32_t q=h32(b*31+17),qf=h32(b*91+(int)roundf(atan2f(n.y,n.x)*4)+40);
    float pas=2.5f+(q&7)*.16f,al=2.8f,aw=.42f+((q>>4)&7)*.05f,z0=1.0f,z1=2.25f,dens=1;bool med=(qf&255)<70;
-   if(b==17491){al=4.4f;pas=3.6f;aw=.84f;z0=1.5f;z1=3.6f;med=fr<.9f;s=(h.p.x+6)*.617f+(h.p.y-10.6f)*-.787f+400*3.6f;}
+   if(b==17491){al=4.4f;pas=3.6f;aw=.84f;z0=1.5f;z1=3.6f;med=fr<.9f;s=(h.p.x+6)*.617f+(h.p.y-10.6f)*-.787f+17.3f+400*3.45f;pas=3.45f;}
+   if(bc_blanco(b)&&fr<.5f){pas=7.5f;aw=.10f;z0=1.3f;z1=1.9f;med=false;}
    if(b==22847){if(fr>.9f){pas=2.75f;aw=.72f;z0=.25f;z1=2.3f;med=false;s=(h.p.x+6)*.617f+(h.p.y-10.6f)*-.787f-21.5f+275;}else{pas=6.4f;aw=.12f;z0=1.2f;z1=1.9f;med=false;}}
    if(!med){float px=max(.03f,h.t*.00045f);int ip=floorf(s/pas),iz=floorf(z/al);float x=fabsf(s-(ip+.5f)*pas),zz=z-iz*al;uint32_t w=h32(ip*7919+iz*104729+b);
     float m=cl((aw*pas*.5f-x)/px+.5f)*cl((zz-z0)/px+.5f)*cl((z1-zz)/px+.5f);if(px>1)m=mix({m,0,0},{aw*(z1-z0)/al,0,0},cl(px-1)).x;if(z>hb-.9f||(iz==0&&b!=22847&&b!=17491))m*=.35f;
@@ -57,13 +59,20 @@ static Hit trace(V3 o,V3 d){Hit h;RTCRayHit r;r.ray={o.x,o.y,o.z,.02f,d.x,d.y,d.
  if(tg>=1e9f){h.ok=false;h.t=1e9;return h;}
  h.ok=true;h.t=tg;h.p=o+d*tg;h.p.z=0;h.n={0,0,1};V3 s=smp(sat,h.p.x,h.p.y)*.60f;
  float R=sqrtf(h.p.x*h.p.x+h.p.y*h.p.y),k=crece(R)*(1-sm(2650,2900,R));
- if(k>0){V3 g=R<960?smp(g1,h.p.x,h.p.y):smp(g2,h.p.x,h.p.y);s=mix(s,g*1.0f,k);}h.a=s;h.sat=true;return h;}
+ if(k>0){V3 g=R<960?smp(g1,h.p.x,h.p.y):smp(g2,h.p.x,h.p.y);s=mix(s,g*1.0f,k);}
+ if(k>.3f&&R<150){ // señalización de la avenida
+  float a=(h.p.x+6)*.617f+(h.p.y-10.6f)*-.787f,c=(h.p.x+6)*.787f+(h.p.y-10.6f)*.617f,px=max(.03f,h.t*.0004f);
+  if(a>-34&&a<77&&c<-3.f&&c>-18.2f){auto ln=[&](float x,float w){return cl((w*.5f+px*.5f-fabsf(x))/px)*min(1.f,w/px);};s=V3{.075f,.075f,.08f}*(.85f+.3f*vn(h.p.x*.7f,h.p.y*.7f));
+   s=mix(s,{.75f,.42f,.05f},max(ln(c+10.45f,.16f),ln(c+10.85f,.16f)));float da=a/6-floorf(a/6);if(da<.42f)s=mix(s,{.7f,.7f,.7f},max(ln(c+7.9f,.14f),ln(c+13.6f,.14f)));}
+  else if(a>-34&&a<77&&((c>-3.f&&c<.3f)||(c<-18.2f&&c>-22.4f))){float q1=fabsf(a-roundf(a)),q2=fabsf(c-roundf(c));s=V3{.33f,.31f,.28f}*(.9f+.2f*vn(floorf(a)*3.1f,floorf(c)*5.7f))*(1-.25f*cl((.03f+px-min(q1,q2))/(2*px)));if(c>-3.f?c<-2.75f:c>-18.45f)s={.42f,.41f,.38f};}
+ }
+ h.a=s;h.sat=true;return h;}
 static bool occ(V3 o,V3 d){RTCRay r={o.x,o.y,o.z,.03f,d.x,d.y,d.z,0,1e9f,0xffffffffu,0,0};rtcOccluded1(S,&r);return r.tfar<0;}
 static V3 cosd(V3 n,Rng&g){float u=g.f(),v=6.2831853f*g.f(),r=sqrtf(u);V3 a=fabsf(n.x)>.5f?V3{0,1,0}:V3{1,0,0};V3 t=norm(cross(n,a)),b=cross(n,t);return norm(t*(r*cosf(v))+b*(r*sinf(v))+n*sqrtf(1-u));}
 static V3 sol(const Hit&h,Rng&g){V3 l=norm(SUN+V3{g.f()-.5f,g.f()-.5f,g.f()-.5f}*.035f);float c=dot(h.n,l),sg=1;if(h.hoja&&c<0){c=-c*.55f;sg=-1;}if(c<=0)return{0,0,0};if(occ(h.p+h.n*(.05f*sg),l))return{0,0,0};return SUNC*c;}
 int main(int c,char**v){int W=atoi(v[2]),H=atoi(v[3]),spp=atoi(v[4]);string dir=v[5];for(int i=0;i<256;i++)LUT[i]=powf(i/255.f,2.2f);
- FILE*f=fopen("scene559.bin","rb");int q[5];if(fread(q,4,5,f)!=5)return 1;NV=q[0];NT=q[1];NB=q[2];NR=q[3];B0=q[4];V.resize(NV*3);vb.resize(NV);T.resize(NT*5);B.resize(NB*3);BC.resize(NB*6);TR.resize(NR*5);
- size_t z=0;z+=fread(V.data(),4,V.size(),f);z+=fread(vb.data(),4,NV,f);z+=fread(T.data(),4,T.size(),f);z+=fread(B.data(),4,B.size(),f);z+=fread(BC.data(),4,BC.size(),f);z+=fread(TR.data(),4,TR.size(),f);fclose(f);
+ FILE*f=fopen(getenv("ESCENA")?getenv("ESCENA"):"escena_final.bin","rb");int q[5];if(fread(q,4,5,f)!=5)return 1;NV=q[0];NT=q[1];NB=q[2];NR=q[3];B0=q[4];V.resize(NV*3);vb.resize(NV);T.resize(NT*5);B.resize(NB*3);BC.resize(NB*6);TR.resize(NR*5);
+ size_t z=0;z+=fread(V.data(),4,V.size(),f);z+=fread(vb.data(),4,NV,f);z+=fread(T.data(),4,T.size(),f);z+=fread(B.data(),4,B.size(),f);z+=fread(BC.data(),4,BC.size(),f);z+=fread(TR.data(),4,TR.size(),f);MT.resize(NB-B0);z+=fread(MT.data(),4,MT.size(),f);fclose(f);
  load(sat,"sat.bin",3600,18000*C);load(g1,"g1.bin",5000,1000);load(g2,"g2.bin",4000,3000);
  float az=286*M_PI/180,el=33*M_PI/180;SUN={sinf(az)*cosf(el),cosf(az)*cosf(el),sinf(el)};
  RTCDevice D=rtcNewDevice("threads=4");S=rtcNewScene(D);rtcSetSceneBuildQuality(S,RTC_BUILD_QUALITY_MEDIUM);
