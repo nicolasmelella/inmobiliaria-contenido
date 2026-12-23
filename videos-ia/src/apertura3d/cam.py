@@ -18,7 +18,7 @@ def proy(t,x,y,z,W=1080,H=1920):  # punto real -> pixel
     F=(sh*sp,ch*sp,-cp);U=(sh*cp,ch*cp,sp);R=(ch,-sh,0);v=(x-tx+F[0]*d,y-ty+F[1]*d,z+F[2]*d)
     dt=lambda a:sum(i*j for i,j in zip(a,v));k=H/(2*math.tan(math.radians(20)))/dt(F);return W/2+dt(R)*k,H*.4583-dt(U)*k
 def G(t):
-    d=cam(t)[2];x=(math.log(9000)-math.log(d))/(math.log(9000)-math.log(1300));return q(x)
+    d=cam(t)[2];x=(math.log(5200)-math.log(d))/(math.log(5200)-math.log(1500));return q(x)
 def linea(i):
     t=i/FPS;a=cam(t-.18/FPS if i else 0);b=cam(t+.18/FPS)
     return f"{i} "+' '.join(f'{v:.6f}' for v in a+b)+f" {round(G(t),4)} 3200"

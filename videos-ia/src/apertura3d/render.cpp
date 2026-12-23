@@ -42,7 +42,17 @@ static Hit trace(V3 o,V3 d){Hit h;RTCRayHit r;r.ray={o.x,o.y,o.z,.02f,d.x,d.y,d.
      h.a=h.a*(.8f+.4f*v);h.esp=.62f;h.tin={.72f,.88f,1.06f};
      float m=max(lin(s-.45f,16.7f/13,.045f),lin(zz-al*.32f,al,.035f)),t=lin(zz,al,.10f);h.a=mix(h.a,{.06f,.08f,.11f},m);h.a=mix(h.a,{.50f,.53f,.56f},t);h.esp*=1-max(m*.8f,t);}
    else if(b==3&&fr>.9f){h.esp=.45f;h.tin={.9f,.95f,.95f};float m=lin(s,2.4f,.04f);h.a=mix(h.a,{.25f,.25f,.26f},m);}
-   else if(b>=6){h.esp=.35f;h.tin={1,.96f,.9f};}}}
+   else if(b>=6&&b<10){h.esp=.35f;h.tin={1,.96f,.9f};}}}
+  if(r.hit.instID[0]==RTC_INVALID_GEOMETRY_ID){int k=r.hit.primID,b=T[k*5+3];float hb=B[b*3+2];if(b<B0&&!T[k*5+4]&&hb>4&&fabsf(n.z)<.2f){
+   // ventanas: los dos vecinos siguen la foto; en el resto son genéricas (no hay datos de fachadas)
+   float g=max(.05f,G),z=h.p.z/g,fr=dot(n,V3{-.787f,-.617f,0});V3 tg2{-n.y,n.x,0};float s=h.p.x*tg2.x+h.p.y*tg2.y+500;uint32_t q=h32(b*31+17),qf=h32(b*91+(int)roundf(atan2f(n.y,n.x)*4)+40);
+   float pas=2.5f+(q&7)*.16f,al=2.8f,aw=.42f+((q>>4)&7)*.05f,z0=1.0f,z1=2.25f,dens=1;bool med=(qf&255)<70;
+   if(b==17491){al=4.4f;pas=3.6f;aw=.84f;z0=1.5f;z1=3.6f;med=fr<.9f;s=(h.p.x+6)*.617f+(h.p.y-10.6f)*-.787f+400*3.6f;}
+   if(b==22847){if(fr>.9f){pas=2.75f;aw=.72f;z0=.25f;z1=2.3f;med=false;s=(h.p.x+6)*.617f+(h.p.y-10.6f)*-.787f-21.5f+275;}else{pas=6.4f;aw=.12f;z0=1.2f;z1=1.9f;med=false;}}
+   if(!med){float px=max(.03f,h.t*.00045f);int ip=floorf(s/pas),iz=floorf(z/al);float x=fabsf(s-(ip+.5f)*pas),zz=z-iz*al;uint32_t w=h32(ip*7919+iz*104729+b);
+    float m=cl((aw*pas*.5f-x)/px+.5f)*cl((zz-z0)/px+.5f)*cl((z1-zz)/px+.5f);if(px>1)m=mix({m,0,0},{aw*(z1-z0)/al,0,0},cl(px-1)).x;if(z>hb-.9f||(iz==0&&b!=22847&&b!=17491))m*=.35f;
+    bool per=(w&255)<95;V3 vi=per?V3{.50f,.48f,.44f}:V3{.045f,.055f,.07f}*(1+((w>>8)&3)*.5f);h.a=mix(h.a,vi,m);if(!per){h.esp=.42f*m;h.tin={.85f,.95f,1.05f};}
+    float um=cl((aw*pas*.5f+.12f-x)/px+.5f)*cl((zz-(z0-.14f))/px+.5f)*cl((z0-zz)/px+.5f);h.a=h.a*(1+.25f*um);}}}
   return h;}
  if(tg>=1e9f){h.ok=false;h.t=1e9;return h;}
  h.ok=true;h.t=tg;h.p=o+d*tg;h.p.z=0;h.n={0,0,1};V3 s=smp(sat,h.p.x,h.p.y)*.60f;
@@ -61,7 +71,7 @@ int main(int c,char**v){int W=atoi(v[2]),H=atoi(v[3]),spp=atoi(v[4]);string dir=
  RTCScene TS[4];for(int k=0;k<4;k++){int n=20,m=28;vector<V3>P;vector<int>I;for(int i=0;i<=n;i++)for(int j=0;j<=m;j++){float th=M_PI*i/n,ph=2*M_PI*(j%m)/m;V3 d{sinf(th)*cosf(ph),sinf(th)*sinf(ph),cosf(th)};float r=.50f+.75f*fbm(d.x*2.2f+k*11+5+d.z*1.7f,d.y*2.2f+k*7+5-d.z*1.3f)-.12f*vn(d.x*9+k+20,d.y*9+d.z*7+20);P.push_back({d.x*r,d.y*r,d.z*r*.9f});}
   for(int i=0;i<n;i++)for(int j=0;j<m;j++){int a=i*(m+1)+j,b=a+1,e=a+m+1,g=e+1;I.insert(I.end(),{a,e,b,b,e,g});}
   // follaje: hojas (triángulos chicos) repartidas alrededor de la copa
-  {Rng g{h32(k*977+3)};for(int l=0;l<15000;l++){float th=acosf(1-2*g.f())/M_PI*n,ph=g.f()*m;int i=min((int)th,n-1),j=min((int)ph,m-1);float u=th-i,w=ph-j;V3 q=mix(mix(P[i*(m+1)+j],P[i*(m+1)+j+1],w),mix(P[(i+1)*(m+1)+j],P[(i+1)*(m+1)+j+1],w),u);float e=1.02f+.30f*g.f()*g.f();q=q*e;V3 a=cosd({0,0,1},g),b=norm(cross(a,V3{g.f()-.5f,g.f()-.5f,g.f()-.5f}));float z=.022f+.034f*g.f();int i0=P.size();P.push_back(q+a*z);P.push_back(q-a*z*.6f+b*z);P.push_back(q-a*z*.6f-b*z);I.insert(I.end(),{i0,i0+1,i0+2});}}
+  {Rng g{h32(k*977+3)};for(int l=0;l<34000;l++){float th=acosf(1-2*g.f())/M_PI*n,ph=g.f()*m;int i=min((int)th,n-1),j=min((int)ph,m-1);float u=th-i,w=ph-j;V3 q=mix(mix(P[i*(m+1)+j],P[i*(m+1)+j+1],w),mix(P[(i+1)*(m+1)+j],P[(i+1)*(m+1)+j+1],w),u);float e=1.02f+.30f*g.f()*g.f();q=q*e;V3 a=cosd({0,0,1},g),b=norm(cross(a,V3{g.f()-.5f,g.f()-.5f,g.f()-.5f}));float z=.014f+.022f*g.f();int i0=P.size();P.push_back(q+a*z);P.push_back(q-a*z*.6f+b*z);P.push_back(q-a*z*.6f-b*z);I.insert(I.end(),{i0,i0+1,i0+2});}}
   TS[k]=rtcNewScene(D);auto ge=rtcNewGeometry(D,RTC_GEOMETRY_TYPE_TRIANGLE);float*vp=(float*)rtcSetNewGeometryBuffer(ge,RTC_BUFFER_TYPE_VERTEX,0,RTC_FORMAT_FLOAT3,12,P.size());memcpy(vp,P.data(),P.size()*12);unsigned*ip=(unsigned*)rtcSetNewGeometryBuffer(ge,RTC_BUFFER_TYPE_INDEX,0,RTC_FORMAT_UINT3,12,I.size()/3);for(size_t i=0;i<I.size();i++)ip[i]=I[i];rtcCommitGeometry(ge);rtcAttachGeometry(TS[k],ge);rtcCommitScene(TS[k]);}
  auto ge=rtcNewGeometry(D,RTC_GEOMETRY_TYPE_TRIANGLE);float*vp=(float*)rtcSetNewGeometryBuffer(ge,RTC_BUFFER_TYPE_VERTEX,0,RTC_FORMAT_FLOAT3,12,NV);unsigned*ip=(unsigned*)rtcSetNewGeometryBuffer(ge,RTC_BUFFER_TYPE_INDEX,0,RTC_FORMAT_UINT3,12,NT);for(int i=0;i<NT;i++)for(int j=0;j<3;j++)ip[i*3+j]=T[i*5+j];
  vector<float>gb(NB);auto pose=[&](){for(int b=0;b<NB;b++)gb[b]=crece(hypotf(B[b*3],B[b*3+1]));for(int i=0;i<NV;i++){float g=gb[vb[i]];vp[i*3]=V[i*3];vp[i*3+1]=V[i*3+1];vp[i*3+2]=g>.004f?V[i*3+2]*g:-1;}};
@@ -79,7 +89,9 @@ int main(int c,char**v){int W=atoi(v[2]),H=atoi(v[3]),spp=atoi(v[4]);string dir=
     if(!h.ok)col=sky(d);else{al=h.a;n=h.n;V3 E=sol(h,g);V3 b=cosd(h.n,g);Hit k=trace(h.p+h.n*.05f,b);if(!k.ok)E=E+sky(b);else E=E+k.a*(sol(k,g)+V3{.28f,.33f,.42f});col=h.a*E;if(h.esp>0){V3 rd=norm(d-h.n*(2*dot(d,h.n))+V3{g.f()-.5f,g.f()-.5f,g.f()-.5f}*.02f);Hit k2=trace(h.p+h.n*.05f,rd);V3 rc=k2.ok?k2.a*(sol(k2,g)+V3{.45f,.52f,.65f}):sky(rd);float fs=h.esp*(.75f+.25f*powf(1-fabsf(dot(d,h.n)),3));col=col*(1-fs*.5f)+rc*h.tin*fs;}}
     // bruma
     float Lh=min(h.t,60000.f),z1=max(0.f,O.z+d.z*Lh),hs=1400;float od=fabsf(d.z)<1e-3f?expf(-O.z/hs)*Lh:hs*fabsf(expf(-z1/hs)-expf(-O.z/hs))/fabsf(d.z);float tr=expf(-1.5e-4f*od);col=col*tr+V3{.80f,.86f,.95f}*(.95f*(1-tr));
-    if(cz>0&&O.z>cz){float tc=(O.z-cz)/-d.z;if(d.z<0&&tc<h.t){V3 q=O+d*tc;float dn=sm(.57f,.80f,fbm(q.x*.00042f+31,q.y*.00042f+12))*.70f*sm(0,900,O.z-cz);col=mix(col,{1.9f,1.85f,1.8f},dn);al=mix(al,{.9f,.9f,.9f},dn);}}
+    // nubes: tres capas y blanco al atravesarlas
+    if(cz>0&&d.z<0){static const float CZ[3]={2300,3300,5600},E1[3]={.00095f,.00060f,.00036f},U0[3]={.55f,.56f,.60f};for(int k=0;k<3;k++)if(O.z>CZ[k]){float tc=(O.z-CZ[k])/-d.z;if(tc<h.t){V3 q=O+d*tc;float a=q.x*E1[k]+31+k*13,b=q.y*E1[k]+12-k*7;float dn=fbm(a+.35f*fbm(a*2,b*2),b),lu=cl(.5f+3.2f*(dn-fbm(a-.10f,b+.03f)));dn=sm(U0[k],U0[k]+.26f,dn)*.88f*sm(0,500,O.z-CZ[k]);V3 cn=mix({1.15f,1.22f,1.36f},{2.15f,2.02f,1.85f},lu);col=mix(col,cn,dn);al=mix(al,{.9f,.9f,.9f},dn);}}
+     float ez=(O.z-2750)/820,bl=.97f*expf(-ez*ez*ez*ez);bl*=.65f+.7f*fbm(u*2.2f+O.z*.0011f,w*2.2f+O.z*.0017f);bl=cl(bl);col=mix(col,{1.75f,1.75f,1.78f},bl);al=mix(al,{.9f,.9f,.9f},bl);}
     float mx=max(col.x,max(col.y,col.z));if(mx>12)col=col*(12/mx);L=L+col;A=A+al;N=N+n;}
    float*e=&o[((size_t)y*W+x)*9];float i=1.f/spp;e[0]=L.x*i;e[1]=L.y*i;e[2]=L.z*i;e[3]=A.x*i;e[4]=A.y*i;e[5]=A.z*i;e[6]=N.x*i;e[7]=N.y*i;e[8]=N.z*i;}};
   vector<thread>th;for(int i=0;i<4;i++)th.emplace_back(job);for(auto&t:th)t.join();

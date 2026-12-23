@@ -27,6 +27,10 @@ pieza(R(.45,W-.45,2.4,3.2),3.3,4.9,g,[.33,.33,.35])      # 4: banda gris del ent
 pieza(R(1.6,W-1.6,1.2,5),31,32.8,g,[.40,.42,.44])        # 5: baranda y equipos del techo
 for k in range(4):                                       # 6-9: columnas metálicas
     cx=2.4+k*(W-4.8)/3;pieza([(cx+.42*math.cos(t),.9+.42*math.sin(t)) for t in np.linspace(0,2*math.pi,17)[:-1]],0,6.8,g,[.50,.47,.43])
+# vecinos, según la misma foto: el de la izquierda es más alto que en los datos (unos 22 m) y la torre tiene balcones
+IZQ,TOR=17491,22847;V=V.copy();V[vb==IZQ,2]*=22/14;B[IZQ,2]=22;bc[IZQ]=[.40,.39,.37,.43,.40,.35];bc[TOR]=[.42,.38,.34,.58,.50,.40]
+for k in range(1,16):
+    z=2.8*k+.1;pieza(R(21.5,29.8,-1.35,.05),z,z+.2,[.55,.5,.43],[.55,.48,.39]);pieza(R(21.5,29.8,-1.35,-1.25),z+.2,z+1.05,[.5,.46,.4],[.50,.43,.35])
 # un árbol no puede quedar adentro del edificio
 t=loc(TR[:,:2]);k=~((t[:,0]>-1)&(t[:,0]<W+1)&(t[:,1]>-1)&(t[:,1]<DP+1));print('árboles sacados',int((~k).sum()));TR=TR[k]
 V=np.vstack([V]+nv).astype('f4');T=np.vstack([T,nt]).astype('i4')

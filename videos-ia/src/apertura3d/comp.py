@@ -5,7 +5,7 @@ from multiprocessing import Pool
 from PIL import Image,ImageOps
 W,H=1080,1920;w,h=int(sys.argv[1]),int(sys.argv[2]);SRC=sys.argv[3]
 K=str(__import__('pathlib').Path(__file__).resolve().parents[2])+'/';M=K+'marcas/proyecto-dos/';FPS=30;DUR=7.0
-T_PIN,T_TXT,T_REV=3.85,4.3,5.65;PY=880;FAC=os.environ.get('FACHADA');T_REV=5.15 if FAC else T_REV;AZUL,CEL,BL=0xFF27529E,0xFF3DAAD2,0xFFFFFFFF
+T_PIN,T_TXT,T_REV=3.7,4.05,5.2;PY=880;FAC=os.environ.get('FACHADA');T_REV=5.15 if FAC else T_REV;AZUL,CEL,BL=0xFF27529E,0xFF3DAAD2,0xFFFFFFFF
 cl=lambda x:max(0.,min(1.,x))
 def su(x):x=cl(x);return x*x*x*(x*(6*x-15)+10)
 sale=lambda x:1-(1-cl(x))**4
@@ -13,7 +13,8 @@ argb=lambda c,a:(int(255*cl(a))<<24)|(c&0xFFFFFF)
 def F(p,s):f=skia.Font(skia.Typeface.MakeFromFile(M+f'fonts/Poppins-{p}.ttf'),s);f.setSubpixel(True);return f
 def img(im):return skia.Image.fromarray(np.asarray(im.convert('RGBA')).copy())
 def init():
-    global FOTO,LOGO,FACH
+    global FOTO,LOGO,FACH,EXT,INT
+    EXT,INT=img(Image.open('ext.png')),img(Image.open('int.png'))
     FACH=img(Image.open(FAC)) if FAC else None
     im=ImageOps.exif_transpose(Image.open(K+'output/p2-mudanza/fotos/164728.jpg'));q=int(im.height*9/16);x=int((im.width-q)*.27);FOTO=img(im.crop((x,0,x+q,im.height)).resize((1296,2304),Image.LANCZOS))
     l=Image.open(M+'logo_simbolo.png').convert('RGBA');LOGO=img(l.crop(l.getbbox()))
@@ -68,10 +69,19 @@ def cuadro(i):
             c.drawImageRect(FACH,skia.Rect(x0*e,y0*e,x1*e,y1*e),skia.Rect(0,0,W,H),SM)
             c.drawRect(skia.Rect(0,1500,W,H),LIN(1500,H,0,.55,0xFF0A1A38));tx(c,'USO INTERNO  ·  Imagen: Google Street View, oct. 2025, © 2026 Google',1745,F('Regular',24),su((t-T_REV-.5)/.4))
         else:
-            z=1.14-.10*sale((t-T_REV)/(DUR-T_REV+1.2));a,b=W*z,H*z;c.drawImageRect(FOTO,skia.Rect(W/2-a/2,H/2-b/2,W/2+a/2,H/2+b/2),SM)
+            
+            # la cámara avanza hacia el ventanal: el marco se acerca más rápido que el paisaje
+            m=(t-T_REV)/(DUR-T_REV);v=1-(1-cl(m))**1.45
+            for im,z,dx in((EXT,1.045+.105*v,0),(INT,1.02+.155*v,0)):
+                a,b=W*z,H*z;cx,cy=.47,.42;x0=(W-a)*cx;c.drawImageRect(im,skia.Rect(x0,(H-b)*cy,x0+a,(H-b)*cy+b),SM)
+            g=su((t-T_REV-.25)/.5);c.drawRect(skia.Rect(0,1180,W,H),LIN(1180,1500,0,.50*g,0xFF14305F))
+            tx(c,'Av. Luis María Campos 559',1500,F('SemiBold',70),g);tx(c,'LAS CAÑITAS  ·  BUENOS AIRES',1574,F('Medium',31),g,5)
         c.restore()
         if q<1:c.drawPath(o,A(argb(BL,1-q*.6),Style=skia.Paint.kStroke_Style,StrokeWidth=10))
-    return s.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)[:,:,:3].tobytes()
+    # grano fino, para unir el 3D con la foto
+    return grano(s.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)[:,:,:3],i)
+def grano(x,i):
+    n=np.random.default_rng(i).normal(0,2.1,(H,W,1)).astype('f4');return np.clip(x+n+.5,0,255).astype('uint8').tobytes()
 if __name__=='__main__':
     ids=eval(sys.argv[5]) if len(sys.argv)>5 else range(round(DUR*FPS))
     p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-crf','14','-preset','slow','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-movflags','+faststart',sys.argv[4]],stdin=subprocess.PIPE)

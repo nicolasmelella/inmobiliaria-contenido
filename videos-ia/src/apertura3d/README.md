@@ -12,9 +12,11 @@ Todo se corre desde una misma carpeta de trabajo, donde quedan los datos bajados
 4. `cam.py "range(0,194)" c.txt`, `./render c.txt 1080 1920 28 f`, `post.py 1080 1920 "range(0,194)" f f`, `comp.py 1080 1920 f final.mp4`.
    Cada cuadro en bruto pesa 75 MB: conviene pasar `post.py` mientras se renderiza e ir borrándolos.
 
-Qué es real y qué no: volúmenes, alturas, calles y árboles censados salen de los datos. Los colores de fachada y
-los árboles de parques y patios (ubicados donde el satélite muestra copas) son aproximados. No se dibujan ventanas ni
-fachadas porque no hay datos. Las fotos aéreas de mapa.buenosaires.gob.ar no se usan: no se confirmó que admitan uso comercial.
+Antes de `comp.py`, correr `ventanal.py <foto 164728.jpg>`: separa el exterior y el interior para dar profundidad.
+
+Qué es real y qué no: calles, volúmenes y árboles censados salen de los datos. El 559 y sus dos vecinos se modelaron a partir
+de una foto, con medidas estimadas. Las ventanas del resto de los edificios, los colores de fachada, las nubes y los árboles de
+parques y patios son genéricos. Las fotos aéreas de mapa.buenosaires.gob.ar no se usan: no se confirmó que admitan uso comercial.
 
 `FACHADA=imagen.png python3 comp.py ...` cierra con la fachada en lugar de la foto de la ventana. Hoy usa una captura de
 Street View: la versión resultante es solo de uso interno y no se publica. Para publicar hace falta una foto propia.
