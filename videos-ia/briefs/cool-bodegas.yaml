@@ -1,0 +1,14 @@
+proyecto: cool-bodegas
+marca: cool
+objetivo: captar bodegas como socios fundadores (completar formulario)
+publico: dueños/gerentes de bodegas de Mendoza que reciben visitas
+oferta: "10 socios fundadores por zona, lugar destacado 6 meses, sin pagar el plan nunca"
+cta: "Completá el formulario y sumá tu bodega al lanzamiento de Cool"
+cta_placa: "Sumá tu bodega"
+tono: cercano, rioplatense, entusiasta pero creíble
+duracion_seg: 28
+escenas: 6
+formatos: [9x16, 4x5]
+estilo_visual: >
+  fotografía cinematográfica realista, luz dorada de atardecer, viñedos de Mendoza
+  con la cordillera de fondo, paleta cálida, sin texto en la imagen

@@ -1,0 +1,53 @@
+{
+  "locucion": "Se viene Cool, la nueva plataforma de experiencias de Mendoza. ¿Tenés una bodega que recibe visitas? Tours, catas, recorridos por los viñedos. En Cool, la gente te encuentra, reserva y paga en el momento. Antes del lanzamiento, elegimos a los 10 socios fundadores de cada zona: lugar destacado seis meses y sin pagar el plan nunca. Completá el formulario y sumá tu bodega al lanzamiento de Cool.",
+  "escenas": [
+    {
+      "id": 1,
+      "duracion_seg": 4,
+      "texto_locucion": "Se viene Cool, la nueva plataforma de experiencias de Mendoza.",
+      "prompt_imagen": "Vista amplia de un viñedo de Mendoza al atardecer, hileras de vides que llevan la mirada hacia la cordillera nevada. Fotografía cinematográfica realista, luz dorada de atardecer, viñedos de Mendoza con la cordillera de los Andes de fondo, paleta cálida. Vertical 9:16. Sin texto, sin letras, sin logos, sin carteles.",
+      "prompt_video": "Lento travelling de cámara hacia adelante entre las hileras de vides; la luz dorada se intensifica.",
+      "texto_pantalla": "Se viene Cool"
+    },
+    {
+      "id": 2,
+      "duracion_seg": 5,
+      "texto_locucion": "¿Tenés una bodega que recibe visitas? Tours, catas, recorridos por los viñedos.",
+      "prompt_imagen": "Entrada de una bodega boutique de piedra y madera, un pequeño grupo de visitantes llegando caminando por un sendero entre viñedos. Fotografía cinematográfica realista, luz dorada de atardecer, viñedos de Mendoza con la cordillera de los Andes de fondo, paleta cálida. Vertical 9:16. Sin texto, sin letras, sin logos, sin carteles.",
+      "prompt_video": "Cámara lateral que acompaña lentamente a los visitantes mientras caminan hacia la bodega.",
+      "texto_pantalla": "¿Tu bodega recibe visitas?"
+    },
+    {
+      "id": 3,
+      "duracion_seg": 5,
+      "texto_locucion": "En Cool, la gente te encuentra, reserva y paga en el momento.",
+      "prompt_imagen": "Primer plano de manos sosteniendo un smartphone con la pantalla apagada y desenfocada, de fondo una terraza de bodega con copas de vino tinto, profundidad de campo corta. Fotografía cinematográfica realista, luz dorada de atardecer, viñedos de Mendoza con la cordillera de los Andes de fondo, paleta cálida. Vertical 9:16. Sin texto, sin letras, sin logos, sin carteles.",
+      "prompt_video": "Leve acercamiento de cámara hacia las manos; el fondo bokeh brilla suavemente.",
+      "texto_pantalla": "Te encuentran, reservan y pagan"
+    },
+    {
+      "id": 4,
+      "duracion_seg": 5,
+      "texto_locucion": "Antes del lanzamiento, elegimos a los 10 socios fundadores de cada zona:",
+      "prompt_imagen": "Sala de degustación elegante de una bodega, barricas de roble apiladas, una mesa larga con copas servidas, ventanales hacia los viñedos. Fotografía cinematográfica realista, luz dorada de atardecer, viñedos de Mendoza con la cordillera de los Andes de fondo, paleta cálida. Vertical 9:16. Sin texto, sin letras, sin logos, sin carteles.",
+      "prompt_video": "Travelling lento a lo largo de la mesa de degustación, siguiendo las copas.",
+      "texto_pantalla": "10 socios fundadores por zona"
+    },
+    {
+      "id": 5,
+      "duracion_seg": 4,
+      "texto_locucion": "lugar destacado seis meses y sin pagar el plan nunca.",
+      "prompt_imagen": "Grupo de amigos brindando con vino tinto en una terraza de bodega con vista a los viñedos, sonrisas naturales, manos bien formadas. Fotografía cinematográfica realista, luz dorada de atardecer, viñedos de Mendoza con la cordillera de los Andes de fondo, paleta cálida. Vertical 9:16. Sin texto, sin letras, sin logos, sin carteles.",
+      "prompt_video": "Cámara casi fija con un suave paneo; las copas se encuentran en un brindis.",
+      "texto_pantalla": "Destacado 6 meses · Sin pagar el plan nunca"
+    },
+    {
+      "id": 6,
+      "duracion_seg": 5,
+      "texto_locucion": "Completá el formulario y sumá tu bodega al lanzamiento de Cool.",
+      "prompt_imagen": "Dueña de una bodega de unos 50 años, de pie en la puerta de su bodega, mirando a cámara con una sonrisa cálida y segura, viñedos detrás. Fotografía cinematográfica realista, luz dorada de atardecer, viñedos de Mendoza con la cordillera de los Andes de fondo, paleta cálida. Vertical 9:16. Sin texto, sin letras, sin logos, sin carteles.",
+      "prompt_video": "Lento acercamiento de cámara hacia ella; la luz dorada de contraluz brilla en el pelo.",
+      "texto_pantalla": "Sumá tu bodega"
+    }
+  ]
+}

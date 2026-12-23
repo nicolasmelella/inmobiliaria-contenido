@@ -1,0 +1,30 @@
+nombre: Proyecto Dos
+# Fuente: manual «PROYECTO DOS Guidelines» (MediaHaus) y marca/estilo.md de la rama motor-base.
+# Nada de Psico Studios (colores, logo, copys, CTA, tono) va en esta marca.
+oficina: "Av. Luis María Campos 559, Belgrano, CABA"   # la de Perú 89 es vieja: no usar
+web: www.proyectodos.com.ar
+pronunciacion:
+  depto: departamento
+  Av.: Avenida
+colores:
+  principal: "#27529E"   # azul: color principal y fondo por defecto
+  placa: "#27529E"       # fondo de la placa final
+  oscuro: "#080808"
+  claro: "#FFFFFF"
+  arena: "#DDC5A2"
+  celeste: "#3DAAD2"
+tipografia_subs: "Poppins"           # Poppins Bold (en fonts/)
+logo_esquina: {ancho: 300, lado: izquierda}   # logo horizontal blanco arriba a la izquierda
+prohibido: ["últimas", "garantizado", "gratis"]   # nada de urgencia falsa ni promesas
+voz:
+  voice_id: jbWMqMKDKL7X0v1DXTHH     # Franco (argentina). Alternativas: Mauricio jIgvw3W75cbd6IP0JYwL, Sol ijxn8I4NzJccD2Sa7lcj
+# IA: las escenas generadas son ilustración. Nunca presentarlas como propiedades, clientes o testimonios reales.
+# Look de video, tomado del formato de placa del manual: tinte azul arriba, velo oscuro abajo,
+# subtítulos en caja azul, placa final con el degradado azul→violeta del manual y la web en arena.
+estilo_video:
+  tinte: "#27529E"
+  tinte_opacidad: 0.45
+  velo_inferior: 0.6
+  subs_caja: "#27529E"
+  placa_gradiente: ["#27529E", "#7664CA"]
+  placa_web: "proyectodos.com.ar"

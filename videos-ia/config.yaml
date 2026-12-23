@@ -1,0 +1,52 @@
+# Configuración de APIs y motores. Lo marcado con ⚠️ no está verificado contra
+# la documentación oficial: confirmalo cuando abras la cuenta.
+
+imagenes:
+  motor: xai               # xai | openai | manual   (manual = usás tus propias imágenes en img/raw/)
+  xai:
+    modelo: grok-imagine-image   # verificado 18/12/2026: sale 720x1280, ~USD 0,02 por imagen
+    aspect_ratio: "9:16"
+  openai:
+    modelo_final: gpt-image-2.6-sunburst   # verificado 18/12/2026 (lista de modelos de la cuenta)
+    modelo_prueba: gpt-image-2.6-flare     # rápido, para opciones
+    tamano: 1024x1536      # vertical recomendado por la doc de OpenAI (se recorta a 1080x1920)
+    calidad_final: high    # ⚠️
+    calidad_prueba: low    # ⚠️ para generar opciones baratas
+    usar_refs: false       # true = endpoint de edición con marcas/<marca>/refs como referencia
+
+videos:
+  motor: grok              # grok | kenburns (ffmpeg, gratis)
+  segundos_extra: 1        # margen de corte por clip
+  grok:
+    modelo_final: grok-imagine-video-1.5        # verificado 18/12/2026
+    modelo_prueba: grok-imagine-video-1.5-lite
+    duracion_max: 15
+    resolucion: 1080p        # 480p (default de la API) | 720p | 1080p (lite llega reescalando)
+    polling_seg: 8
+    timeout_seg: 600
+    reintentos: 2
+
+voz:
+  modelo: eleven_v4        # verificado 18/12/2026: eleven_v4, eleven_v3 y eleven_multilingual_v2 funcionan con timestamps
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.75
+    style: 0.3
+    use_speaker_boost: true
+
+edicion:
+  fps: 30
+  cola_final_seg: 0.6      # aire después de la última palabra
+  musica_volumen: 0.12
+  palabras_por_subtitulo: 3
+  subtitulos_mayusculas: true
+  placa_final_seg: 2.5     # 0 = sin placa final
+
+# Precios ESTIMADOS para el log de costos (USD). Reemplazalos con lo que muestre tu factura.
+precios:
+  openai_imagen: {high: 0.20, medium: 0.07, low: 0.02}   # por imagen ⚠️
+  # Por segundo a 1080p. Doc oficial 23/12/2026 (página de cada modelo), comprobado con un cobro real de USD 0.71 por 5 s lite.
+  #   480p / 720p / 1080p:  1.5 = 0.08 / 0.14 / 0.25   lite = 0.02 / 0.03 / 0.14   clásico = 0.05 / 0.07 / no llega
+  # Se suma cerca de USD 0.01 por cada imagen de entrada.
+  grok_video_seg: {grok-imagine-video-1.5: 0.25, grok-imagine-video-1.5-lite: 0.14}
+  elevenlabs_1k_caracteres: 0.20   # depende de tu plan ⚠️
