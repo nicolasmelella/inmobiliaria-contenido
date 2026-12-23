@@ -23,18 +23,27 @@ static V3 px(const Tex&t,int i,int j){i=min(max(i,0),t.n-1);j=min(max(j,0),t.n-1
 static V3 smp(const Tex&t,float x,float y){float u=(x+t.half)/(2*t.half)*t.n-.5f,v=(t.half-y)/(2*t.half)*t.n-.5f;int j=floorf(u),i=floorf(v);float a=u-j,b=v-i;return mix(mix(px(t,i,j),px(t,i,j+1),a),mix(px(t,i+1,j),px(t,i+1,j+1),a),b);}
 static float vn(float x,float y){int i=floorf(x),j=floorf(y);float a=x-i,b=y-j;a=a*a*(3-2*a);b=b*b*(3-2*b);auto h=[](int i,int j){return(h32(i*73856093u^j*19349663u)&65535)/65535.f;};return(h(i,j)*(1-a)+h(i+1,j)*a)*(1-b)+(h(i,j+1)*(1-a)+h(i+1,j+1)*a)*b;}
 static float fbm(float x,float y){float s=0,a=.5;for(int i=0;i<6;i++){s+=a*vn(x,y);x=x*2.03f+17.1f;y=y*2.03f-9.7f;a*=.5f;}return s;}
-int NV,NT,NB,NR;vector<float>V,B,BC,TR;vector<int>vb,T;Tex sat,g1,g2;float C=cosf(34.571410f*M_PI/180);
+int NV,NT,NB,NR,B0;vector<float>V,B,BC,TR;vector<int>vb,T;Tex sat,g1,g2;float C=cosf(34.571410f*M_PI/180);
 RTCScene S;V3 SUN,SUNC{3.5f,2.75f,1.95f};
 static V3 sky(V3 d){float t=cl(d.z);V3 c=mix({.95f,.93f,.92f},{.30f,.48f,.86f},powf(t,.5f));float s=max(0.f,dot(d,SUN));return c+V3{1.f,.7f,.4f}*(.35f*powf(s,8));}
-struct Hit{bool ok;float t;V3 p,n,a;bool sat,hoja;};
+struct Hit{bool ok;float t;V3 p,n,a;bool sat,hoja;float esp;V3 tin;};
 static float G; static float crece(float r){return sm(0,1,(G*1.7f-r/2900*.7f));}
-static Hit trace(V3 o,V3 d){Hit h;RTCRayHit r;r.ray={o.x,o.y,o.z,.02f,d.x,d.y,d.z,0,1e9f,0xffffffffu,0,0};r.hit.geomID=RTC_INVALID_GEOMETRY_ID;r.hit.instID[0]=RTC_INVALID_GEOMETRY_ID;rtcIntersect1(S,&r);h.sat=false;h.hoja=false;
+static Hit trace(V3 o,V3 d){Hit h;RTCRayHit r;r.ray={o.x,o.y,o.z,.02f,d.x,d.y,d.z,0,1e9f,0xffffffffu,0,0};r.hit.geomID=RTC_INVALID_GEOMETRY_ID;r.hit.instID[0]=RTC_INVALID_GEOMETRY_ID;rtcIntersect1(S,&r);h.sat=false;h.hoja=false;h.esp=0;
  float tg=d.z<-1e-6f?-o.z/d.z:1e9f; if(tg<.02f)tg=1e9f;
  if(r.hit.geomID!=RTC_INVALID_GEOMETRY_ID&&r.ray.tfar<tg){h.ok=true;h.t=r.ray.tfar;h.p=o+d*h.t;V3 n=norm({r.hit.Ng_x,r.hit.Ng_y,r.hit.Ng_z});
   if(r.hit.instID[0]!=RTC_INVALID_GEOMETRY_ID){int i=r.hit.instID[0]-1;const float*t=&TR[i*5];h.hoja=true;uint32_t q=h32(i+99);float k=(q&255)/255.f,k2=((q>>8)&255)/255.f;h.a=t[4]>.5f?V3{.30f,.20f,.52f}*(.8f+.4f*k):mix({.085f,.145f,.035f},{.19f,.235f,.065f},k)*(.8f+.5f*k2);float w=vn(h.p.x*2.3f+h.p.z,h.p.y*2.3f+h.p.z*1.3f);h.a=h.a*(.7f+.6f*w);}
   else{int k=r.hit.primID;int b=T[k*5+3];bool rf=T[k*5+4];const float*c=&BC[b*6+(rf?0:3)];h.a={c[0],c[1],c[2]};
    if(rf){float w=vn(h.p.x*.5f+b,h.p.y*.5f);h.a=h.a*(.82f+.36f*w);} else {float w=fbm(h.p.x*.15f+h.p.y*.15f,h.p.z*.1f);h.a=h.a*(.86f+.28f*w);float hb=B[b*3+2];float zf=fmodf(h.p.z,2.8f);float pi=hb/2.8f;if(hb>5&&fabsf(pi-roundf(pi))<.02f&&h.p.z>1.5f){float e=max(.10f,h.t*.0006f);float l=sm(.24f+e,.24f-e,zf);h.a=h.a*(1-.30f*l*cl(1-h.t/1800));}}}
-  if(dot(n,d)>0)n=n*-1;h.n=n;return h;}
+  if(dot(n,d)>0)n=n*-1;h.n=n;
+  if(r.hit.instID[0]==RTC_INVALID_GEOMETRY_ID){int k=r.hit.primID,b=T[k*5+3]-B0;if(b>=0&&!T[k*5+4]){const float*c=&BC[(b+B0)*6];h.a={c[3],c[4],c[5]};float px=max(.03f,h.t*.00035f);
+   float g=max(.05f,G),z=h.p.z/g,s=((h.p.x+6.0f)*.617f+(h.p.y-10.6f)*-.787f),fr=dot(n,V3{-.787f,-.617f,0});
+   auto lin=[&](float x,float per,float w){float m=fabsf(x-per*roundf(x/per));return cl((w+px-m)/(2*px))*min(1.f,w/px+.25f);};
+   if(b==0&&fr>.9f){float al=(31-6.8f)/8,zz=z-6.8f;int ip=floorf(s/1.285f),iz=floorf(zz/al);float v=(h32(ip*131+iz*977+7)&255)/255.f;
+     h.a=h.a*(.8f+.4f*v);h.esp=.62f;h.tin={.72f,.88f,1.06f};
+     float m=max(lin(s-.45f,16.7f/13,.045f),lin(zz-al*.32f,al,.035f)),t=lin(zz,al,.10f);h.a=mix(h.a,{.06f,.08f,.11f},m);h.a=mix(h.a,{.50f,.53f,.56f},t);h.esp*=1-max(m*.8f,t);}
+   else if(b==3&&fr>.9f){h.esp=.45f;h.tin={.9f,.95f,.95f};float m=lin(s,2.4f,.04f);h.a=mix(h.a,{.25f,.25f,.26f},m);}
+   else if(b>=6){h.esp=.35f;h.tin={1,.96f,.9f};}}}
+  return h;}
  if(tg>=1e9f){h.ok=false;h.t=1e9;return h;}
  h.ok=true;h.t=tg;h.p=o+d*tg;h.p.z=0;h.n={0,0,1};V3 s=smp(sat,h.p.x,h.p.y)*.60f;
  float R=sqrtf(h.p.x*h.p.x+h.p.y*h.p.y),k=crece(R)*(1-sm(2650,2900,R));
@@ -43,7 +52,7 @@ static bool occ(V3 o,V3 d){RTCRay r={o.x,o.y,o.z,.03f,d.x,d.y,d.z,0,1e9f,0xfffff
 static V3 cosd(V3 n,Rng&g){float u=g.f(),v=6.2831853f*g.f(),r=sqrtf(u);V3 a=fabsf(n.x)>.5f?V3{0,1,0}:V3{1,0,0};V3 t=norm(cross(n,a)),b=cross(n,t);return norm(t*(r*cosf(v))+b*(r*sinf(v))+n*sqrtf(1-u));}
 static V3 sol(const Hit&h,Rng&g){V3 l=norm(SUN+V3{g.f()-.5f,g.f()-.5f,g.f()-.5f}*.035f);float c=dot(h.n,l),sg=1;if(h.hoja&&c<0){c=-c*.55f;sg=-1;}if(c<=0)return{0,0,0};if(occ(h.p+h.n*(.05f*sg),l))return{0,0,0};return SUNC*c;}
 int main(int c,char**v){int W=atoi(v[2]),H=atoi(v[3]),spp=atoi(v[4]);string dir=v[5];for(int i=0;i<256;i++)LUT[i]=powf(i/255.f,2.2f);
- FILE*f=fopen("scene.bin","rb");int q[4];if(fread(q,4,4,f)!=4)return 1;NV=q[0];NT=q[1];NB=q[2];NR=q[3];V.resize(NV*3);vb.resize(NV);T.resize(NT*5);B.resize(NB*3);BC.resize(NB*6);TR.resize(NR*5);
+ FILE*f=fopen("scene559.bin","rb");int q[5];if(fread(q,4,5,f)!=5)return 1;NV=q[0];NT=q[1];NB=q[2];NR=q[3];B0=q[4];V.resize(NV*3);vb.resize(NV);T.resize(NT*5);B.resize(NB*3);BC.resize(NB*6);TR.resize(NR*5);
  size_t z=0;z+=fread(V.data(),4,V.size(),f);z+=fread(vb.data(),4,NV,f);z+=fread(T.data(),4,T.size(),f);z+=fread(B.data(),4,B.size(),f);z+=fread(BC.data(),4,BC.size(),f);z+=fread(TR.data(),4,TR.size(),f);fclose(f);
  load(sat,"sat.bin",3600,18000*C);load(g1,"g1.bin",5000,1000);load(g2,"g2.bin",4000,3000);
  float az=286*M_PI/180,el=33*M_PI/180;SUN={sinf(az)*cosf(el),cosf(az)*cosf(el),sinf(el)};
@@ -67,7 +76,7 @@ int main(int c,char**v){int W=atoi(v[2]),H=atoi(v[3]),spp=atoi(v[4]);string dir=
   auto job=[&](){int y;while((y=row++)<H)for(int x=0;x<W;x++){Rng g{h32(y*W+x+id*7919u)};g.f();V3 L{0,0,0},A{0,0,0},N{0,0,0};
    for(int s=0;s<spp;s++){float t=(s+g.f())/spp;float p[5];for(int k=0;k<5;k++)p[k]=a[0][k]+(a[1][k]-a[0][k])*t;float hd=p[4],pi=p[3];V3 dh{sinf(hd),cosf(hd),0},F=dh*sinf(pi)+V3{0,0,-cosf(pi)},U=dh*cosf(pi)+V3{0,0,sinf(pi)},R=cross(F,U),O=V3{p[0],p[1],0}-F*p[2];
     float u=(x+g.f()-W*.5f)/H*tf,w=(H*.4583f-(y+g.f()))/H*tf;V3 d=norm(F+R*u+U*w);Hit h=trace(O,d);V3 col,al{.6f,.7f,.8f},n{0,0,0};
-    if(!h.ok)col=sky(d);else{al=h.a;n=h.n;V3 E=sol(h,g);V3 b=cosd(h.n,g);Hit k=trace(h.p+h.n*.05f,b);if(!k.ok)E=E+sky(b);else E=E+k.a*(sol(k,g)+V3{.28f,.33f,.42f});col=h.a*E;}
+    if(!h.ok)col=sky(d);else{al=h.a;n=h.n;V3 E=sol(h,g);V3 b=cosd(h.n,g);Hit k=trace(h.p+h.n*.05f,b);if(!k.ok)E=E+sky(b);else E=E+k.a*(sol(k,g)+V3{.28f,.33f,.42f});col=h.a*E;if(h.esp>0){V3 rd=norm(d-h.n*(2*dot(d,h.n))+V3{g.f()-.5f,g.f()-.5f,g.f()-.5f}*.02f);Hit k2=trace(h.p+h.n*.05f,rd);V3 rc=k2.ok?k2.a*(sol(k2,g)+V3{.45f,.52f,.65f}):sky(rd);float fs=h.esp*(.75f+.25f*powf(1-fabsf(dot(d,h.n)),3));col=col*(1-fs*.5f)+rc*h.tin*fs;}}
     // bruma
     float Lh=min(h.t,60000.f),z1=max(0.f,O.z+d.z*Lh),hs=1400;float od=fabsf(d.z)<1e-3f?expf(-O.z/hs)*Lh:hs*fabsf(expf(-z1/hs)-expf(-O.z/hs))/fabsf(d.z);float tr=expf(-1.5e-4f*od);col=col*tr+V3{.80f,.86f,.95f}*(.95f*(1-tr));
     if(cz>0&&O.z>cz){float tc=(O.z-cz)/-d.z;if(d.z<0&&tc<h.t){V3 q=O+d*tc;float dn=sm(.57f,.80f,fbm(q.x*.00042f+31,q.y*.00042f+12))*.70f*sm(0,900,O.z-cz);col=mix(col,{1.9f,1.85f,1.8f},dn);al=mix(al,{.9f,.9f,.9f},dn);}}

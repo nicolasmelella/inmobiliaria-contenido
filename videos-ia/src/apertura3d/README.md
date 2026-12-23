@@ -7,7 +7,7 @@ Todo se corre desde una misma carpeta de trabajo, donde quedan los datos bajados
    - Edificios con altura: `tejido.zip` de Buenos Aires Data (CC BY 2.5 AR), descomprimido en `tej/`.
    - Árboles: `arbolado-publico-lineal-2017-2018.csv` de Buenos Aires Data (CC BY 2.5 AR), como `arb.csv`.
    - Calles y parques: OpenStreetMap (ODbL), con `../apertura_datos.py`.
-2. `1_satelite.py <escena>`, `2_edificios.py`, `3_escena.py`.
+2. `1_satelite.py <escena>`, `2_edificios.py`, `3_escena.py`, `4_edificio559.py` (agrega el edificio de la oficina, que falta en los datos de la Ciudad; medidas estimadas de una foto).
 3. Compilar: `g++ -O3 -march=native -ffast-math -o render render.cpp -lembree4 -lpthread` (requiere `libembree-dev`).
 4. `cam.py "range(0,194)" c.txt`, `./render c.txt 1080 1920 28 f`, `post.py 1080 1920 "range(0,194)" f f`, `comp.py 1080 1920 f final.mp4`.
    Cada cuadro en bruto pesa 75 MB: conviene pasar `post.py` mientras se renderiza e ir borrándolos.

@@ -1,5 +1,6 @@
 """Une render, pin, textos y transición a la foto propia. comp.py W H dir_cuadros salida.mp4 [ids]"""
 import os,sys,math,subprocess,numpy as np,skia
+from cam import proy
 from multiprocessing import Pool
 from PIL import Image,ImageOps
 W,H=1080,1920;w,h=int(sys.argv[1]),int(sys.argv[2]);SRC=sys.argv[3]
@@ -31,6 +32,7 @@ def ventana(u):
     b=1526-106*su(u/.55);w=362+(682-362)*su((u-.2)/.8);return 465-w/2,b-w*16/9,465+w/2,b
 def cuadro(i):
     t=i/FPS;s=skia.Surface(W,H);c=s.getCanvas();q=(t-T_REV)/.95;c.clear(0xFF000000)
+    PX,PY=proy(t,3.9,7.3,33.5);GX,GY=proy(t,-1,1.6,0)
     A=lambda col,**k:skia.Paint(AntiAlias=True,Color=col,**k)
     if q<.85:
         im=Image.open(f'{SRC}/{i:04d}.png').convert('RGBA');im=im if im.size==(W,H) else im.resize((W,H),Image.LANCZOS)
@@ -38,20 +40,20 @@ def cuadro(i):
         a=1-su((t-1.25)/.6);b=a*.42
         if a>0:c.drawRect(skia.Rect(0,0,W,900),LIN(250,900,b,0,0xFF0A1A38));tx(c,'BUENOS AIRES',480,F('SemiBold',70),a,16)
         a=su((t-2.55)/.4)*(1-su((t-T_PIN+.05)/.35))
-        if a>0:tx(c,'Las Cañitas',PY-60,F('SemiBold',84),a)
+        if a>0:tx(c,'Las Cañitas',1130,F('SemiBold',84),a)
         v=su((t-T_TXT+.3)/.7);c.drawRect(skia.Rect(0,980,W,H),LIN(980,1300,0,.62*v,0xFF14305F))
         k=cl((t-T_PIN)/.5)
         if k>0:
             y=PY-(1-(1-(1-k)**3))*520+(math.sin(cl((t-T_PIN-.5)/.4)*math.pi)*-10 if k==1 else 0);al=cl(k*3)
             for d in(0,.75):
                 u=(t-T_PIN-.45-d)/1.4
-                if 0<u<1:rr=26+210*sale(u);c.drawOval(skia.Rect(W/2-rr,PY-rr*.5,W/2+rr,PY+rr*.5),A(argb(BL,.9*(1-u)),Style=skia.Paint.kStroke_Style,StrokeWidth=5))
-            c.drawOval(skia.Rect(W/2-46*k,PY-11,W/2+46*k,PY+13),A(argb(0xFF000000,.5*k),MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,9)))
-            R=104;cy=y-R*1.72;p=skia.Path();an=math.degrees(math.acos(R/(y-cy)));p.arcTo(skia.Rect(W/2-R,cy-R,W/2+R,cy+R),90+an,360-2*an,True);p.lineTo(W/2,y);p.close()
+                if 0<u<1:rr=26+210*sale(u);c.drawOval(skia.Rect(GX-rr,GY-rr*.42,GX+rr,GY+rr*.42),A(argb(BL,.9*(1-u)),Style=skia.Paint.kStroke_Style,StrokeWidth=5))
+            c.drawOval(skia.Rect(PX-30*k,PY-7,PX+30*k,PY+9),A(argb(0xFF000000,.5*k),MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,9)))
+            R=88;cy=y-R*1.72;p=skia.Path();an=math.degrees(math.acos(R/(y-cy)));p.arcTo(skia.Rect(PX-R,cy-R,PX+R,cy+R),90+an,360-2*an,True);p.lineTo(PX,y);p.close()
             c.drawPath(p,A(argb(0xFF06122A,.45*al),MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,16)))
-            c.drawPath(p,skia.Paint(AntiAlias=True,Shader=skia.GradientShader.MakeLinear([skia.Point(W/2-R,cy-R),skia.Point(W/2+R,y)],[argb(CEL,al),argb(AZUL,al)],[0,.62])))
+            c.drawPath(p,skia.Paint(AntiAlias=True,Shader=skia.GradientShader.MakeLinear([skia.Point(PX-R,cy-R),skia.Point(PX+R,y)],[argb(CEL,al),argb(AZUL,al)],[0,.62])))
             c.drawPath(p,A(argb(BL,al),Style=skia.Paint.kStroke_Style,StrokeWidth=5))
-            z=104;ww=z*LOGO.width()/LOGO.height();c.drawImageRect(LOGO,skia.Rect(W/2-ww/2,cy-z/2,W/2+ww/2,cy+z/2),SM,skia.Paint(AntiAlias=True,Alphaf=al))
+            z=88;ww=z*LOGO.width()/LOGO.height();c.drawImageRect(LOGO,skia.Rect(PX-ww/2,cy-z/2,PX+ww/2,cy+z/2),SM,skia.Paint(AntiAlias=True,Alphaf=al))
         for j,(m,f,y,e) in enumerate((('Av. Luis María Campos 559',F('SemiBold',70),1290,0),('LAS CAÑITAS  ·  BUENOS AIRES',F('Medium',31),1364,5))):
             u=sale((t-T_TXT-.15*j)/.7)
             if t>T_TXT+.15*j:tx(c,m,y+28*(1-u),f,u,e)
@@ -59,7 +61,7 @@ def cuadro(i):
         tx(c,'© OpenStreetMap · Contiene datos Copernicus Sentinel 2025 modificados',1532,F('Regular',22),.92)
         tx(c,'Edificios y arbolado: Gobierno de la Ciudad de Buenos Aires, CC BY 2.5 AR',1564,F('Regular',22),.92)
     if q>0:
-        o=skia.Path();o.addCircle(W/2,(PY-179)+(960-PY+179)*su(q),1650*su(q)**1.15);c.save();c.clipPath(o,skia.ClipOp.kIntersect,True)
+        o=skia.Path();o.addCircle(PX+(W/2-PX)*su(q),(PY-151)+(960-PY+151)*su(q),1650*su(q)**1.15);c.save();c.clipPath(o,skia.ClipOp.kIntersect,True)
         
         if FAC:  # de la puerta con el número hacia arriba, hasta ver la fachada
             x0,y0,x1,y1=ventana(cl((t-T_REV-.55)/(DUR-T_REV-.55)));e=FACH.width()/923
