@@ -59,3 +59,9 @@ python run.py ... --motor-video grok --final
 ```
 
 Cada corrida guarda `costos.jsonl` con el costo **estimado** por llamada (precios en `config.yaml`).
+
+## Apertura con mapa (sin IA ni costo)
+
+`src/apertura_datos.py` extrae el mapa de OpenStreetMap y `src/apertura_mapa.py` dibuja la apertura
+(Buenos Aires → Las Cañitas → pin → foto propia). El uso de cada uno está en su encabezado.
+Los datos son © colaboradores de OpenStreetMap (ODbL): el crédito en pantalla no se saca.
