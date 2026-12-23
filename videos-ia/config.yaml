@@ -45,7 +45,8 @@ edicion:
 # Precios ESTIMADOS para el log de costos (USD). Reemplazalos con lo que muestre tu factura.
 precios:
   openai_imagen: {high: 0.20, medium: 0.07, low: 0.02}   # por imagen ⚠️
-  # ⚠️ La doc publica 0.08 (1.5) y 0.02 (lite) por segundo, pero lite a 1080p cobró USD 0.71 por 5 s el 23/12/2026
-  # (cost_in_usd_ticks=7100000000). El costo real de 1.5 a 1080p no está medido: puede ser bastante mayor.
-  grok_video_seg: {grok-imagine-video-1.5: 0.08, grok-imagine-video-1.5-lite: 0.142}
+  # Por segundo a 1080p. Doc oficial 23/12/2026 (página de cada modelo), comprobado con un cobro real de USD 0.71 por 5 s lite.
+  #   480p / 720p / 1080p:  1.5 = 0.08 / 0.14 / 0.25   lite = 0.02 / 0.03 / 0.14   clásico = 0.05 / 0.07 / no llega
+  # Se suma cerca de USD 0.01 por cada imagen de entrada.
+  grok_video_seg: {grok-imagine-video-1.5: 0.25, grok-imagine-video-1.5-lite: 0.14}
   elevenlabs_1k_caracteres: 0.20   # depende de tu plan ⚠️
